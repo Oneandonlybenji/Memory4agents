@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ChatConversationExperienceOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "conversation-experience" },
+        "surface_specs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["surface", "summary"],
+            "properties": {
+              "surface": { "type": "string" },
+              "summary": { "type": "string" },
+              "message_states": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["queued", "sending", "sent", "delivered", "read", "failed"]
+                }
+              },
+              "composer_behavior": { "type": "string" },
+              "history_behavior": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "gateway_data_needs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

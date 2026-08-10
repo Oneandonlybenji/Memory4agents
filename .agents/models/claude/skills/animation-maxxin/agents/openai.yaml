@@ -1,0 +1,5 @@
+interface:
+  display_name: "animationMAXXin"
+  short_description: "Premium, accessible WA-AAS motion systems"
+  default_prompt: "Use $animation-maxxin to design and implement intentional, accessible motion for this surface."
+

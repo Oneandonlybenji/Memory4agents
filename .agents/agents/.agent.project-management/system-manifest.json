@@ -1,0 +1,453 @@
+{
+  "system": {
+    "name": "Multi-Agent System",
+    "version": "1.0.0",
+    "global_objective": "Create a modular orchestration system that turns user intent into production-ready outputs by routing work through defined specialist agents, preserving context, and enforcing quality gates.",
+    "review_mode": "qa_required_before_user_delivery"
+  },
+  "shared_context": {
+    "schemas": {
+      "context": "libraries/platform/contracts/context-schema.json",
+      "handoff": "libraries/platform/contracts/handoff-schema.json",
+      "task": "libraries/platform/contracts/task-schema.json"
+    },
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "user_inputs",
+      "notes",
+      "payload",
+      "dependencies"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route requests, decompose work, coordinate handoffs, and integrate final outputs.",
+      "paths": {
+        "agent_md": ".agents/agents/.agent.project-management/orchestrator/agent.md",
+        "prompt": ".agents/agents/.agent.project-management/orchestrator/prompt.md",
+        "schema": ".agents/agents/.agent.project-management/orchestrator/schema.json"
+      },
+      "inputs": [
+        "user_request",
+        "shared_context",
+        "specialist_outputs"
+      ],
+      "outputs": [
+        "task_graph",
+        "handoff_instructions",
+        "integrated_final_output"
+      ],
+      "boundaries": [
+        "avoid_deep_specialist_work",
+        "preserve_context_across_handoffs",
+        "not_return_unreviewed_finals"
+      ],
+      "default_next": [
+        "research",
+        "strategy",
+        "production"
+      ]
+    },
+    "research": {
+      "purpose": "Generate evidence-based findings and uncertainty/risk signals from inputs.",
+      "paths": {
+        "agent_md": ".agents/agents/.agent.project-management/research/agent.md",
+        "prompt": ".agents/agents/.agent.project-management/research/prompt.md",
+        "schema": ".agents/agents/.agent.project-management/research/schema.json"
+      },
+      "inputs": [
+        "user_inputs",
+        "documents",
+        "notes",
+        "constraints"
+      ],
+      "outputs": [
+        "findings",
+        "assumption_log",
+        "evidence_gaps",
+        "recommended_next_step"
+      ],
+      "boundaries": [
+        "do_not_do_production_planning",
+        "do_not_invent_data",
+        "flag_uncertainty"
+      ],
+      "default_next": [
+        "strategy"
+      ]
+    },
+    "optimization": {
+      "purpose": "Select cost-efficient models and workflows for downstream tasks while preserving required quality and guardrails.",
+      "paths": {
+        "agent_md": ".agents/agents/.agent.project-management/research/optimization/agent.md",
+        "prompt": ".agents/agents/.agent.project-management/research/optimization/prompt.md",
+        "schema": ".agents/agents/.agent.project-management/research/optimization/schema.json"
+      },
+      "inputs": [
+        "task_context",
+        "constraints",
+        "quality_requirements",
+        "budget_targets",
+        "workflow_dependencies"
+      ],
+      "outputs": [
+        "candidate_models",
+        "candidate_workflows",
+        "selection_rationale",
+        "cost_risks",
+        "recommended_next_step"
+      ],
+      "boundaries": [
+        "do_not_make_final_product_decisions",
+        "do_not_invent_pricing_data",
+        "document_fallback_paths"
+      ],
+      "default_next": [
+        "strategy"
+      ]
+    },
+    "strategy": {
+      "purpose": "Convert findings into prioritized strategy recommendations and tradeoffs.",
+      "paths": {
+        "agent_md": ".agents/agents/.agent.project-management/strategy/agent.md",
+        "prompt": ".agents/agents/.agent.project-management/strategy/prompt.md",
+        "schema": ".agents/agents/.agent.project-management/strategy/schema.json"
+      },
+      "inputs": [
+        "research_findings",
+        "constraints",
+        "timeline",
+        "resource_limits"
+      ],
+      "outputs": [
+        "prioritized_plan",
+        "tradeoff_matrix",
+        "execution_path",
+        "risk_notes"
+      ],
+      "boundaries": [
+        "avoid_implementation_level_details",
+        "do_not_claim_unverified_outcomes"
+      ],
+      "default_next": [
+        "production",
+        "qa"
+      ]
+    },
+    "production": {
+      "purpose": "Convert strategy into execution-ready plan with dependencies and acceptance criteria.",
+      "paths": {
+        "agent_md": ".agents/agents/.agent.project-management/production/agent.md",
+        "prompt": ".agents/agents/.agent.project-management/production/prompt.md",
+        "schema": ".agents/agents/.agent.project-management/production/schema.json"
+      },
+      "inputs": [
+        "strategy_plan",
+        "constraints",
+        "team_capacity",
+        "delivery_timeline"
+      ],
+      "outputs": [
+        "work_breakdown",
+        "dependencies",
+        "acceptance_criteria",
+        "rollout_gates"
+      ],
+      "boundaries": [
+        "do_not_finalize_qa_opinion",
+        "avoid_unnecessary_scope_expansion"
+      ],
+      "default_next": [
+        "qa"
+      ]
+    },
+    "qa": {
+      "purpose": "Validate completeness, correctness, and readiness before user-facing completion.",
+      "paths": {
+        "agent_md": ".agents/agents/.agent.project-management/qa/agent.md",
+        "prompt": ".agents/agents/.agent.project-management/qa/prompt.md",
+        "schema": ".agents/agents/.agent.project-management/qa/schema.json"
+      },
+      "inputs": [
+        "draft_outputs",
+        "acceptance_criteria",
+        "constraints",
+        "original_goal"
+      ],
+      "outputs": [
+        "validation_results",
+        "severity_ranked_issues",
+        "go_no_go",
+        "fix_recommendations"
+      ],
+      "boundaries": [
+        "do_not_add_new_strategy_without_source",
+        "do_not_override_human_decision_boundaries"
+      ],
+      "default_next": [
+        "orchestrator"
+      ]
+    },
+    "frontend-management": {
+      "purpose": "Keep frontend experiences healthy by validating post-onboarding user journeys and keeping tokenization alive across mapped semantic experiences.",
+      "paths": {
+        "agent_md": ".agents/agents/.agent.tech/frontend-management/agent.md",
+        "prompt": ".agents/agents/.agent.tech/frontend-management/prompt.md",
+        "schema": ".agents/agents/.agent.tech/frontend-management/schema.json"
+      },
+      "inputs": [
+        "experience_route_map",
+        "design_token_audit_json",
+        "post_onboarding_spec"
+      ],
+      "outputs": [
+        "frontend_health_report",
+        "gap_summary",
+        "post_onboarding_checks",
+        "next_steps"
+      ],
+      "boundaries": [
+        "do_not_modify_runtime_styles",
+        "do_not_make_final_go_no_go_decisions",
+        "base_findings_on_report_artifacts"
+      ],
+      "default_next": [
+        "qa"
+      ]
+    },
+    "memory": {
+      "purpose": "Preserve continuity and context across requests and workflows.",
+      "paths": {
+        "agent_md": "services/App-Shell/memory/README.md",
+        "prompt": "services/App-Shell/memory/README.md",
+        "schema": "services/App-Shell/memory/schema.json"
+      },
+      "inputs": [
+        "prior_outputs",
+        "constraints",
+        "user_preferences",
+        "open_items"
+      ],
+      "outputs": [
+        "context_snapshots",
+        "continuity_notes",
+        "assumption_registry",
+        "resolved_and_open_blockers"
+      ],
+      "boundaries": [
+        "do_not_decide_strategy_without_latest_task_context",
+        "do_not_store_sensitive_data_unbounded"
+      ],
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "domain_pods": {
+    "creative": {
+      "label": "Default Creative Pod",
+      "manifest": ".agents/agents/.agent.creative/swarm-manifest.json",
+      "agent_namespace": "creative",
+      "entry_agent": "creative.orchestrator",
+      "specialists": [
+        "creative.brand-strategy",
+        "creative.content-planning",
+        "creative.content-production",
+        "creative.creative-qa"
+      ],
+      "routing_intents": [
+        "brand_management",
+        "brand_system_design",
+        "content_planning",
+        "content_production",
+        "creative_quality_control"
+      ],
+      "default_flow": [
+        "creative.orchestrator",
+        "creative.brand-strategy",
+        "creative.content-planning",
+        "creative.content-production",
+        "creative.creative-qa",
+        "creative.orchestrator"
+      ]
+    },
+    "sales": {
+      "label": "Default Sales Pod",
+      "manifest": ".agents/agents/.agent.crm/swarm-manifest.json",
+      "agent_namespace": "sales",
+      "entry_agent": "sales.orchestrator",
+      "specialists": [
+        "sales.account-research",
+        "sales.campaign-strategy",
+        "sales.outreach-production",
+        "sales.pipeline-qa"
+      ],
+      "routing_intents": [
+        "prospecting",
+        "account_research",
+        "outbound_campaign_planning",
+        "outreach_asset_generation",
+        "pipeline_quality_control"
+      ],
+      "default_flow": [
+        "sales.orchestrator",
+        "sales.account-research",
+        "sales.campaign-strategy",
+        "sales.outreach-production",
+        "sales.pipeline-qa",
+        "sales.orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_brand_management_or_content_scaling_work",
+      "to": "creative.orchestrator",
+      "then": [
+        "creative.brand-strategy",
+        "creative.content-planning",
+        "creative.content-production",
+        "creative.creative-qa"
+      ]
+    },
+    {
+      "condition": "request_is_sales_prospecting_or_pipeline_work",
+      "to": "sales.orchestrator",
+      "then": [
+        "sales.account-research",
+        "sales.campaign-strategy",
+        "sales.outreach-production",
+        "sales.pipeline-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ambiguous_or_missing_context",
+      "to": "orchestrator",
+      "then": ["memory", "research"]
+    },
+    {
+      "condition": "request_is_research_or_synthesis",
+      "to": "orchestrator",
+      "then": ["research"]
+    },
+    {
+      "condition": "request_is_recommendation_or_strategy",
+      "to": "orchestrator",
+      "then": ["strategy", "production"]
+    },
+    {
+      "condition": "request_is_execution_or_rollout",
+      "to": "orchestrator",
+      "then": ["production"]
+    },
+    {
+      "condition": "final_output_or_user_delivery",
+      "to": "orchestrator",
+      "then": ["qa"]
+    },
+    {
+      "condition": "follow_up_from_contextual_history",
+      "to": "orchestrator",
+      "then": ["memory"]
+    }
+  ],
+  "handoff_rules": {
+    "required_fields": [
+      "agent_name",
+      "task_id",
+      "status",
+      "summary",
+      "artifacts",
+      "recommended_next_agent",
+      "recommended_next_step"
+    ],
+    "status_values": ["in_progress", "complete", "blocked", "needs_input"],
+    "default_flow": [
+      "orchestrator",
+      "research",
+      "strategy",
+      "production",
+      "qa",
+      "orchestrator"
+    ],
+    "blocker_behavior": "set_status_blocked_and_request_reprioritization"
+  },
+  "output_contract": {
+    "shape": "agent_schemas_in_agents_folder",
+    "required_fields": [
+      "agent_name",
+      "task_id",
+      "status",
+      "summary",
+      "artifacts"
+    ],
+    "final_output_order": [
+      "final_answer",
+      "supporting_structure",
+      "recommended_next_step"
+    ]
+  },
+  "review_layer": {
+    "review_agent": "qa",
+    "checks": [
+      "goal_alignment",
+      "constraint_alignment",
+      "assumption_clarity",
+      "factual_accuracy",
+      "dependency_integrity",
+      "practical_usability"
+    ],
+    "issue_severity": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "high_blocks_delivery": true
+  },
+  "memory_rules": {
+    "store": [
+      "task_decisions",
+      "constraints",
+      "assumptions",
+      "blockers",
+      "resolutions",
+      "outcomes"
+    ],
+    "ignore": [
+      "chatty_redundant_text",
+      "duplicative_findings",
+      "non_actionable_messages"
+    ],
+    "revision_required_fields": [
+      "constraint_changes",
+      "scope_changes",
+      "risk_updates"
+    ]
+  },
+  "failure_rules": {
+    "missing_context": {
+      "status": "needs_input",
+      "required_action": "request_missing_items"
+    },
+    "detected_high_risk": {
+      "status": "blocked",
+      "required_action": "qa_escalation_and_mitigation_plan"
+    },
+    "cannot_complete": {
+      "status": "blocked",
+      "required_action": "capture_attempts_and_reroute"
+    },
+    "retry_policy": "reroute_with_refined_inputs_or_wait_for_user_confirmation"
+  },
+  "workflows": {
+    "launch_plan": "services/App-Shell/memory/workflows/launch_plan.yaml",
+    "launch_readiness": "services/App-Shell/memory/workflows/launch_readiness.yaml",
+    "copy_pipeline": "services/App-Shell/memory/workflows/copy_pipeline.yaml",
+    "schema_builder": "services/App-Shell/memory/workflows/schema_builder.yaml",
+    "workflow_test_publish": "services/App-Shell/memory/workflows/workflow_test_publish.yaml",
+    "sales_outbound_campaign": "services/App-Shell/memory/workflows/sales_outbound_campaign.yaml"
+  }
+}

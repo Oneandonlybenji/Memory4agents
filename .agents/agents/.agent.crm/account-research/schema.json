@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SalesAccountResearchOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "account-research" },
+        "account_briefs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["account_name", "persona_focus", "summary"],
+            "properties": {
+              "account_name": { "type": "string" },
+              "persona_focus": { "type": "string" },
+              "summary": { "type": "string" },
+              "trigger_events": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "pain_hypotheses": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["high", "medium", "low"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "evidence_gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

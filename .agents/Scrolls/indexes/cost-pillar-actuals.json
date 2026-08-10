@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "doc": "Calibration ledger for the cost pillar (see COST_PILLAR_INDEX.md). Append one entry per BURNED checklist: estimatedTokens = the portfolio's T for that asset at burn time (CHECKLIST_PORTFOLIO_REPORT.json), actualTokens = what the burn really spent (session telemetry / turn budget), outcome ∈ executed | partial | retired | merged. Once minSamples entries exist, checklist:portfolio applies median(actual/estimated) to the whole book.",
+  "entries": [],
+  "example": {
+    "checklist": ".agents/Scrolls/checklists/EXAMPLE_CHECKLIST_2026-07-23.md",
+    "burned": "2026-07-24",
+    "estimatedTokens": 48000,
+    "actualTokens": 31000,
+    "actualHours": 1.2,
+    "outcome": "executed",
+    "note": "triage retired 2 of 6 items — estimate was high, as the scaffold-variance model predicts"
+  }
+}

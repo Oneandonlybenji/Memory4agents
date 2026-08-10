@@ -1,0 +1,35 @@
+{
+  "branches": ["main", "development"],
+  "advisoryChecks": [],
+  "requiredChecks": [
+    "Qodana",
+    "Changed Lint, Typecheck, Build",
+    "PR Smoke Tests",
+    "Repo Indexes",
+    "Backend Action Inventory",
+    "Endpoint Inventory",
+    "Permission Catalog",
+    "Role Bundle Permissions",
+    "RLS Policy Coverage",
+    "Identity Surface Guard",
+    "RBAC Control Plane",
+    "Secret Scan",
+    "Encrypted Secrets Guard",
+    "Dependency Review",
+    "Bun Audit",
+    "OSV Scanner",
+    "Container Image Scan",
+    "CodeQL Analyze (javascript-typescript)",
+    "CodeQL Analyze (java-kotlin)"
+  ],
+  "deployPromotionChecks": [
+    "Deploy To Linode",
+    "Deploy To Dev Cloudflare Host"
+  ],
+  "notes": [
+    "Qodana is intentionally promoted to a required blocking quality gate.",
+    "GitHub branch protection or rulesets should require the requiredChecks list for pull requests into the listed branches.",
+    "Deploy promotion checks are environment-gated workflow_run jobs and should not replace pre-merge CI/security checks.",
+    "Routine production promotion flows through release-train.yml (gated weekly train, blue/green); deploy-production.yml is break-glass only. See .agents/reports/CICD_BLUEGREEN_TRAIN_STRATEGY.md."
+  ]
+}

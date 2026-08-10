@@ -1,0 +1,4233 @@
+{
+  "generatedAt": "2026-07-23T21:59:08.090Z",
+  "lambda": 2,
+  "phases": [
+    {
+      "phase": 1,
+      "label": "Cream — burn first",
+      "tokens": 47058000,
+      "muP": 37.89,
+      "sigmaP": 0.26,
+      "checklists": [
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARVAN_HEADERS_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 14000,
+          "utility": 534.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WEEKLY_OUTREACH_CADENCE_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 14000,
+          "utility": 534.03
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_BOOKWITHBENJI_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 14000,
+          "utility": 533.67
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_KEYSTROKE_LOCK_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 14000,
+          "utility": 533.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_ONEANDONLYBENJI_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 14000,
+          "utility": 533.49
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_WA_AAS_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 14000,
+          "utility": 533.45
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_YOURHVACINFO_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 14000,
+          "utility": 533.43
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_YOURSOLARINFO_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 14000,
+          "utility": 533.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOL_XX_4_CREATIVE_MANAGER_PLUGIN_FIGMA_CHECKLIST_2026-07-23.md",
+          "section": "creative-ad-creative",
+          "tokens": 15000,
+          "utility": 502.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOL_XX_5_CREATIVE_MANAGEMENT_PLUGIN_VIDEO_CHECKLIST_2026-07-23.md",
+          "section": "creative-ad-creative",
+          "tokens": 15000,
+          "utility": 502.1
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_STARTER_TEMPLATE_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 15000,
+          "utility": 497.96
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_LEADCARVAN_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 15000,
+          "utility": 497.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ADR_2026_05_25_ADAPTER_PROMOTION_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 14000,
+          "utility": 463.03
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_CRM_APP_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 14000,
+          "utility": 462.44
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/airtable-intake/market-checklist.md",
+          "section": "sales-pipeline",
+          "tokens": 17400,
+          "utility": 419.01
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DEPENDENCY_GYR_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 14000,
+          "utility": 391.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/START_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 14000,
+          "utility": 391.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_APP_SHELL_APP_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 14000,
+          "utility": 391.1
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_SITES_LEADCARVAN_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 20400,
+          "utility": 366.19
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PAGES_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 20400,
+          "utility": 366.12
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SECTION_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 20400,
+          "utility": 366.06
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMPONENT_STATE_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 15000,
+          "utility": 364.99
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOL_SHELL_APPS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 15000,
+          "utility": 364.96
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALGORITHM_INDEX_2026_07_10_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 14000,
+          "utility": 355.94
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARVAN_HEADERS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 25200,
+          "utility": 335.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SEARCH_PLATFORM_RUNTIME_DATABASE_PROOF_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 8400,
+          "utility": 296.42
+        },
+        {
+          "path": ".agents/Scrolls/checklists/EVENTS_INDEX_2_ANALYTICS_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 25200,
+          "utility": 295.99
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ICON_SLOT_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 25200,
+          "utility": 295.94
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MARKETING_PIXEL_TRACKING_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 25200,
+          "utility": 295.9
+        },
+        {
+          "path": ".agents/Scrolls/checklists/EVENTS_INDEX_2_ANALYTICS_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 14000,
+          "utility": 284.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_LOADING_EXPERIENCE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 25800,
+          "utility": 250.46
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WA_AAS_WORKFLOW_BUILDER_NODE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 25800,
+          "utility": 250.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARVAN_CREATIVE_BUILDER_TESTING_MATRIX_2026_07_21_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 30600,
+          "utility": 243.34
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARVAN_SURVEY_QUESTION_INDEX_2026_07_21_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 30600,
+          "utility": 243.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PIXEL_AND_EVENT_INSTRUMENTATION_INDEX_2026_07_17_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 30600,
+          "utility": 243.28
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_FINANCE_APP_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 16800,
+          "utility": 236.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/design_system/base/checklists/app-pages/apps/creative-app.md",
+          "section": "creative-ad-creative",
+          "tokens": 39200,
+          "utility": 235.51
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Techscrolls/checklists/micro-apps/currency-commodities-desk/market-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 28000,
+          "utility": 231.31
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/currency-commodities-desk/market-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 28000,
+          "utility": 231.28
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/direct-mail/market-checklist.md",
+          "section": "creative-media-pipeline",
+          "tokens": 9000,
+          "utility": 223.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/STABLE_TOOL_PROMOTION_INVENTORY_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 25200,
+          "utility": 220.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_PROVIDER_ABLY_MATRIX_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 25200,
+          "utility": 216.97
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PROJECTS_ADMIN_ACCORDION_PAGE_INDEX_2026_07_21_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 30600,
+          "utility": 210.87
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WORKFLOW_BUILDER_RYG_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 30600,
+          "utility": 210.83
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/airtable-crm-sync/market-checklist.md",
+          "section": "sales-pipeline",
+          "tokens": 33600,
+          "utility": 192.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/design_system/base/checklists/app-pages/apps/sandbox.md",
+          "section": "creative-video-motion",
+          "tokens": 39200,
+          "utility": 185.18
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LOADING_ANIMATION_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 30000,
+          "utility": 185.14
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/design_system/base/checklists/app-pages/apps/app-shell-next.md",
+          "section": "client-delivery-saas",
+          "tokens": 39200,
+          "utility": 185.11
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/design_system/base/checklists/app-pages/apps/crm-tool.md",
+          "section": "sales-pipeline",
+          "tokens": 39200,
+          "utility": 185.07
+        },
+        {
+          "path": ".agents/Scrolls/checklists/RESEARCH_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 30000,
+          "utility": 181.75
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_APP_AND_SERVICE_INDEX_2026_07_22_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 30600,
+          "utility": 178.14
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SCRIPT_TEST_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 14000,
+          "utility": 177.35
+        },
+        {
+          "path": ".agents/Scrolls/checklists/EVENTS_INDEX_3_CALENDAR_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 38000,
+          "utility": 169.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BACKEND_SITEMAP_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 43800,
+          "utility": 169.48
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITE_MAP_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 43800,
+          "utility": 169.45
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/lead-scoring/market-checklist.md",
+          "section": "sales-pipeline",
+          "tokens": 44000,
+          "utility": 147.05
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_FUNCTION_SCRIPT_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 43800,
+          "utility": 146.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_INGESTION_TOOLS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 43800,
+          "utility": 146.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUILDERS_WORKFLOWS_NODES_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 44400,
+          "utility": 144.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_CODEX_SPARK_MARKDOWN_INDEX_2026_06_22_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 44400,
+          "utility": 144.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOLS_PAGE_OWNERSHIP_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 44400,
+          "utility": 144.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_CREATIVE_APP_CHECKLIST_2026-07-23.md",
+          "section": "creative-media-pipeline",
+          "tokens": 14000,
+          "utility": 142.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/design_system/base/checklists/app-pages/apps/product-app.md",
+          "section": "creative-video-motion",
+          "tokens": 39200,
+          "utility": 142.1
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/design_system/base/checklists/app-pages/apps/roadmap.md",
+          "section": "creative-video-motion",
+          "tokens": 39200,
+          "utility": 142.08
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/design_system/base/checklists/app-pages/apps/project-management.md",
+          "section": "creative-video-motion",
+          "tokens": 39200,
+          "utility": 141.96
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALERTS_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 39000,
+          "utility": 139.33
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPO_SCRIPT_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 39000,
+          "utility": 139.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARVAN_FOOTER_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 57600,
+          "utility": 128.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARVAN_FOOTER_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 74000,
+          "utility": 127.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARAVAN_PRODUCT_GALLERY_INDEX_2026_07_10_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 44400,
+          "utility": 124.46
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/video-editor/market-checklist.md",
+          "section": "creative-video-motion",
+          "tokens": 45000,
+          "utility": 123.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LAUNCHPAD_APP_LOAD_STATUS_INDEX_2026_06_25_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 44400,
+          "utility": 122.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SCRIPT_TEST_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 20400,
+          "utility": 120.98
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DESIGN_SYSTEM_MIRRORED_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 21000,
+          "utility": 117.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUN_RUN_SCRIPTS_INDEX_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 22500,
+          "utility": 109.88
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Techscrolls/checklists/micro-apps/responsive-qa-lab/market-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 51000,
+          "utility": 106.89
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INTEGRATIONS_INDEX_2026_07_10_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 108000,
+          "utility": 95.9
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_SANDBOX_APPS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 67000,
+          "utility": 92.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/operational-readiness-completion-checklist.md",
+          "section": "sales-pipeline",
+          "tokens": 80000,
+          "utility": 90.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PAGE_ASSET_INDEX_2026_07_11_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 82500,
+          "utility": 89.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FINANCE_PRODUCTION_READINESS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 44400,
+          "utility": 88.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_FRONT_END_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 15000,
+          "utility": 88.26
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_PROJECT_MANAGEMENT_APP_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 15000,
+          "utility": 88.26
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PM_ROLLBACK_RUNBOOK_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 63000,
+          "utility": 86.01
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/micro-app-template/market-checklist.md",
+          "section": "unclassified",
+          "tokens": 24000,
+          "utility": 82.81
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Legalscrolls/checklists/legal-builders-workflows-checklist-2026-07-10.md",
+          "section": "client-delivery-saas",
+          "tokens": 66000,
+          "utility": 82.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMMANDS_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 30000,
+          "utility": 81.82
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUN_RUN_SCRIPTS_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 30600,
+          "utility": 80.18
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FINANCE_APP_SURFACES_REVIEW_2026_06_25_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 69000,
+          "utility": 79.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SANDBOX_DEPENDENCY_INVENTORY_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-media-pipeline",
+          "tokens": 25800,
+          "utility": 76.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/STRUCTURE_OWNERSHIP_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 70500,
+          "utility": 76.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIVE_PROJECTS_POSTGRES_TABLES_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 71400,
+          "utility": 75.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPORTS_WITHOUT_STRATEGY_INDEX_2026_06_26_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 74000,
+          "utility": 74.4
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DEPLOY_SECRETS_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 43800,
+          "utility": 73.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/leadcaravan-charts-page-improvements-2026-07-21.md",
+          "section": "lead-generation",
+          "tokens": 100800,
+          "utility": 73.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_CUSTOMER_SUCCESS_APP_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 18000,
+          "utility": 73.33
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARAVAN_CLOUDFLARE_STATE_2026_06_17_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 75000,
+          "utility": 71.98
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/CRM_DS_GAP_CLOSURE_2026-07-11.md",
+          "section": "sales-pipeline",
+          "tokens": 90000,
+          "utility": 71.57
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/crypto-analyzer/market-checklist.md",
+          "section": "sales-pipeline",
+          "tokens": 90000,
+          "utility": 71.46
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_CRM_PROJECTS_FINANCE_CREATIVE_PAGE_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 103600,
+          "utility": 70.79
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_PROPERTY_ENRICHMENT_CHECKLIST_2026_06_21_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 95000,
+          "utility": 67.11
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/PMscrolls/checklists/pm-builders-workflows-checklist-2026-07-10.md",
+          "section": "client-delivery-saas",
+          "tokens": 83000,
+          "utility": 65.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHECKLIST_RYG_24_7_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 99000,
+          "utility": 64.33
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMMANDS_INDEX_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 61000,
+          "utility": 64.25
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/social-accounts/market-checklist.md",
+          "section": "creative-social-swipe",
+          "tokens": 45000,
+          "utility": 64.18
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SAMPLE_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 84000,
+          "utility": 64.01
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DEPENDENCY_IMPACT_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 85000,
+          "utility": 63.32
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_APP_STRUCTURE_ADR_UI_KIT_BOUNDARY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 85000,
+          "utility": 63.23
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WA_AAS_PUBLIC_PAGE_BEST_PRACTICES_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25800,
+          "utility": 60.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIBRARIES_DIRECTORY_REPORT_2026_07_22_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 155000,
+          "utility": 59.92
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 107000,
+          "utility": 59.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DS-checklists/app-components/front-end-components.md",
+          "section": "creative-video-motion",
+          "tokens": 95200,
+          "utility": 58.09
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DS-checklists/app-components/mobile-components.md",
+          "section": "creative-video-motion",
+          "tokens": 95200,
+          "utility": 58.08
+        },
+        {
+          "path": ".agents/Scrolls/checklists/checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 107000,
+          "utility": 57.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DEPENDENCY_IMPACT_PER_APP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.88
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_CHAT_APP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.82
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_GAME_APP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.81
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0000_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.81
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0001_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.81
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0002_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.81
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0003_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.8
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0004_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.8
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0005_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.8
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0006_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.79
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0007_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.79
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0008_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.79
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0009_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0010_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0011_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0012_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0013_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0014_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0015_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0016_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DEPLOYMENT_SECRET_MANIFEST_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 57600,
+          "utility": 55.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0017_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0018_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0019_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0020_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.75
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0021_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.75
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0022_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.75
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0023_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.75
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0024_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.74
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0025_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.74
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0026_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.74
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0027_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.74
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0028_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0029_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0030_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0031_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0032_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.72
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0033_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.72
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0034_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.72
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0035_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.72
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0036_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0037_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0038_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0039_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0040_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0041_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0042_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0043_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0044_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0045_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0046_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0047_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0048_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0049_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0050_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0051_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0052_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.67
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0053_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.67
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0054_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.67
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0055_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.67
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0056_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0057_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0058_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0059_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0060_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0061_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0062_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0063_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0064_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0065_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0066_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0067_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0068_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0069_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0070_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0071_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0072_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0073_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0074_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0075_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DEPENDENCY_GYR_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 43800,
+          "utility": 55.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0076_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0077_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0078_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0079_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0080_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0081_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0082_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0083_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0084_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0085_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0086_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0087_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0088_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0089_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0090_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0091_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0092_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0093_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0094_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0095_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0096_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0097_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0098_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0099_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0100_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0101_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0102_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0103_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0104_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0105_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0106_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0107_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0108_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0109_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0110_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0111_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0112_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0113_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0114_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0115_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0116_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0117_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0118_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.54
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0119_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.54
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0120_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.54
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0121_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.54
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0122_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.54
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0123_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.54
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0124_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.53
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0125_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.53
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0126_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.53
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0127_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.53
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0128_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.53
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0129_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.53
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0130_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0131_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0132_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0133_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0134_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0135_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0136_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.51
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0137_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.51
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0138_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.51
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0139_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.51
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0140_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.51
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0141_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.51
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUCKET_0142_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.51
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIBRARIES_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.5
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOL_GAME_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.5
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOL_ROADMAP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 14000,
+          "utility": 55.5
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/currency-commodities/market-checklist.md",
+          "section": "revenue-measurement",
+          "tokens": 90000,
+          "utility": 54.85
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/voice-assistant/market-checklist.md",
+          "section": "enablement-platform",
+          "tokens": 45000,
+          "utility": 54.72
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/world-builder/market-checklist.md",
+          "section": "enablement-platform",
+          "tokens": 45000,
+          "utility": 54.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIVE_PROJECTS_AIRTABLE_FIELDS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 103600,
+          "utility": 51.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SERVER_LAUNCHER_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 15000,
+          "utility": 51.71
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Productscrolls/checklists/product-builders-workflows-checklist-2026-07-10.md",
+          "section": "client-delivery-saas",
+          "tokens": 104400,
+          "utility": 51.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INTEGRATIONS_API_VS_MCP_COMPLETION_2026_07_10_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 202000,
+          "utility": 50.6
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Techscrolls/checklists/tech-builders-workflows-checklist-2026-07-10.md",
+          "section": "creative-ad-creative",
+          "tokens": 147600,
+          "utility": 50.43
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FINANCE_APP_30_DAY_TOOLTIP_ONBOARDING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 140400,
+          "utility": 50.4
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_PLATFORM_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 198000,
+          "utility": 50.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ADR_CLIENT_DNS_AND_MAILGUN_DOMAIN_OWNERSHIP_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 106200,
+          "utility": 50.16
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_NEXT_30_DAY_TOOLTIP_ONBOARDING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 178200,
+          "utility": 49.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CREATIVE_APP_30_DAY_TOOLTIP_ONBOARDING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 183600,
+          "utility": 49.32
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMPONENT_PROMOTION_TARGETS_2026_06_19_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 149000,
+          "utility": 48.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SANDBOX_LATEST_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 110000,
+          "utility": 48.67
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Creativescrolls/checklists/creative-builders-workflows-checklist-2026-07-10.md",
+          "section": "lead-generation",
+          "tokens": 154000,
+          "utility": 47.98
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_LEGAL_APP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 16800,
+          "utility": 46.06
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_PRODUCT_APP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 16800,
+          "utility": 46.06
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APPS_TECH_APP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 16800,
+          "utility": 46.06
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/.agents/knowledge-base/Scrolls/policies/review-checklist.md",
+          "section": "enablement-platform",
+          "tokens": 72000,
+          "utility": 44.98
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SOURCED_ASSET_INVENTORY_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-media-pipeline",
+          "tokens": 43800,
+          "utility": 44.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CODEX_SPARK_MULTI_AGENT_PROCESS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-media-pipeline",
+          "tokens": 44400,
+          "utility": 44.04
+        },
+        {
+          "path": ".agents/Scrolls/checklists/OVERLAY_COMPONENTS_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 121000,
+          "utility": 43.87
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/housing-analyzer/market-checklist.md",
+          "section": "revenue-measurement",
+          "tokens": 90000,
+          "utility": 43.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/NICHE_TEMPLATES_ASTRO_CONVENTION_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 189000,
+          "utility": 43.53
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_ROUTE_INVENTORY_2026_06_18_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 185000,
+          "utility": 43.28
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 123000,
+          "utility": 43.14
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/trigger-links/market-checklist.md",
+          "section": "revenue-measurement",
+          "tokens": 110000,
+          "utility": 42.76
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Techscrolls/checklists/micro-apps/_template/market-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 150600,
+          "utility": 42.26
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SANDBOX_30_DAY_TOOLTIP_ONBOARDING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 167400,
+          "utility": 42.25
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MUST_FINISH_MATRIX.md",
+          "section": "creative-video-motion",
+          "tokens": 142200,
+          "utility": 41.98
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MUST_FINISH_MATRIX_BY_OWNER.md",
+          "section": "creative-video-motion",
+          "tokens": 142200,
+          "utility": 41.97
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPO_SIZE_INDEX_AND_PORTING_STRATEGY_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 57600,
+          "utility": 41.96
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PASS_1_INVENTORY_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 58800,
+          "utility": 41.19
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/macro-recorder/market-checklist.md",
+          "section": "unclassified",
+          "tokens": 67000,
+          "utility": 41.08
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Creativescrolls/checklists/CREATIVE_CHECKLIST_SCOUT_TRIAGE_2026-06-20.md",
+          "section": "creative-video-motion",
+          "tokens": 147000,
+          "utility": 40.33
+        },
+        {
+          "path": ".agents/Scrolls/checklists/full-ga-wave-0-inventory.md",
+          "section": "sales-pipeline",
+          "tokens": 214000,
+          "utility": 40.16
+        },
+        {
+          "path": ".agents/Scrolls/checklists/EVENTS_INDEX_1_PLATFORM_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 133200,
+          "utility": 39.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FINANCE_P0_OPS_PUNCHLIST.md",
+          "section": "direct-payments",
+          "tokens": 299000,
+          "utility": 38.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SQL_FILE_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 207200,
+          "utility": 38.41
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/responsive-qa-lab/market-checklist.md",
+          "section": "unclassified",
+          "tokens": 51000,
+          "utility": 38.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_TOOL_30_DAY_TOOLTIP_ONBOARDING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 210600,
+          "utility": 38.02
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPORT_DOC_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 20400,
+          "utility": 37.83
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DS_OPTIMIZATION_PHASE_3.md",
+          "section": "direct-payments",
+          "tokens": 252000,
+          "utility": 36.67
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_APP_SEVERITY_CONFIRMATION_2026_06_15_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 166000,
+          "utility": 36.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SOUND_TOGGLE_DS_HEADERS_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 203000,
+          "utility": 35.96
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_APP_30_DAY_TOOLTIP_ONBOARDING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 196200,
+          "utility": 35.82
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/dev/market-checklist.md",
+          "section": "unclassified",
+          "tokens": 55000,
+          "utility": 35.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PROJECT_MANAGEMENT_30_DAY_TOOLTIP_ONBOARDING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 198000,
+          "utility": 35.47
+        },
+        {
+          "path": ".agents/Scrolls/checklists/X_REPORTS_DESIGN_SYSTEM_CHECKLISTS_APP_TOKENIZATION_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 36600,
+          "utility": 35.36
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_HANDROLLED_CONSOLIDATION_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 181000,
+          "utility": 34.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/YOURSOLARINFO_DESIGN_AUDIT_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 238000,
+          "utility": 34.23
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DESIGN_TOKENIZATION_BY_EXPERIENCE_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 206000,
+          "utility": 33.94
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SOURCED_ASSET_INVENTORY_INBOUND_2026_06_25_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-media-pipeline",
+          "tokens": 57600,
+          "utility": 33.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MOBILE_APP_REVIEW_2026_06_26_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 184000,
+          "utility": 32.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DAVINCI_RESOLVE_MCP_AND_API_REPORT_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 74000,
+          "utility": 32.53
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/_template/market-checklist.md",
+          "section": "revenue-measurement",
+          "tokens": 150600,
+          "utility": 32.34
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LOADING_EXPERIENCES_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 24000,
+          "utility": 31.97
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Legalscrolls/checklists/LEGAL_APP_COMPLETION_CHECKLIST.md",
+          "section": "direct-payments",
+          "tokens": 290000,
+          "utility": 31.78
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/ubuntu-server-access/market-checklist.md",
+          "section": "unclassified",
+          "tokens": 86000,
+          "utility": 31.72
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/hiring-signal-monitor/market-checklist.md",
+          "section": "overhead-docs",
+          "tokens": 49200,
+          "utility": 31.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FLAT_COSTS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 198000,
+          "utility": 31.46
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALL_APPS_TOOLS_SITES_ROUTE_ASSET_INDEX_2026_07_15_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 76500,
+          "utility": 31.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BACKEND_ACTION_INVENTORY_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 172800,
+          "utility": 30.98
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_CLEANUP_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 172000,
+          "utility": 30.4
+        },
+        {
+          "path": ".agents/Scrolls/checklists/EVENTS_INDEX_3_CALENDAR_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_AGENTS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_SCROLLS_STRATEGIES_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ORDER_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PORTS_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPORTS_WITHOUT_STRATEGY_INDEX_2026_06_26_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SCRIPT_INVENTORY_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SIDEBAR_STYLING_INDEX_2026_06_26_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TESTING_SCRIPT_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25200,
+          "utility": 30.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_CLAUDE_COMMANDS_FAITHFUL_RUNNER_CHECKLIST_2026-07-10.md",
+          "section": "creative-ad-creative",
+          "tokens": 244500,
+          "utility": 29.9
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ASSET_AND_BLOB_STORAGE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25800,
+          "utility": 29.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/GITHUB_ACTIONS_WORKFLOW_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25800,
+          "utility": 29.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PLATFORM_EVENTS_STRATEGY_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 25800,
+          "utility": 29.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_KNOWLEDGE_BASE_DESIGN_SYSTEM_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 43800,
+          "utility": 29.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_DOCUMENT_SENDING_GAP_ANALYSIS_2026_06_22_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 241000,
+          "utility": 28.93
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CSS_HTML_FILE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 44400,
+          "utility": 28.92
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AOV_LTV_OFFER_TESTS_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 376200,
+          "utility": 28.69
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/legacy/platform/observability/PRODUCTION_LOGGING_CHECKLIST.md",
+          "section": "direct-payments",
+          "tokens": 347000,
+          "utility": 28.42
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PRODUCTION_LOGGING_CHECKLIST.md",
+          "section": "direct-payments",
+          "tokens": 347000,
+          "utility": 28.32
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 280000,
+          "utility": 28.03
+        },
+        {
+          "path": ".agents/Scrolls/checklists/GUARDRAIL_FLAG_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 219000,
+          "utility": 27.36
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Financescrolls/checklists/finance-builders-workflows-checklist-2026-07-10.md",
+          "section": "client-delivery-saas",
+          "tokens": 193200,
+          "utility": 27.33
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/characters/market-checklist.md",
+          "section": "enablement-platform",
+          "tokens": 90000,
+          "utility": 26.98
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/creative-builder/market-checklist.md",
+          "section": "enablement-platform",
+          "tokens": 90000,
+          "utility": 26.97
+        },
+        {
+          "path": ".agents/Scrolls/checklists/by-source/design_system/base/SCRIPT_FINISH_CHECKLIST.md",
+          "section": "direct-payments",
+          "tokens": 340200,
+          "utility": 26.91
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SOC_1_OUT_OF_SCOPE_MEMO_2026_06_15_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 58000,
+          "utility": 26.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMPONENT_MIRROR_MATRIX_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 204000,
+          "utility": 26.11
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TYPESCRIPT_FILE_INVENTORY_2026_06_25_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 201600,
+          "utility": 25.88
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LAUNCHER_LIVE_PROOF_INCIDENT_20260618_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 239400,
+          "utility": 25.84
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SANDBOX_COMPONENT_CLASSIFICATION_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 242000,
+          "utility": 25.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AGENTS_MARKDOWN_FILE_INDEX_2026_07_22_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_GROUP_CAPABILITY_COMPARISON_INDEX_2026_07_20_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_HOTKEY_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FRONTEND_UI_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_MODELS_CLAUDE_COMMANDS_INDEX_SITE_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_MODELS_CLAUDE_SKILLS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_MODELS_CODEX_PROMPTS_INDEX_SITE_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIBRARIES_DIRECTORY_INDEX_2026_07_22_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MASTER_STRATEGIST_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/OVERLAY_COMPONENTS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/RBAC_APP_TOOL_INDEX_2026_07_17_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30000,
+          "utility": 25.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALL_APPS_TOOLS_DATA_MODEL_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30600,
+          "utility": 24.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_PAGE_HYDRATION_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30600,
+          "utility": 24.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/NOTIFICATIONS_ACROSS_APPS_AND_TOOLS_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 30600,
+          "utility": 24.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ANIMATION_SYSTEM_EXPERT_REVIEW_2026_06_16_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 216000,
+          "utility": 24.46
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INFRA_DRIFT_GAP_REPORT_2026_07_02_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 288000,
+          "utility": 24.43
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PROJECT_MANAGEMENT_SEVERITY_REVIEW_2026_06_15_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 244000,
+          "utility": 24.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUILDERS_WORKFLOWS_NODES_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 250000,
+          "utility": 24.39
+        },
+        {
+          "path": ".agents/Scrolls/checklists/04_SEARCH_FILTER_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 293000,
+          "utility": 24.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TERMINAL_CUSTOMIZATION_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 210600,
+          "utility": 24.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ELECTRON_SETUP_GUIDE_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 329000,
+          "utility": 23.84
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_VS_SALESFORCE_HUBSPOT_GHL_COMPARISON_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 415000,
+          "utility": 23.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_APP_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 325000,
+          "utility": 23.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/cto-assessment-strengths-preservation-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 259200,
+          "utility": 23.39
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PROFILE_TEAM_PERSISTENCE_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 219600,
+          "utility": 23.29
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_SCROLLS_INDEXES_SQL_FILE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 102200,
+          "utility": 23.09
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DATABASE_MIGRATION_TOOLING_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 103600,
+          "utility": 22.88
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PRODUCTION_STARTUP_GUARDRAILS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 259200,
+          "utility": 22.52
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/app-shell-builders-workflows-checklist-2026-07-10.md",
+          "section": "creative-ad-creative",
+          "tokens": 328800,
+          "utility": 22.18
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/PMscrolls/checklists/PM_DS_GAP_CLOSURE_2026-07-11.md",
+          "section": "client-delivery-saas",
+          "tokens": 242200,
+          "utility": 21.99
+        },
+        {
+          "path": ".agents/Scrolls/checklists/STRATEGY_DOC_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 34200,
+          "utility": 21.97
+        },
+        {
+          "path": ".agents/Scrolls/checklists/S_BY_SOURCE_DESIGN_SYSTEM_BASE_CHECKLISTS_APP_PAGES_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 57600,
+          "utility": 21.93
+        },
+        {
+          "path": ".agents/Scrolls/checklists/URCE_DESIGN_SYSTEM_BASE_CHECKLISTS_APP_TOKENIZATION_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 57600,
+          "utility": 21.92
+        },
+        {
+          "path": ".agents/Scrolls/checklists/sidebar-structural-standardization-checklist-2026-07-07.md",
+          "section": "sales-pipeline",
+          "tokens": 290000,
+          "utility": 21.63
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/ai-studio/market-checklist.md",
+          "section": "creative-media-pipeline",
+          "tokens": 90000,
+          "utility": 21.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/UNSPLASH_IMAGE_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "creative-copy-content",
+          "tokens": 98000,
+          "utility": 21.61
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/metahuman-studio/market-checklist.md",
+          "section": "creative-media-pipeline",
+          "tokens": 90000,
+          "utility": 21.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/STARTER_TEMPLATE_TEMPLATES_STABILIZATION_CHECKLIST_2026_06_27_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 110000,
+          "utility": 21.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ADR_2026_06_15_BLENDER_GAME_ASSET_PIPELINE_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 278000,
+          "utility": 21.27
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_PRODUCTION_READINESS_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 323000,
+          "utility": 21.21
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CLIENT_DNS_ONBOARDING_RUNBOOK_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 241200,
+          "utility": 21.05
+        },
+        {
+          "path": ".agents/Scrolls/checklists/EMAIL_BUILDER_PARITY_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 378000,
+          "utility": 20.54
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/agent-builder/market-checklist.md",
+          "section": "enablement-platform",
+          "tokens": 120600,
+          "utility": 20.01
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CustomerSuccessscrolls/checklists/LEAD_CARAVAN_BOOKING_SCHEDULER_CHECKLIST_2026-06-23.md",
+          "section": "lead-generation",
+          "tokens": 412200,
+          "utility": 19.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DESIGN_TOKENIZATION_AUDIT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 266000,
+          "utility": 19.24
+        },
+        {
+          "path": ".agents/Scrolls/checklists/projects-swarm-activity-ledger-postgres-checklist-2026-07-22.md",
+          "section": "client-delivery-saas",
+          "tokens": 273000,
+          "utility": 19.14
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CLOUDFLARE_FOR_SAAS_CLIENT_DNS_ONBOARDING_CHECKLIST.md",
+          "section": "lead-generation",
+          "tokens": 406000,
+          "utility": 19.13
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_SCROLLS_INDEXES_CHECKLIST_RYG_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 39000,
+          "utility": 19.11
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPORTS_LAUNCH_AGENTS_SCROLLS_INDEXES_CHECKLIST_RYG_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 39000,
+          "utility": 19.1
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHART_AUDIT_AND_IMPROVEMENT_PLAN_2026_06_18_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 278000,
+          "utility": 18.72
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PROJECTS_RECURRING_BILLING_DESIGN_CHECKLIST_2026-07-23.md",
+          "section": "recurring-revenue",
+          "tokens": 489000,
+          "utility": 18.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DESIGN_SYSTEM_HANDROLLED_TIER2_TIER3_AUDIT_2026_07_11_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 126000,
+          "utility": 18.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TS_CONTRACTS_AND_DTOS_INVENTORY_2026_06_26_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 278000,
+          "utility": 18.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WORKFLOW_BUILDER_RYG_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 335000,
+          "utility": 18.03
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INTEGRATIONS_INDEX_2026_07_10_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 131400,
+          "utility": 17.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/KOTLIN_SOURCE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 131400,
+          "utility": 17.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_CORE_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 324000,
+          "utility": 17.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_APP_MULTI_AGENT_REVIEW_2026_06_15_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 421000,
+          "utility": 17.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INTEGRATIONS_REPORT_2026_07_10_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 390000,
+          "utility": 17.53
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MCP_INTEGRATION_CANDIDATES_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 327600,
+          "utility": 17.47
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_SALES_LEADERBOARD_GAP_REPORT_2026_06_22_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 345000,
+          "utility": 17.42
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PERF_BASELINE_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 343800,
+          "utility": 17.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_PRODUCTION_READINESS_ASSESSMENT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 391000,
+          "utility": 17.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SOLAR_SOURCE_INVENTORY_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 134400,
+          "utility": 17.29
+        },
+        {
+          "path": ".agents/Scrolls/checklists/cto-move-12-staging-preview-environments-checklist.md",
+          "section": "creative-video-motion",
+          "tokens": 304000,
+          "utility": 17.14
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AGENT_WORK_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ASTRO_FILES_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHECKLIST_RYG_YELLOW_RED_LIST_2026_06_30_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CLIENTS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DEPENDENCY_MATRIX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INDEX_REPORTS_REPORTS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PAGE_ASSET_INDEX_2026_07_11_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.85
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PORTS_MANAGEMENT_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.85
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPORTS_REPORTS_FRONTEND_AND_DESIGN_COMPONENT_INDEX_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.85
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SCROLLS_ORGANIZATION_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.85
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOLS_INDEX_2026_07_05_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.85
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOLS_PRODUCTION_DIFFICULTY_ADOPTION_INDEX_2026_06_11_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.85
+        },
+        {
+          "path": ".agents/Scrolls/checklists/UI_MIRROR_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.84
+        },
+        {
+          "path": ".agents/Scrolls/checklists/UNSPLASH_IMAGE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 43800,
+          "utility": 16.84
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/legacy/crm-launch-checklist.md",
+          "section": "direct-payments",
+          "tokens": 583200,
+          "utility": 16.8
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/legacy/memory/crm-launch-checklist.md",
+          "section": "direct-payments",
+          "tokens": 583200,
+          "utility": 16.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SECRET_ROTATION_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 336000,
+          "utility": 16.76
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/user-profile-page-benchmark-checklist.md",
+          "section": "recurring-revenue",
+          "tokens": 596000,
+          "utility": 16.67
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/app-shell-next.md",
+          "section": "client-delivery-saas",
+          "tokens": 358500,
+          "utility": 16.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AGENT_SKILL_OPERATING_INDEX_2026_06_27_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 44400,
+          "utility": 16.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALL_ROUTE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 44400,
+          "utility": 16.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/EVENTS_INDEX_1_PLATFORM_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 44400,
+          "utility": 16.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ROUTE_MASTER_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 44400,
+          "utility": 16.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SANDBOX_TO_APP_PAGE_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 44400,
+          "utility": 16.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/STANDALONE_SITES_ROUTING_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 44400,
+          "utility": 16.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SUCCESS_PRODUCT_LEGAL_TECH_GAME_PAGE_INDEX_2026_07_16_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 44400,
+          "utility": 16.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WA_AAS_SALES_SEND_YAML_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 44400,
+          "utility": 16.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ADR_CHAT_NODE_TOOLS_BEHIND_GATEWAY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 345600,
+          "utility": 16.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/backend-hydration-shard-16-app-shell-sandbox-tools-2026-07-21.md",
+          "section": "lead-generation",
+          "tokens": 513800,
+          "utility": 15.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/GENUINE_REDS_FIX_LOG_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 320600,
+          "utility": 15.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/01_FINANCE_PRICING_CHECKLIST_2026-07-23.md",
+          "section": "recurring-revenue",
+          "tokens": 594000,
+          "utility": 15.42
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BACKEND_ROUTE_PERMISSION_MATRIX_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 374400,
+          "utility": 15.4
+        },
+        {
+          "path": ".agents/Scrolls/checklists/GAME_DEVICE_TYPE_USER_LOCATION_REPORT_2026_07_20_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 329000,
+          "utility": 15.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ASSET_NAMING_CONVENTION_CHECKLIST_2026-07-23.md",
+          "section": "creative-media-pipeline",
+          "tokens": 120000,
+          "utility": 15.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ADR_2026_05_28_MODEL_MANAGEMENT_SCHEMA_LINKAGE_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 336000,
+          "utility": 14.95
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Productscrolls/checklists/product-app.md",
+          "section": "creative-video-motion",
+          "tokens": 358500,
+          "utility": 14.78
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/PMscrolls/checklists/project-management.md",
+          "section": "creative-video-motion",
+          "tokens": 358500,
+          "utility": 14.77
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Legalscrolls/checklists/legal-app.md",
+          "section": "creative-video-motion",
+          "tokens": 358500,
+          "utility": 14.77
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/sandbox.md",
+          "section": "creative-video-motion",
+          "tokens": 358500,
+          "utility": 14.75
+        },
+        {
+          "path": ".agents/Scrolls/checklists/cto-move-13-sops-secret-rotation-checklist.md",
+          "section": "sales-pipeline",
+          "tokens": 460000,
+          "utility": 14.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_APP_STYLING_REVIEW_AND_TOKEN_FIXES_2026_06_22_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 344000,
+          "utility": 14.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/X_REPORTS_REPORTS_DATA_SECURITY_COMPLIANCE_SQL_FILE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 102200,
+          "utility": 14.26
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_MOVE_INTERNAL_REFS_FOLLOWUP_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 538800,
+          "utility": 14.12
+        },
+        {
+          "path": ".agents/Scrolls/checklists/THIN_APPS_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 367200,
+          "utility": 13.84
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AGENT_TOOLS_RYG_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 362000,
+          "utility": 13.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOOLS_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 52800,
+          "utility": 13.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/USER_TESTING_RUNBOOK_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 428000,
+          "utility": 13.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_CONTACT_ENRICHMENT_STRATEGY_2026_06_21_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 492000,
+          "utility": 13.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMPONENT_INVENTORY_2026_06_18_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 372000,
+          "utility": 13.33
+        },
+        {
+          "path": ".agents/Scrolls/checklists/03_MATCHING_RANKING_SCORING_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 445000,
+          "utility": 13.27
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/tools/utilities-status/market-checklist.md",
+          "section": "overhead-docs",
+          "tokens": 57400,
+          "utility": 13.2
+        },
+        {
+          "path": ".agents/Scrolls/checklists/02_SCHEDULING_TIME_CHECKLIST_2026-07-23.md",
+          "section": "recurring-revenue",
+          "tokens": 618000,
+          "utility": 13.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_COLOR_TOKEN_CLEANUP_CHECKLIST_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 379000,
+          "utility": 13.01
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SITES_STRUCTURED_DATA_AUDIT_2026_06_18_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 597800,
+          "utility": 12.91
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ADR_CHAT_RBAC_MANAGER_OVERRIDES_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 388800,
+          "utility": 12.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DESIGN_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 397000,
+          "utility": 12.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ADR_2026_06_15_DECLARED_VS_STORED_OVERLAY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 386400,
+          "utility": 12.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMPONENT_STATE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 58200,
+          "utility": 12.34
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 107000,
+          "utility": 11.19
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "label": "Core value",
+      "tokens": 47018900,
+      "muP": 9.92,
+      "sigmaP": 0.29,
+      "checklists": [
+        {
+          "path": ".agents/Scrolls/checklists/CUSTOMER_SUCCESS_PROD_READINESS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 511000,
+          "utility": 12.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_SHELL_UX_REVIEW_2026_07_20_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 484000,
+          "utility": 12.29
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CONTROLLER_GAME_LINK_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 408000,
+          "utility": 12.06
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PRODUCT_APP_ERP_BENCHMARK_2026_06_19_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 484800,
+          "utility": 11.95
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WINDOWS_INSTALLATION_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 577000,
+          "utility": 11.8
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ATTACK_SURFACE_REVIEW_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 876600,
+          "utility": 11.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/19_SQL_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 484400,
+          "utility": 11.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ASTRO_TO_CREATIVE_LANDING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 582000,
+          "utility": 11.42
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_CONTACTS_PAGE_UX_REVIEW_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 515200,
+          "utility": 11.24
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CUSTOMER_SUCCESS_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 107000,
+          "utility": 11.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEGAL_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 107000,
+          "utility": 11.15
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PRODUCT_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 107000,
+          "utility": 11.12
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PROJECTS_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 107000,
+          "utility": 11.1
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ASTRO_FILES_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 864000,
+          "utility": 10.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PROJECT_MANAGEMENT_ROUTING_REVIEW_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 532000,
+          "utility": 10.47
+        },
+        {
+          "path": ".agents/Scrolls/checklists/app-checklist-gap-audit-2026-06-04.md",
+          "section": "direct-payments",
+          "tokens": 955200,
+          "utility": 10.32
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/crm-builders-workflows-checklist-2026-07-10.md",
+          "section": "sales-pipeline",
+          "tokens": 581000,
+          "utility": 10.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ASSET_INTAKE_AND_MEDIA_MIGRATION_CHECKLIST_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 480200,
+          "utility": 10.32
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SQL_FILE_PORT_APP_REFERENCE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 70000,
+          "utility": 10.23
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WHAT_USERS_WILL_SEE_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 653000,
+          "utility": 10.18
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FONT_DEBT_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 116000,
+          "utility": 10.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CLOUDFLARE_BUILDOUT_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 284000,
+          "utility": 10.04
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_IMPROVEMENT_AUDIT_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 630000,
+          "utility": 9.9
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PRODUCT_APP_TO_ERP_STRATEGY_2026_06_19_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 487200,
+          "utility": 9.79
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_PROPERTY_ENRICHMENT_STRATEGY_2026_06_21_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 563000,
+          "utility": 9.75
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_HEADER_CLASS_UNIFICATION_REPORT_2026_06_30_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 485000,
+          "utility": 9.75
+        },
+        {
+          "path": ".agents/Scrolls/checklists/17_DEPLOY_SRE_COMPUTE_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 227000,
+          "utility": 9.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_PROVIDER_CAPABILITY_INVENTORY_2026_07_11_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 477000,
+          "utility": 9.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALL_APPS_LATEST_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 590000,
+          "utility": 9.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AUDIT_LATEST_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 121000,
+          "utility": 9.65
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/legacy/memory/markdown-management-checklist.md",
+          "section": "lead-generation",
+          "tokens": 782600,
+          "utility": 9.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/markdown-management-checklist.md",
+          "section": "lead-generation",
+          "tokens": 782600,
+          "utility": 9.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WA_AAS_CLOUDFLARE_502_FIX_CHECKLIST_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 481500,
+          "utility": 9.52
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DESKTOP_APP_REVIEW_2026_06_26_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 566400,
+          "utility": 9.47
+        },
+        {
+          "path": ".agents/Scrolls/checklists/KOTLIN_GRADLE_CODEBASE_REVIEW_2026_06_17_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 307800,
+          "utility": 9.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_SHELL_UI_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 605000,
+          "utility": 9.07
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CACHE_OPTIMIZATION_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 514000,
+          "utility": 8.94
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CSS_IMPROVEMENT_CLOSEOUT_2026_06_16_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 179000,
+          "utility": 8.87
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CREATIVE_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 130000,
+          "utility": 8.83
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MOBILE_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 131000,
+          "utility": 8.79
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SANDBOX_COMPONENTS_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 131000,
+          "utility": 8.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CUSTOMER_SUCCESS_WRITE_PATH_DESIGN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 700000,
+          "utility": 8.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/rbac-hardening-2026-07-11.md",
+          "section": "sales-pipeline",
+          "tokens": 741600,
+          "utility": 8.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_APP_PRODUCTION_READINESS_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 622000,
+          "utility": 8.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/QUARTERLY_RETENTION_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 730800,
+          "utility": 8.6
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Creativescrolls/checklists/CREATIVE_APP_USER_READINESS_CHECKLIST.md",
+          "section": "lead-generation",
+          "tokens": 984000,
+          "utility": 8.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SERVICE_OPTIMIZATION_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 628500,
+          "utility": 8.61
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARAVAN_MOBILE_ONBOARDING_REPORT_2026_06_15_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 611000,
+          "utility": 8.45
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPO_SIZE_INDEX_AND_PORTING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 344000,
+          "utility": 8.39
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CLOUDFLARE_FOR_SAAS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 612000,
+          "utility": 8.39
+        },
+        {
+          "path": ".agents/Scrolls/checklists/YEARLY_RETENTION_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 750600,
+          "utility": 8.26
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ASSET_AND_BLOB_STORAGE_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 346000,
+          "utility": 8.23
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TEAM_PROFILE_INTEGRATIONS_INVENTORY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 554400,
+          "utility": 8.23
+        },
+        {
+          "path": ".agents/Scrolls/checklists/backend-hydration-shard-14-app-shell-sandbox-tools-2026-07-21.md",
+          "section": "lead-generation",
+          "tokens": 955200,
+          "utility": 8.13
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MASTER_CHIEF_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 86400,
+          "utility": 8.06
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_INGESTION_TOOLS_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 702800,
+          "utility": 7.83
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DS_OPTIMIZATION_PHASE_2.md",
+          "section": "client-delivery-saas",
+          "tokens": 639800,
+          "utility": 7.77
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/PMscrolls/checklists/CREDENTIAL_AND_TESTING_PASS_CHECKLIST.md",
+          "section": "direct-payments",
+          "tokens": 1427400,
+          "utility": 7.74
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BROWSER_MUTATION_INVENTORY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 685800,
+          "utility": 7.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AI_NATIVE_OS_PHASE_SPEC_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 628000,
+          "utility": 7.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALGORITHM_INDEX_2026_07_10_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 90600,
+          "utility": 7.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WA_AAS_ENV_PATCH_CHECKLIST_CHECKLIST_2026-07-23.md",
+          "section": "direct-payments",
+          "tokens": 1093000,
+          "utility": 7.32
+        },
+        {
+          "path": ".agents/Scrolls/checklists/RLS_IMPLEMENTATION_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 832000,
+          "utility": 7.14
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WORK_SUMMARY_2026_04_28_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 736200,
+          "utility": 7.12
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/ui-ux/p0-need-to-have-checklist.md",
+          "section": "sales-pipeline",
+          "tokens": 817000,
+          "utility": 7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_EXPERIENCE_IMPROVEMENT_STRATEGY_2026_06_29_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 732000,
+          "utility": 6.98
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SHELL_PAGES_REDISTRIBUTION_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 399000,
+          "utility": 6.98
+        },
+        {
+          "path": ".agents/Scrolls/checklists/security-audit-remediation-2026-06-18.md",
+          "section": "client-delivery-saas",
+          "tokens": 756000,
+          "utility": 6.96
+        },
+        {
+          "path": ".agents/Scrolls/checklists/VIDEO_EDITING_AND_PUBLISHING_WORKFLOW_REPORT_2026_06_21_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 979000,
+          "utility": 6.82
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_APP_SURFACE_REVIEW_2026_06_25_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 653000,
+          "utility": 6.78
+        },
+        {
+          "path": ".agents/Scrolls/checklists/UI_MIRROR_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "creative-copy-content",
+          "tokens": 277000,
+          "utility": 6.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LEADCARAVAN_HEADER_CATEGORY_VARIANTS_2026_07_10_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 198000,
+          "utility": 6.71
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMMANDS_VS_BUN_RUN_OVERLAP_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 310000,
+          "utility": 6.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUN_RUN_DEV_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 670500,
+          "utility": 6.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMMIT_OPTIMIZATION_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 399000,
+          "utility": 6.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/05_SORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 102000,
+          "utility": 6.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DEX_REPORTS_KNOWLEDGE_BASE_SCROLLS_INDEXES_SQL_FILE_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 102200,
+          "utility": 6.56
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_RUNTIME_PROOF_2026_06_25_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 201000,
+          "utility": 6.51
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AGENT_TASK_TELEMETRY_AND_MODEL_ROUTING_DESIGN_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 627000,
+          "utility": 6.39
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SANDBOX_ROUTING_AUDIT_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 805000,
+          "utility": 6.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LINTING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 704200,
+          "utility": 6.32
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUN_RUN_BUILD_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 683000,
+          "utility": 6.24
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SERVER_LAUNCHER_VM_OS_RECOMMENDATION_REPORT_2026_06_29_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 333000,
+          "utility": 6.19
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_READ_WRITE_DATA_FOOTPRINT_2026_06_26_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 1030400,
+          "utility": 6.19
+        },
+        {
+          "path": ".agents/Scrolls/checklists/wa-aas-sales-send-yaml-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 840600,
+          "utility": 6.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MODEL_MANAGEMENT_WHOLE_REPO_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 1052000,
+          "utility": 6.07
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DAVINCI_RESOLVE_SCRIPTING_API_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 337000,
+          "utility": 5.94
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMPONENT_AND_ASSET_DEBT_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 187000,
+          "utility": 5.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SEARCH_LOCAL_FILTER_INVENTORY_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 113000,
+          "utility": 5.69
+        },
+        {
+          "path": ".agents/Scrolls/checklists/JAVASCRIPT_FILES_INDEX_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 131400,
+          "utility": 4.81
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "label": "Mid book",
+      "tokens": 47070600,
+      "muP": 5.7,
+      "sigmaP": 0.28,
+      "checklists": [
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_EXPERIENCE_ACROSS_APPS_2026_06_29_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 707000,
+          "utility": 6.18
+        },
+        {
+          "path": ".agents/Scrolls/checklists/linkedin-hosted-browser-service-checklist.md",
+          "section": "lead-generation",
+          "tokens": 1126000,
+          "utility": 6.17
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SERVER_LAUNCHER_LOG_UX_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 354000,
+          "utility": 5.84
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CREATIVE_COPY_GENERATION_SURVEY_2026_07_10_CHECKLIST_2026-07-23.md",
+          "section": "creative-video-motion",
+          "tokens": 790200,
+          "utility": 5.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/P1_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 903600,
+          "utility": 5.66
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PWA_INSTALLATION_GUIDE_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 1067000,
+          "utility": 5.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUILD_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 891000,
+          "utility": 5.57
+        },
+        {
+          "path": ".agents/Scrolls/checklists/cto-move-10-backend-service-tests-checklist.md",
+          "section": "creative-video-motion",
+          "tokens": 848400,
+          "utility": 5.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_APP_STRUCTURE_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 776000,
+          "utility": 5.44
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CUSTOMER_SUCCESS_APP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 363600,
+          "utility": 5.42
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIVE_FINANCE_POSTGRES_TABLES_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 590800,
+          "utility": 5.27
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PROJECT_MANAGEMENT_LAUNCH_RUNBOOK_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 786000,
+          "utility": 5.24
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MULTI_AGENT_STRATEGY_REVIEW_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 256000,
+          "utility": 5.07
+        },
+        {
+          "path": ".agents/Scrolls/checklists/EDITOR_WORKBENCH_COMPLETION_RYG_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 377000,
+          "utility": 5.04
+        },
+        {
+          "path": ".agents/Scrolls/checklists/13_VALIDATION_TRANSFORM_NORMALIZE_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 270000,
+          "utility": 5.02
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ANALYTICS_COMBINATION_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1015200,
+          "utility": 4.98
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SHELL_DRIFT_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 852600,
+          "utility": 4.83
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SERVER_LAUNCHER_AGENTIC_BROWSER_VM_LAUNCH_PLAN_2026_06_29_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 402000,
+          "utility": 4.84
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MARKDOWN_AUDIT_2026_06_20_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 483000,
+          "utility": 4.79
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MONITORING_AND_INCIDENT_RUNBOOK_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 961200,
+          "utility": 4.65
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SOC_COMPLIANCE_GAP_ASSESSMENT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 693000,
+          "utility": 4.43
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALL_APPS_NOTIFICATION_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1278000,
+          "utility": 4.44
+        },
+        {
+          "path": ".agents/Scrolls/checklists/REPO_SCRIPT_IMPROVEMENT_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 428000,
+          "utility": 4.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/RLS_TENANT_ISOLATION_DESIGN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1213200,
+          "utility": 4.33
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DESIGN_SYSTEM_COMPONENT_INVENTORY_2026_06_19_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 442400,
+          "utility": 4.31
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/shell.final.md",
+          "section": "client-delivery-saas",
+          "tokens": 1777000,
+          "utility": 4.31
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CRM_PAGE_OWNERSHIP_REVIEW_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 1310400,
+          "utility": 4.25
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CUSTOMER_SUCCESS_SITES_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 470400,
+          "utility": 4.23
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LINODE_CLOUDFLARE_FOR_SAAS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 905400,
+          "utility": 4.24
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COLOR_TOKEN_DEBT_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 245000,
+          "utility": 4.13
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/CRM_FINAL_CHECKLIST.md",
+          "section": "sales-pipeline",
+          "tokens": 1810000,
+          "utility": 4.09
+        },
+        {
+          "path": ".agents/Scrolls/checklists/game-spawn-launch-checklist.md",
+          "section": "direct-payments",
+          "tokens": 2171000,
+          "utility": 4.05
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CONTRACTS_NEXT_IMPROVEMENTS_CHECKLIST_2026-07-23.md",
+          "section": "recurring-revenue",
+          "tokens": 1639800,
+          "utility": 4.06
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WA_AAS_TECH_STACK_ASSESSMENT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 460000,
+          "utility": 4.06
+        },
+        {
+          "path": ".agents/Scrolls/checklists/GAME_ENGINE_3D_ROADMAP_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1024500,
+          "utility": 3.87
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MIGRATION_RUNBOOK_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 1654500,
+          "utility": 3.86
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_APP_CLASS_ATTACHMENT_SCAN_2026_04_29_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1011600,
+          "utility": 3.88
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COMPONENT_SHARED_SURFACE_CLOSURE_CHECKLIST_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 307000,
+          "utility": 3.84
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Chatscrolls/checklists/CHAT_OMNI_ORCHESTRATION_CHECKLIST.md",
+          "section": "sales-pipeline",
+          "tokens": 1402800,
+          "utility": 3.81
+        },
+        {
+          "path": ".agents/Scrolls/checklists/06_CRYPTO_HASHING_SIGNATURE_VERIFICATION_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 314000,
+          "utility": 3.77
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/legacy/app-shell/APP_MANUAL_TESTING_CHECKLIST.md",
+          "section": "sales-pipeline",
+          "tokens": 1866600,
+          "utility": 3.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/README_PWA_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 499200,
+          "utility": 3.62
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/ui-ux/p2-interesting-to-have-checklist.md",
+          "section": "lead-generation",
+          "tokens": 1863000,
+          "utility": 3.59
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/legacy/root/APP_MANUAL_TESTING_CHECKLIST.md",
+          "section": "sales-pipeline",
+          "tokens": 1866600,
+          "utility": 3.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/internal-sip-trunking-p0-foundation-checklist.md",
+          "section": "enablement-platform",
+          "tokens": 852000,
+          "utility": 3.54
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIVE_CRM_AIRTABLE_FIELDS_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 1531600,
+          "utility": 3.51
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Creativescrolls/checklists/CREATIVE_APP_FINISH_OUT_CHECKLIST.md",
+          "section": "lead-generation",
+          "tokens": 2189600,
+          "utility": 3.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIVE_CRM_POSTGRES_TABLES_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 1464400,
+          "utility": 3.33
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SERVER_END_TO_END_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 559000,
+          "utility": 3.15
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "label": "Deep book",
+      "tokens": 46865400,
+      "muP": 3.76,
+      "sigmaP": 0.29,
+      "checklists": [
+        {
+          "path": ".agents/Scrolls/checklists/CRON_JOB_STRATEGY_5_PASS_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 1449000,
+          "utility": 3.48
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/legacy/crm-page-organization-migration-checklist.md",
+          "section": "lead-generation",
+          "tokens": 2024400,
+          "utility": 3.36
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FINANCE_ROUTING_OWNERSHIP_REVIEW_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 825000,
+          "utility": 3.29
+        },
+        {
+          "path": ".agents/Scrolls/checklists/JVM_IMPROVEMENT_FINDINGS_2026_06_17_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 554400,
+          "utility": 3.21
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DESIGN_SYSTEM_LIBRARY_UPGRADE_PLAN_2026_06_12_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 760200,
+          "utility": 3.15
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/legacy/memory/crm-page-organization-migration-checklist.md",
+          "section": "lead-generation",
+          "tokens": 2024400,
+          "utility": 3.09
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PWA_QUICK_START_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 563000,
+          "utility": 3.04
+        },
+        {
+          "path": ".agents/Scrolls/checklists/GUARDRAILS_SEVERITY_REVIEW_2026_06_15_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 378000,
+          "utility": 2.95
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CHAT_GATEWAY_MODEL_GENERATOR_SYSTEM_MAP_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1463400,
+          "utility": 2.9
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TEMPLATE_AND_APP_COLOR_TOKEN_CLEANUP_CHECKLIST_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 326000,
+          "utility": 2.91
+        },
+        {
+          "path": ".agents/Scrolls/checklists/LIVE_FINANCE_AIRTABLE_FIELDS_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 952800,
+          "utility": 2.9
+        },
+        {
+          "path": ".agents/Scrolls/checklists/TOKEN_SYSTEM_SIMPLIFICATION_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 320000,
+          "utility": 2.79
+        },
+        {
+          "path": ".agents/Scrolls/checklists/START_HERE_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 598000,
+          "utility": 2.74
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALL_APPS_TEMPORAL_WORKFLOW_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1369800,
+          "utility": 2.72
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUILDERS_WORKFLOWS_NODES_INVENTORY_2026_07_10_CHECKLIST_2026-07-23.md",
+          "section": "sales-pipeline",
+          "tokens": 2049600,
+          "utility": 2.67
+        },
+        {
+          "path": ".agents/Scrolls/checklists/INTEGRATIONS_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1184400,
+          "utility": 2.61
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/ui-ux/p1-nice-to-have-checklist.md",
+          "section": "sales-pipeline",
+          "tokens": 1781000,
+          "utility": 2.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BLOCKED_GAP_COMPLETION_CHECKLIST.md",
+          "section": "client-delivery-saas",
+          "tokens": 1752800,
+          "utility": 2.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALGORITHM_INVENTORY_2026_07_10_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 2181600,
+          "utility": 2.57
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Shellscrolls/checklists/legacy/app-shell/BLOCKED_GAP_COMPLETION_CHECKLIST.md",
+          "section": "client-delivery-saas",
+          "tokens": 1752800,
+          "utility": 2.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DB_GUARDS_AND_TYPECHECK_VALIDATION_2026_06_26_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 667800,
+          "utility": 2.26
+        },
+        {
+          "path": ".agents/Scrolls/checklists/QUICK_REFERENCE_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 689000,
+          "utility": 2.23
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUILD_SYSTEM_POLYGLOT_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1539000,
+          "utility": 2.07
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SCHEMA_CHANGELOG_CHECKLIST_2026-07-23.md",
+          "section": "lead-generation",
+          "tokens": 2549400,
+          "utility": 1.99
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DATABASE_UPGRADE_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 1205400,
+          "utility": 1.99
+        },
+        {
+          "path": ".agents/Scrolls/checklists/UX_IMPROVEMENT_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1687200,
+          "utility": 1.97
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/PMscrolls/checklists/PROJECT_TASK_WORKFLOW_BUILDER_CHECKLIST.md",
+          "section": "direct-payments",
+          "tokens": 3294200,
+          "utility": 1.91
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Chatscrolls/checklists/legacy/chat-app-test-setup-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 1875600,
+          "utility": 1.93
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AGENTS_CLAUDE_IMPROVEMENT_REVIEW_2026_06_17_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 256000,
+          "utility": 1.89
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Chatscrolls/checklists/legacy/memory/chat-app-test-setup-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 1875600,
+          "utility": 1.89
+        },
+        {
+          "path": ".agents/Scrolls/checklists/UI_KIT_OWNERSHIP_AND_DUPLICATES_CHECKLIST_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 416000,
+          "utility": 1.8
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CODEX_SPARK_MULTI_AGENT_PROCESS_ROLLOUT_REPORT_2026_06_22_CHECKLIST_2026-07-23.md",
+          "section": "creative-media-pipeline",
+          "tokens": 657000,
+          "utility": 1.77
+        },
+        {
+          "path": ".agents/Scrolls/checklists/COLOR_TOKEN_AUDIT_CLASSIFIER_CHECKLIST_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 431000,
+          "utility": 1.68
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WEBHOOK_SCALING_IMPLEMENTATION_CHECKLIST.md",
+          "section": "client-delivery-saas",
+          "tokens": 2760000,
+          "utility": 1.59
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Financescrolls/checklists/legacy/finance-pre-prod-qa-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 2651600,
+          "utility": 1.55
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "label": "Tail — triage to retire",
+      "tokens": 47362800,
+      "muP": 2.08,
+      "sigmaP": 0.33,
+      "checklists": [
+        {
+          "path": ".agents/Scrolls/checklists/CSRF_ORIGIN_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 1895400,
+          "utility": 1.82
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Financescrolls/checklists/legacy/memory/finance-pre-prod-qa-checklist.md",
+          "section": "client-delivery-saas",
+          "tokens": 2651600,
+          "utility": 1.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/STACK_ROLLOUT_WAVES_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 1357200,
+          "utility": 1.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CICD_BLUEGREEN_TRAIN_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 1073000,
+          "utility": 1.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FONT_SYSTEM_IMPROVEMENT_PLAN_2026_06_13_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 487000,
+          "utility": 1.58
+        },
+        {
+          "path": ".agents/Scrolls/checklists/RED_TEAM_RUNBOOK_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 2316600,
+          "utility": 1.5
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CROSS_APP_KEYBOARD_SHORTCUT_AUDIT_2026_07_05_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 923000,
+          "utility": 1.41
+        },
+        {
+          "path": ".agents/Scrolls/checklists/HARDENING_PLAN_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 2098800,
+          "utility": 1.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PWA_FILES_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 948000,
+          "utility": 1.38
+        },
+        {
+          "path": ".agents/Scrolls/checklists/DATABASE_STRUCTURE_REPORT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 1218600,
+          "utility": 1.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PWA_SUMMARY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 951000,
+          "utility": 1.37
+        },
+        {
+          "path": ".agents/Scrolls/checklists/FONT_TOKEN_GAP_AUDIT_CHECKLIST_2026-07-23.md",
+          "section": "creative-brand-design",
+          "tokens": 553000,
+          "utility": 1.29
+        },
+        {
+          "path": ".agents/Scrolls/checklists/07_RETRY_RATE_LIMIT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 333000,
+          "utility": 1.18
+        },
+        {
+          "path": ".agents/Scrolls/checklists/08_PAGINATION_CURSOR_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 338000,
+          "utility": 1.13
+        },
+        {
+          "path": ".agents/Scrolls/checklists/BUN_TURBO_BUILD_SCRIPT_REVIEW_2026_06_30_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 1067000,
+          "utility": 1
+        },
+        {
+          "path": ".agents/Scrolls/checklists/10_GRAPH_TREE_TOPOLOGICAL_SORT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 362000,
+          "utility": 0.97
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WAVE_4_CHECKLIST.md",
+          "section": "enablement-platform",
+          "tokens": 1344000,
+          "utility": 0.76
+        },
+        {
+          "path": ".agents/knowledge-base/Scrolls/apps/Sandboxscrolls/checklists/legacy/roadmap/browser/DEPLOY-CHECKLIST.md",
+          "section": "enablement-platform",
+          "tokens": 2066000,
+          "utility": 0.76
+        },
+        {
+          "path": ".agents/Scrolls/checklists/CREATIVE_ROUTING_OWNERSHIP_AUDIT_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "client-delivery-saas",
+          "tokens": 2637000,
+          "utility": 0.73
+        },
+        {
+          "path": ".agents/Scrolls/checklists/09_DEDUP_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 409000,
+          "utility": 0.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/14_RECONCILIATION_DIFF_MERGE_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 409000,
+          "utility": 0.7
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AGENT_WORK_INDEX_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 779800,
+          "utility": 0.67
+        },
+        {
+          "path": ".agents/Scrolls/checklists/AI_NATIVE_OS_ARCHITECTURE_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 425000,
+          "utility": 0.64
+        },
+        {
+          "path": ".agents/Scrolls/checklists/16_CODEGEN_AGGREGATION_INDEX_GENERATION_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 414000,
+          "utility": 0.63
+        },
+        {
+          "path": ".agents/Scrolls/checklists/APP_SEARCH_IMPLEMENTATION_AUDIT_2026_07_16_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 843000,
+          "utility": 0.62
+        },
+        {
+          "path": ".agents/Scrolls/checklists/12_ROUTE_PATH_MATCHING_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 445000,
+          "utility": 0.6
+        },
+        {
+          "path": ".agents/Scrolls/checklists/STARTER_TEMPLATE_TEMPLATES_STABILIZATION_STRATEGY_2026_06_27_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 386000,
+          "utility": 0.59
+        },
+        {
+          "path": ".agents/Scrolls/checklists/SQL_RENAME_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 1765800,
+          "utility": 0.55
+        },
+        {
+          "path": ".agents/Scrolls/checklists/STARTER_TEMPLATE_TEMPLATES_REPORT_2026_06_27_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 509000,
+          "utility": 0.45
+        },
+        {
+          "path": ".agents/Scrolls/checklists/11_PARSING_TOKENIZING_STATE_MACHINE_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 930600,
+          "utility": 0.42
+        },
+        {
+          "path": ".agents/Scrolls/checklists/UNIT_TESTING_STRATEGY_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 507000,
+          "utility": 0.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/18_COLOR_PHYSICS_SIMULATION_OTHER_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 517000,
+          "utility": 0.25
+        },
+        {
+          "path": ".agents/Scrolls/checklists/PLATFORM_EVENTS_TEMPORAL_WORKFLOW_CHECKLIST.md",
+          "section": "client-delivery-saas",
+          "tokens": 5445000,
+          "utility": 0.25
+        },
+        {
+          "path": ".agents/Scrolls/checklists/WAVE_2_CHECKLIST.md",
+          "section": "overhead-docs",
+          "tokens": 1363600,
+          "utility": 0.15
+        },
+        {
+          "path": ".agents/Scrolls/checklists/API_ARCHITECTURE_AND_INVENTORY_REPORT_2026_06_18_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 535000,
+          "utility": -0.08
+        },
+        {
+          "path": ".agents/Scrolls/checklists/15_BOUNDARY_GLOB_LINK_INTEGRITY_ENFORCEMENT_CHECKLIST_2026-07-23.md",
+          "section": "overhead-docs",
+          "tokens": 783000,
+          "utility": -0.26
+        },
+        {
+          "path": ".agents/Scrolls/checklists/MODEL_INVENTORY_SCHEMA_AND_PRUNE_ASSESSMENT_CHECKLIST_2026-07-23.md",
+          "section": "enablement-platform",
+          "tokens": 2557800,
+          "utility": -0.3
+        },
+        {
+          "path": ".agents/Scrolls/checklists/ALGORITHM_DEEP_REPORT_BY_CATEGORY_CHECKLIST_2026-07-23.md",
+          "section": "revenue-measurement",
+          "tokens": 3718000,
+          "utility": -0.32
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-07-18T22:54:49.246Z",
+  "indexPath": ".agents/knowledge-base/Scrolls/indexes/sql-file-index.md",
+  "strictTriggers": true,
+  "mirrorPairs": [
+    {
+      "id": "chat-artifact",
+      "source": "apps/chat-app/db/postgres-schema",
+      "mirror": "libraries/artifacts/schema-packs/chat/postgres",
+      "comparedFiles": 19,
+      "ignoredBasenamePatterns": [],
+      "missingInMirror": [],
+      "extraInMirror": [],
+      "changed": [],
+      "ok": true
+    },
+    {
+      "id": "creative-artifact",
+      "source": "apps/creative-app/db/postgres-schema",
+      "mirror": "libraries/artifacts/schema-packs/creative/postgres",
+      "comparedFiles": 8,
+      "ignoredBasenamePatterns": [],
+      "missingInMirror": [],
+      "extraInMirror": [],
+      "changed": [],
+      "ok": true
+    },
+    {
+      "id": "crm-artifact",
+      "source": "apps/crm-app/db/postgres-schema",
+      "mirror": "libraries/artifacts/schema-packs/crm/postgres",
+      "comparedFiles": 15,
+      "ignoredBasenamePatterns": [
+        "^live-.*\\.md$"
+      ],
+      "missingInMirror": [],
+      "extraInMirror": [],
+      "changed": [],
+      "ok": true
+    },
+    {
+      "id": "finance-artifact",
+      "source": "apps/finance-app/db/postgres-schema",
+      "mirror": "libraries/artifacts/schema-packs/finance/postgres",
+      "comparedFiles": 19,
+      "ignoredBasenamePatterns": [
+        "^live-.*\\.md$"
+      ],
+      "missingInMirror": [],
+      "extraInMirror": [],
+      "changed": [],
+      "ok": true
+    },
+    {
+      "id": "finance-airtable-raw-artifact",
+      "source": "apps/finance-app/db/airtable-raw-postgres",
+      "mirror": "libraries/artifacts/schema-packs/finance/airtable-raw",
+      "comparedFiles": 8,
+      "ignoredBasenamePatterns": [
+        "^live-.*\\.md$"
+      ],
+      "missingInMirror": [],
+      "extraInMirror": [],
+      "changed": [],
+      "ok": true
+    },
+    {
+      "id": "projects-artifact",
+      "source": "apps/project-management-app/db/postgres-schema",
+      "mirror": "libraries/artifacts/schema-packs/projects/postgres-transition",
+      "comparedFiles": 14,
+      "ignoredBasenamePatterns": [
+        "^live-.*\\.md$"
+      ],
+      "missingInMirror": [],
+      "extraInMirror": [],
+      "changed": [],
+      "ok": true
+    }
+  ],
+  "triggers": {
+    "filesScanned": 202,
+    "existingFilesScanned": 202,
+    "missingFiles": [],
+    "triggerCount": 420,
+    "guardedCount": 420,
+    "unguardedCount": 0,
+    "unguarded": []
+  },
+  "failures": [],
+  "ok": true
+}

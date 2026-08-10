@@ -1,0 +1,111 @@
+name: Auto-Promote Staging
+
+# Phase 4 fully-automated delivery for the LOWER environment. On a schedule, if staging's
+# error budget is healthy, automatically promote staging's freshly-staged standby and
+# converge via the SLO-gated mechanism — no human in the loop. Production stays human-gated
+# (the release train cuts a PR). "Promotion is the default, analysis decides," where safe.
+#
+# Note: the new version's safety is the downstream SLO gate. With staging on cloudflare-lb
+# or cloudflare-worker-kv this is a true progressive canary (ramp + per-step analysis +
+# auto-rollback); with the default cloudflare-dns it is a single SLO-gated flip + bake.
+# Set staging's flipStrategy to a weighted strategy for progressive auto-delivery.
+#
+# Opt-in: set repo var AUTO_PROMOTE_STAGING_ENABLED=true once staging infra + secrets exist.
+#
+# See .agents/reports/CICD_BLUEGREEN_TRAIN_STRATEGY.md §14.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write # record the promoted staging state
+
+concurrency:
+  group: auto-promote-staging
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Auto-Promote Staging
+    if: vars.AUTO_PROMOTE_STAGING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SLO_STRATEGY: cloudflare-analytics
+      CLOUDFLARE_API_TOKEN: ${{ secrets.STAGING_CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.STAGING_CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.STAGING_CLOUDFLARE_ZONE_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Write staging reconcile config
+        env:
+          REMOTE_HOST: ${{ secrets.STAGING_NODE_BLUE_HOST }}
+          PUBLIC_APP_HOST: ${{ secrets.STAGING_PUBLIC_APP_HOST }}
+          API_HOST: ${{ secrets.STAGING_API_HOST }}
+          EDGE_HOST: ${{ secrets.STAGING_EDGE_HOST }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STAGING_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.STAGING_CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_ZONE_NAME: ${{ secrets.STAGING_CLOUDFLARE_ZONE_NAME }}
+        run: bash scripts/deploy/write-github-actions-deploy-config.sh "$RUNNER_TEMP/staging.env"
+
+      - name: Append staging node config
+        env:
+          NODE_BLUE_HOST: ${{ secrets.STAGING_NODE_BLUE_HOST }}
+          NODE_GREEN_HOST: ${{ secrets.STAGING_NODE_GREEN_HOST }}
+          NODE_BLUE_ORIGIN_IP: ${{ secrets.STAGING_NODE_BLUE_ORIGIN_IP }}
+          NODE_GREEN_ORIGIN_IP: ${{ secrets.STAGING_NODE_GREEN_ORIGIN_IP }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.STAGING_CLOUDFLARE_ACCOUNT_ID }}
+          BLUEGREEN_FLIP_STRATEGY: ${{ vars.STAGING_FLIP_STRATEGY || 'cloudflare-dns' }}
+          BLUEGREEN_KV_NAMESPACE_ID: ${{ secrets.STAGING_KV_NAMESPACE_ID }}
+        run: |
+          {
+            printf 'export NODE_BLUE_HOST=%q\n' "$NODE_BLUE_HOST"
+            printf 'export NODE_GREEN_HOST=%q\n' "$NODE_GREEN_HOST"
+            printf 'export NODE_BLUE_ORIGIN_IP=%q\n' "${NODE_BLUE_ORIGIN_IP:-$NODE_BLUE_HOST}"
+            printf 'export NODE_GREEN_ORIGIN_IP=%q\n' "${NODE_GREEN_ORIGIN_IP:-$NODE_GREEN_HOST}"
+            printf 'export CLOUDFLARE_ACCOUNT_ID=%q\n' "$CLOUDFLARE_ACCOUNT_ID"
+            printf 'export BLUEGREEN_FLIP_STRATEGY=%q\n' "$BLUEGREEN_FLIP_STRATEGY"
+            printf 'export BLUEGREEN_KV_NAMESPACE_ID=%q\n' "$BLUEGREEN_KV_NAMESPACE_ID"
+          } >> "$DEPLOY_CONFIG_FILE"
+
+      - name: Error-budget gate (staging)
+        id: budget
+        run: |
+          if bash services/App-Shell/platform-ops/scripts/deploy/error-budget.sh --env staging --config "$DEPLOY_CONFIG_FILE"; then
+            echo "frozen=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "frozen=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Staging error budget exhausted — skipping auto-promotion."
+          fi
+
+      - name: Promote staging standby + record
+        if: steps.budget.outputs.frozen != 'true'
+        id: promote
+        run: |
+          dir=services/App-Shell/platform-ops/scripts/deploy
+          current="$(bash "$dir/release-manifest.sh" staging get .activeColor)"
+          [[ "$current" == "blue" ]] && target="green" || target="blue"
+          export RELEASE_UPDATED_BY="auto-promote#${GITHUB_RUN_ID}"
+          bash "$dir/release-manifest.sh" staging set-active "$target"
+          git config user.name "wa-aas-release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git add launch/env/releases/staging.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): auto-promote staging active=${target} [record]"
+            git push origin "HEAD:${GITHUB_REF_NAME}" || echo "::warning::staging record push failed."
+          fi
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+
+      - name: Converge staging edge (SLO-gated canary)
+        if: steps.budget.outputs.frozen != 'true'
+        run: |
+          bash services/App-Shell/platform-ops/scripts/deploy/reconcile.sh \
+            --env staging --config "$DEPLOY_CONFIG_FILE" --apply
+
+      - name: Remove temporary deploy config
+        if: always()
+        run: rm -f "$DEPLOY_CONFIG_FILE"

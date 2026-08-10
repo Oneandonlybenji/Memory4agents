@@ -1,0 +1,209 @@
+name: Reconcile
+
+# GitOps reconciliation between git (env/releases/<env>.json = desired state) and
+# the live edge (which color is active + canary weights).
+#
+# - check: scheduled drift detection. Fails (red) + summarizes if the edge has
+#   drifted from git (manual change, a runner that died mid-rollout, etc.).
+# - apply: converge the edge to git. Runs when desired state changes in git
+#   (a push to the manifest that is NOT the release train's own "[record]" commit —
+#   e.g. a `git revert` rollback or a manual edit) and on demand. Gated on the
+#   production environment because it touches live traffic.
+#
+# Forward promotion still flows through release-train.yml (SLO-gated canary/flip),
+# which records the achieved state back into the manifest with a "[record]" commit;
+# this workflow is the safety net + the declarative rollback path.
+#
+# See .agents/reports/CICD_BLUEGREEN_TRAIN_STRATEGY.md (§11 GitOps).
+
+on:
+  schedule:
+    - cron: "*/30 * * * *" # drift check every 30 min
+  push:
+    branches:
+      - main
+    paths:
+      - "launch/env/releases/**"
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Release environment to reconcile
+        required: true
+        default: production
+        type: choice
+        options:
+          - production
+          - staging
+          - development
+      action:
+        description: check (report drift) or apply (converge the edge to git)
+        required: true
+        default: check
+        type: choice
+        options:
+          - check
+          - apply
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reconcile-${{ github.event.inputs.environment || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Drift Check
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MANIFEST_ENV: ${{ github.event.inputs.environment || 'production' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Create temporary deploy config
+        env:
+          REMOTE_HOST: ${{ secrets.NODE_BLUE_HOST }}
+          PUBLIC_APP_HOST: ${{ secrets.PUBLIC_APP_HOST }}
+          API_HOST: ${{ secrets.API_HOST }}
+          EDGE_HOST: ${{ secrets.EDGE_HOST }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_ZONE_NAME: ${{ secrets.CLOUDFLARE_ZONE_NAME }}
+        run: bash scripts/deploy/write-github-actions-deploy-config.sh "$RUNNER_TEMP/reconcile.env"
+
+      - name: Append blue/green node config
+        env:
+          NODE_BLUE_HOST: ${{ secrets.NODE_BLUE_HOST }}
+          NODE_GREEN_HOST: ${{ secrets.NODE_GREEN_HOST }}
+          NODE_BLUE_ORIGIN_IP: ${{ secrets.NODE_BLUE_ORIGIN_IP }}
+          NODE_GREEN_ORIGIN_IP: ${{ secrets.NODE_GREEN_ORIGIN_IP }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          {
+            printf 'export NODE_BLUE_HOST=%q\n' "$NODE_BLUE_HOST"
+            printf 'export NODE_GREEN_HOST=%q\n' "$NODE_GREEN_HOST"
+            printf 'export NODE_BLUE_ORIGIN_IP=%q\n' "${NODE_BLUE_ORIGIN_IP:-$NODE_BLUE_HOST}"
+            printf 'export NODE_GREEN_ORIGIN_IP=%q\n' "${NODE_GREEN_ORIGIN_IP:-$NODE_GREEN_HOST}"
+            printf 'export CLOUDFLARE_ACCOUNT_ID=%q\n' "$CLOUDFLARE_ACCOUNT_ID"
+          } >> "$DEPLOY_CONFIG_FILE"
+
+      - name: Validate manifest
+        run: bash services/App-Shell/platform-ops/scripts/deploy/release-manifest.sh "$MANIFEST_ENV" validate
+
+      - name: Reconcile --check
+        run: |
+          bash services/App-Shell/platform-ops/scripts/deploy/reconcile.sh \
+            --env "$MANIFEST_ENV" --config "$DEPLOY_CONFIG_FILE" --check
+
+      - name: Alert on drift check failure
+        if: failure()
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          ALERT_WEBHOOK_KIND: ${{ vars.ALERT_WEBHOOK_KIND || 'generic' }}
+          PAGERDUTY_ROUTING_KEY: ${{ secrets.PAGERDUTY_ROUTING_KEY }}
+          OPSGENIE_PRIORITY: P1
+          ALERT_TITLE: "WA-AAS production drift check failed"
+          ALERT_BODY: "Reconcile detected drift or could not verify the live edge against git desired state."
+          ALERT_SEVERITY: "error"
+          ALERT_SOURCE: "reconcile-drift"
+        run: bash scripts/deploy/notify-alert.sh
+
+      - name: Remove temporary deploy config
+        if: always()
+        run: rm -f "$DEPLOY_CONFIG_FILE"
+
+  apply:
+    name: Reconcile Apply
+    # TWO gates compose here: the PR MERGE is the review/sign-off gate (protect
+    # launch/env/releases/** with branch protection + CODEOWNERS), and
+    # `environment: production` is the enforced execute-time approval. The workflow-level
+    # concurrency (reconcile-<env>) serializes this apply against the scheduled
+    # drift-check — and a run parked on the environment approval still holds the group —
+    # so the check never fires mid-ramp or mid-approval. No false alarms; full gating.
+    if: >-
+      (github.event_name == 'push' && !contains(github.event.head_commit.message, '[record]')) ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'apply')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    env:
+      MANIFEST_ENV: ${{ github.event.inputs.environment || 'production' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Create temporary deploy config
+        env:
+          REMOTE_HOST: ${{ secrets.NODE_BLUE_HOST }}
+          PUBLIC_APP_HOST: ${{ secrets.PUBLIC_APP_HOST }}
+          API_HOST: ${{ secrets.API_HOST }}
+          EDGE_HOST: ${{ secrets.EDGE_HOST }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_ZONE_NAME: ${{ secrets.CLOUDFLARE_ZONE_NAME }}
+        run: bash scripts/deploy/write-github-actions-deploy-config.sh "$RUNNER_TEMP/reconcile.env"
+
+      - name: Append blue/green node config
+        env:
+          NODE_BLUE_HOST: ${{ secrets.NODE_BLUE_HOST }}
+          NODE_GREEN_HOST: ${{ secrets.NODE_GREEN_HOST }}
+          NODE_BLUE_ORIGIN_IP: ${{ secrets.NODE_BLUE_ORIGIN_IP }}
+          NODE_GREEN_ORIGIN_IP: ${{ secrets.NODE_GREEN_ORIGIN_IP }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          {
+            printf 'export NODE_BLUE_HOST=%q\n' "$NODE_BLUE_HOST"
+            printf 'export NODE_GREEN_HOST=%q\n' "$NODE_GREEN_HOST"
+            printf 'export NODE_BLUE_ORIGIN_IP=%q\n' "${NODE_BLUE_ORIGIN_IP:-$NODE_BLUE_HOST}"
+            printf 'export NODE_GREEN_ORIGIN_IP=%q\n' "${NODE_GREEN_ORIGIN_IP:-$NODE_GREEN_HOST}"
+            printf 'export CLOUDFLARE_ACCOUNT_ID=%q\n' "$CLOUDFLARE_ACCOUNT_ID"
+          } >> "$DEPLOY_CONFIG_FILE"
+
+      - name: Validate manifest
+        run: bash services/App-Shell/platform-ops/scripts/deploy/release-manifest.sh "$MANIFEST_ENV" validate
+
+      - name: Reconcile --apply
+        id: reconcile_apply
+        continue-on-error: true
+        run: |
+          bash services/App-Shell/platform-ops/scripts/deploy/reconcile.sh \
+            --env "$MANIFEST_ENV" --config "$DEPLOY_CONFIG_FILE" --apply
+
+      - name: Automatic rollback after failed apply
+        if: steps.reconcile_apply.outcome == 'failure'
+        continue-on-error: true
+        run: |
+          bash services/App-Shell/platform-ops/scripts/deploy/flip-active-color.sh \
+            --config "$DEPLOY_CONFIG_FILE" --rollback
+
+      - name: Alert on apply failure
+        if: always() && steps.reconcile_apply.outcome == 'failure'
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          ALERT_WEBHOOK_KIND: ${{ vars.ALERT_WEBHOOK_KIND || 'generic' }}
+          PAGERDUTY_ROUTING_KEY: ${{ secrets.PAGERDUTY_ROUTING_KEY }}
+          OPSGENIE_PRIORITY: P1
+          ALERT_TITLE: "WA-AAS reconcile apply failed and rollback ran"
+          ALERT_BODY: "Reconcile apply failed during edge convergence. The workflow attempted an automatic edge rollback."
+          ALERT_SEVERITY: "critical"
+          ALERT_SOURCE: "reconcile-apply"
+        run: bash scripts/deploy/notify-alert.sh
+
+      - name: Fail after automatic rollback
+        if: always() && steps.reconcile_apply.outcome == 'failure'
+        run: exit 1
+
+      - name: Remove temporary deploy config
+        if: always()
+        run: rm -f "$DEPLOY_CONFIG_FILE"
+
+      - name: Reconcile summary
+        run: |
+          {
+            echo "### Reconcile apply"
+            echo "- Environment: \`${MANIFEST_ENV}\`"
+            echo "- Converged the edge to git desired state (env/releases)."
+          } >> "$GITHUB_STEP_SUMMARY"

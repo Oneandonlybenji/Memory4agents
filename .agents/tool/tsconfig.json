@@ -1,0 +1,63 @@
+{
+  "extends": "../../../tsconfig.frontend.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@wa-aas/platform-contracts": [
+        "../../packages/libraries/contracts/platform/src/index.ts"
+      ],
+      "@wa-aas/platform-contracts/*": [
+        "../../packages/libraries/contracts/platform/src/*"
+      ],
+      "@wa-aas/product-contracts": [
+        "../../packages/libraries/contracts/product/src/index.ts"
+      ],
+      "@wa-aas/product-contracts/*": [
+        "../../packages/libraries/contracts/product/src/*"
+      ],
+      "@wa-aas/crm-contracts": [
+        "../../packages/libraries/contracts/crm/src/index.ts"
+      ],
+      "@wa-aas/crm-contracts/*": [
+        "../../packages/libraries/contracts/crm/src/*"
+      ],
+      "@wa-aas/projects-contracts": [
+        "../../packages/libraries/contracts/projects/src/index.ts"
+      ],
+      "@wa-aas/projects-contracts/*": [
+        "../../packages/libraries/contracts/projects/src/*"
+      ],
+      "@wa-aas/ui": [
+        "../../../libraries/platform/ui/src/index.ts"
+      ],
+      "@wa-aas/ui/*": [
+        "../../../libraries/platform/ui/src/*"
+      ],
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "types": [
+      "node",
+      "react",
+      "react-dom"
+    ],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "global.d.ts",
+    "*.ts",
+    "next-env.d.ts",
+    "next.config.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".next/types/**/*.ts",
+  ],
+  "exclude": [
+    "src/tmp",
+    "src/CODING_AGENT_RULES.*"
+  ]
+}

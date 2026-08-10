@@ -1,0 +1,29 @@
+{
+  "name": "Currency & Commodities Desk",
+  "route": "/tools/currency-commodities-desk",
+  "stage": "prototype",
+  "persona": "Finance operator",
+  "problem": "Track FX, crypto, and commodity moves without hunting across multiple dashboards.",
+  "primaryAction": "Review market moves and update a watchlist",
+  "successMetric": "Top movers triaged in under 3 minutes",
+  "marketReady": false,
+  "sourceRoute": "/currency-commodities",
+  "data": {
+    "inputs": [
+      "watchlist",
+      "conversion amount",
+      "market snapshot"
+    ],
+    "outputs": [
+      "triaged movers",
+      "conversion result",
+      "operator notes"
+    ],
+    "sensitiveFields": []
+  },
+  "owner": {
+    "product": "Finance",
+    "engineering": "",
+    "design": ""
+  }
+}

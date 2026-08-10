@@ -1,0 +1,95 @@
+# In-cluster git origin for the local Argo CD GitOps-loop proof (Docker Desktop
+# cluster only — pods there cannot reach the WSL host network, so the origin
+# must live in-cluster).
+#
+#   - git daemon on :9418 with receive-pack enabled -> push from WSL via
+#       kubectl -n gitops port-forward svc/git-server 9418:9418
+#       git push git://127.0.0.1/wa-aas-gitops.git main
+#   - busybox httpd on :8080 serving the same repo over git's dumb HTTP
+#     protocol -> Argo CD repoURL:
+#       http://git-server.gitops.svc.cluster.local:8080/wa-aas-gitops.git
+#     (post-update hook keeps update-server-info fresh after each push)
+#
+# Storage is an emptyDir: the repo content vanishes if the pod is rescheduled.
+# That is fine for a validation harness; re-push to reseed.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gitops
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: git-server
+  namespace: gitops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: git-server
+  template:
+    metadata:
+      labels:
+        app: git-server
+    spec:
+      initContainers:
+        - name: init-repo
+          image: alpine/git:2.45.2
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              if [ ! -d /repos/wa-aas-gitops.git ]; then
+                git init --bare /repos/wa-aas-gitops.git
+                cd /repos/wa-aas-gitops.git
+                git symbolic-ref HEAD refs/heads/main
+                printf '#!/bin/sh\nexec git update-server-info\n' > hooks/post-update
+                chmod +x hooks/post-update
+              fi
+          volumeMounts:
+            - name: repos
+              mountPath: /repos
+      containers:
+        # Plain alpine + apk: the alpine/git image does not ship git-daemon.
+        - name: git-daemon
+          image: alpine:3.20
+          command:
+            - sh
+            - -c
+            - >-
+              apk add --no-cache git git-daemon >/dev/null &&
+              exec git daemon --base-path=/repos --export-all
+              --enable=receive-pack --reuseaddr --verbose
+          ports:
+            - containerPort: 9418
+          volumeMounts:
+            - name: repos
+              mountPath: /repos
+        - name: http
+          image: busybox:1.36
+          command: ["httpd", "-f", "-p", "8080", "-h", "/repos"]
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: repos
+              mountPath: /repos
+      volumes:
+        - name: repos
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: git-server
+  namespace: gitops
+spec:
+  selector:
+    app: git-server
+  ports:
+    - name: git
+      port: 9418
+      targetPort: 9418
+    - name: http
+      port: 8080
+      targetPort: 8080

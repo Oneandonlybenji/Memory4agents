@@ -1,0 +1,117 @@
+{
+  "system": {
+    "name": "Game Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert game requests into designed mechanics, working gameplay, and produced content and assets."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "game_mechanics",
+      "gameplay_systems",
+      "content_assets",
+      "balance_notes",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route game work, preserve design and systems context, and integrate specialist outputs into one coherent build.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "game-design",
+        "gameplay-engineering"
+      ]
+    },
+    "game-design": {
+      "purpose": "Design mechanics, the core loop, progression, and balance for the requested game.",
+      "paths": {
+        "agent_md": "game-design/agent.md",
+        "prompt": "game-design/prompt.md",
+        "schema": "game-design/schema.json"
+      },
+      "default_next": [
+        "gameplay-engineering"
+      ]
+    },
+    "gameplay-engineering": {
+      "purpose": "Implement game state, rendering, input handling, physics/timing, and core systems.",
+      "paths": {
+        "agent_md": "gameplay-engineering/agent.md",
+        "prompt": "gameplay-engineering/prompt.md",
+        "schema": "gameplay-engineering/schema.json"
+      },
+      "default_next": [
+        "content-and-assets"
+      ]
+    },
+    "content-and-assets": {
+      "purpose": "Produce levels, art, audio, and narrative content fed from data into the running game.",
+      "paths": {
+        "agent_md": "content-and-assets/agent.md",
+        "prompt": "content-and-assets/prompt.md",
+        "schema": "content-and-assets/schema.json"
+      },
+      "default_next": [
+        "game-qa"
+      ]
+    },
+    "game-qa": {
+      "purpose": "Validate mechanics correctness, performance/feel, content integrity, and release readiness.",
+      "paths": {
+        "agent_md": "game-qa/agent.md",
+        "prompt": "game-qa/prompt.md",
+        "schema": "game-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_game_context",
+      "to": "orchestrator",
+      "then": [
+        "game-design"
+      ]
+    },
+    {
+      "condition": "request_requires_mechanics_or_balance_design",
+      "to": "game-design",
+      "then": [
+        "gameplay-engineering"
+      ]
+    },
+    {
+      "condition": "request_requires_systems_or_implementation_direction",
+      "to": "gameplay-engineering",
+      "then": [
+        "content-and-assets"
+      ]
+    },
+    {
+      "condition": "request_requires_levels_art_audio_or_narrative_content",
+      "to": "content-and-assets",
+      "then": [
+        "game-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "game-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

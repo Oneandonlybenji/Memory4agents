@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SchemaMigratorAgentOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "schema-migrator" },
+        "primary_schema_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "migration_units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["area", "change_type", "summary"],
+            "properties": {
+              "area": { "type": "string", "minLength": 1 },
+              "change_type": {
+                "type": "string",
+                "enum": ["create_table", "alter_table", "index", "constraint", "backfill", "cleanup", "mirror_sync"]
+              },
+              "summary": { "type": "string", "minLength": 1 },
+              "compatibility_notes": { "type": "string" },
+              "depends_on": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "compatibility_notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "downstream_sync_targets": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "verification_checks": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": [
+        "agent_name",
+        "primary_schema_source",
+        "migration_units",
+        "downstream_sync_targets",
+        "verification_checks"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}
+

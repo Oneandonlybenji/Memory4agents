@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodexIntegrationEngineerOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../../services/App-Shell/memory/common-agent-output.schema.json" },
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "integration-engineer" },
+        "wiring_path": { "type": "array", "items": { "type": "string" } },
+        "registries_touched": { "type": "array", "items": { "type": "string" } },
+        "boundary_notes": { "type": "array", "items": { "type": "string" } },
+        "security_notes": { "type": "array", "items": { "type": "string" } },
+        "verification_checks": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["agent_name", "wiring_path", "verification_checks"]
+    }
+  ],
+  "additionalProperties": true
+}
+

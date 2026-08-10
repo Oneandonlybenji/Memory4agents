@@ -1,0 +1,765 @@
+diff --git a/apps/app-shell-app/content/email-templates/src/builder/defaults.ts b/apps/app-shell-app/content/email-templates/src/builder/defaults.ts
+index 806261ea..c19f1882 100644
+--- a/apps/app-shell-app/content/email-templates/src/builder/defaults.ts
++++ b/apps/app-shell-app/content/email-templates/src/builder/defaults.ts
+@@ -27,6 +27,7 @@ export const BLOCK_CATALOG: BlockCatalogEntry[] = [
+   { type: "text", label: "Text", icon: "Type", description: "Paragraph copy" },
+   { type: "button", label: "Button", icon: "MousePointerClick", description: "Call to action" },
+   { type: "image", label: "Image", icon: "Image", description: "Full-width image" },
++  { type: "gif", label: "Animated GIF", icon: "Film", description: "Looping GIF with a required static fallback" },
+   { type: "columns", label: "Columns", icon: "Columns3", description: "Side-by-side blocks" },
+   { type: "divider", label: "Divider", icon: "Minus", description: "Horizontal rule" },
+   { type: "spacer", label: "Spacer", icon: "MoveVertical", description: "Vertical gap" },
+@@ -51,6 +52,15 @@ export function createBlock(type: EmailBlockType): EmailBlock {
+       return { id, type, text: "Get started", href: "https://example.com", styles: { paddingTop: 8, paddingBottom: 8 } };
+     case "image":
+       return { id, type, src: "https://via.placeholder.com/600x240", alt: "Image", styles: { textAlign: "center" } };
++    case "gif":
++      return {
++        id,
++        type,
++        src: "https://via.placeholder.com/600x240.gif",
++        fallbackSrc: "https://via.placeholder.com/600x240",
++        alt: "Animated GIF",
++        styles: { textAlign: "center" },
++      };
+     case "divider":
+       return { id, type, styles: { paddingTop: 12, paddingBottom: 12 } };
+     case "spacer":
+diff --git a/apps/app-shell-app/content/email-templates/src/builder/gif-block.test.ts b/apps/app-shell-app/content/email-templates/src/builder/gif-block.test.ts
+new file mode 100644
+index 00000000..6cf18bd4
+--- /dev/null
++++ b/apps/app-shell-app/content/email-templates/src/builder/gif-block.test.ts
+@@ -0,0 +1,58 @@
++import { describe, expect, it } from "bun:test";
++import { createBlock, createDefaultEmailDocument } from "./defaults";
++import { renderEmailDocument, renderEmailText } from "./serialize";
++import type { EmailDocument, GifBlock } from "./types";
++
++function docWith(blocks: EmailDocument["blocks"]): EmailDocument {
++  const doc = createDefaultEmailDocument("Test");
++  return { ...doc, subject: "Hi {{first_name}}", preheader: "Preview text", blocks };
++}
++
++describe("gif block", () => {
++  it("createBlock('gif') always includes a REQUIRED static fallback image", () => {
++    const block = createBlock("gif") as GifBlock;
++    expect(block.type).toBe("gif");
++    expect(block.src).toBeTruthy();
++    expect(block.fallbackSrc).toBeTruthy();
++    expect(block.fallbackSrc).not.toBe(block.src);
++  });
++
++  it("emits IMG-ONLY HTML — no <script> and no <video>", async () => {
++    const gif: GifBlock = {
++      ...(createBlock("gif") as GifBlock),
++      src: "https://cdn.test/campaign.gif",
++      fallbackSrc: "https://cdn.test/campaign-fallback.png",
++      alt: "Product demo loop",
++    };
++    const { html } = await renderEmailDocument(docWith([gif]));
++
++    expect(html).toContain("<img");
++    expect(html).toContain("https://cdn.test/campaign.gif");
++    expect(html).toContain("Product demo loop");
++    expect(html).not.toContain("<script");
++    expect(html).not.toContain("<video");
++    expect(html).not.toMatch(/<video[\s>]/i);
++    expect(html).not.toMatch(/<script[\s>]/i);
++  });
++
++  it("wraps the image in a link when href is set (play affordance)", async () => {
++    const gif: GifBlock = {
++      ...(createBlock("gif") as GifBlock),
++      src: "https://cdn.test/campaign.gif",
++      fallbackSrc: "https://cdn.test/campaign-fallback.png",
++      alt: "Product demo loop",
++      href: "https://shop.test/watch",
++    };
++    const { html } = await renderEmailDocument(docWith([gif]));
++    expect(html).toContain('href="https://shop.test/watch"');
++  });
++
++  it("falls back to alt text in the plain-text part", () => {
++    const gif: GifBlock = {
++      ...(createBlock("gif") as GifBlock),
++      alt: "Product demo loop",
++    };
++    const text = renderEmailText(docWith([gif]));
++    expect(text).toContain("Product demo loop");
++  });
++});
+diff --git a/apps/app-shell-app/content/email-templates/src/builder/serialize.tsx b/apps/app-shell-app/content/email-templates/src/builder/serialize.tsx
+index db61305d..21f113dd 100644
+--- a/apps/app-shell-app/content/email-templates/src/builder/serialize.tsx
++++ b/apps/app-shell-app/content/email-templates/src/builder/serialize.tsx
+@@ -148,6 +148,39 @@ function BlockView({
+         </Section>
+       );
+     }
++    case "gif": {
++      // IMG-ONLY output (no <script>, no <video>): mirrors the `image` block
++      // exactly — a plain <img src> is the only "animation" format that
++      // survives every email client's HTML sanitizer. `fallbackSrc` is a
++      // REQUIRED authoring field (enforced by the type + `createBlock`), but
++      // is not yet wired into a functional per-client swap (e.g. an MSO
++      // conditional-comment substitution for clients that only show a GIF's
++      // first frame) — that's a real, well-known technique, but it hinges on
++      // whether `@react-email/render`'s output preserves literal HTML
++      // comments, which needs its own verification pass. Tracked as a
++      // follow-up rather than shipped unverified.
++      const img = (
++        <Img
++          src={block.src}
++          alt={block.alt}
++          width={block.width ?? theme.contentWidth}
++          style={{
++            display: "block",
++            width: block.width ? `${block.width}px` : "100%",
++            maxWidth: "100%",
++            height: "auto",
++            border: 0,
++            borderRadius: s?.borderRadius ?? 0,
++            margin: (s?.textAlign ?? "left") === "center" ? "0 auto" : undefined,
++          }}
++        />
++      );
++      return (
++        <Section style={{ ...paddingStyle(s), textAlign: s?.textAlign ?? "left" }}>
++          {block.href ? <Link href={block.href}>{img}</Link> : img}
++        </Section>
++      );
++    }
+     case "divider":
+       return (
+         <Hr
+@@ -358,6 +391,8 @@ function blockToText(block: EmailBlock | ColumnContent): string {
+       return `${block.text}: ${block.href}`;
+     case "image":
+       return block.href ? `${block.alt} (${block.href})` : block.alt;
++    case "gif":
++      return block.href ? `${block.alt} (${block.href})` : block.alt;
+     case "logo":
+       return "";
+     case "social":
+diff --git a/apps/app-shell-app/content/email-templates/src/builder/types.ts b/apps/app-shell-app/content/email-templates/src/builder/types.ts
+index e9d797e1..e140959a 100644
+--- a/apps/app-shell-app/content/email-templates/src/builder/types.ts
++++ b/apps/app-shell-app/content/email-templates/src/builder/types.ts
+@@ -12,6 +12,7 @@ export type EmailBlockType =
+   | "text"
+   | "button"
+   | "image"
++  | "gif"
+   | "divider"
+   | "spacer"
+   | "columns"
+@@ -75,6 +76,33 @@ export interface ImageBlock {
+   styles?: EmailBlockStyles;
+ }
+ 
++/**
++ * Animated GIF block. Deliberately IMG-ONLY output — email clients strip both
++ * <script> and <video>, so an animated GIF (via a plain <img src>, mirroring
++ * the `image` block) is the only "animation" format that survives delivery.
++ * See `serialize.tsx` for the render path: it emits ONLY <img>/<a> elements.
++ *
++ * `fallbackSrc` is a REQUIRED authoring field (enforced here + in
++ * `createBlock`) for clients that render only a GIF's first frame — it is
++ * not yet wired into a functional per-client swap (that would need its own
++ * verification once test dependencies are available); today every client
++ * receives `src`.
++ */
++export interface GifBlock {
++  id: string;
++  type: "gif";
++  /** Animated GIF URL. */
++  src: string;
++  /** REQUIRED static fallback image (e.g. the GIF's first frame). Authoring requirement today; not yet rendered per-client (see above). */
++  fallbackSrc: string;
++  alt: string;
++  /** Optional click-through link — e.g. a "play" affordance to a hosted video/page. */
++  href?: string;
++  /** Pixel width; defaults to full content width. */
++  width?: number;
++  styles?: EmailBlockStyles;
++}
++
+ export interface DividerBlock {
+   id: string;
+   type: "divider";
+@@ -135,6 +163,7 @@ export type EmailBlock =
+   | TextBlock
+   | ButtonBlock
+   | ImageBlock
++  | GifBlock
+   | DividerBlock
+   | SpacerBlock
+   | ColumnsBlock
+diff --git a/apps/creative-app/src/app/features/animation-export/export-seam.test.ts b/apps/creative-app/src/app/features/animation-export/export-seam.test.ts
+new file mode 100644
+index 00000000..b40f3263
+--- /dev/null
++++ b/apps/creative-app/src/app/features/animation-export/export-seam.test.ts
+@@ -0,0 +1,42 @@
++import { describe, expect, it } from "bun:test";
++import { exportAnimationAsset } from "./export-seam";
++
++describe("exportAnimationAsset (passthrough stub)", () => {
++  it("returns the source asset + poster unchanged for a local-dev-video placeholder asset", () => {
++    const result = exportAnimationAsset({
++      sourceAssetRecordKey: "asset-local-dev-video-1",
++      posterAssetRecordKey: "asset-local-dev-video-1-poster",
++      format: "mp4",
++    });
++
++    expect(result).toEqual({
++      format: "mp4",
++      outputAssetRecordKey: "asset-local-dev-video-1",
++      posterAssetRecordKey: "asset-local-dev-video-1-poster",
++      status: "passthrough-stub",
++    });
++  });
++
++  it("echoes back whatever channel format was requested without transcoding to it", () => {
++    for (const format of ["mp4", "webm", "gif", "lottie"] as const) {
++      const result = exportAnimationAsset({
++        sourceAssetRecordKey: "asset-source",
++        posterAssetRecordKey: "asset-poster",
++        format,
++      });
++      expect(result.format).toBe(format);
++      expect(result.status).toBe("passthrough-stub");
++      // Honest stub: the "output" IS the source — no real encode happened.
++      expect(result.outputAssetRecordKey).toBe("asset-source");
++    }
++  });
++
++  it("always requires and forwards a poster fallback", () => {
++    const result = exportAnimationAsset({
++      sourceAssetRecordKey: "asset-source",
++      posterAssetRecordKey: "asset-poster",
++      format: "gif",
++    });
++    expect(result.posterAssetRecordKey).toBe("asset-poster");
++  });
++});
+diff --git a/apps/creative-app/src/app/features/animation-export/export-seam.ts b/apps/creative-app/src/app/features/animation-export/export-seam.ts
+new file mode 100644
+index 00000000..c0e7f3ae
+--- /dev/null
++++ b/apps/creative-app/src/app/features/animation-export/export-seam.ts
+@@ -0,0 +1,67 @@
++/**
++ * Export-engine SEAM for generated animation assets.
++ *
++ * Shape of the problem this seam names: "given a generated animation asset,
++ * produce channel format X with a poster fallback" — for the landing-page
++ * `animation` element and the email `gif` block to eventually pull a real
++ * MP4/WebM/GIF/Lottie render from a Creative Builder animation output.
++ *
++ * STUB ONLY — do not build this out further without a provider decision.
++ * There is no real encoder in this repo today:
++ *  - No video-encoding library exists anywhere in the frontend/build tooling
++ *    (only `sharp`, for still images, in the design-pipeline).
++ *  - The only wired animation generation provider, `local-dev-video`
++ *    (see `apps/creative-app/src/app/features/creative-builder/graph-model.ts`),
++ *    returns a deterministic PLACEHOLDER asset — not real frames a transcoder
++ *    could act on.
++ *
++ * So `exportAnimationAsset` below is an honest passthrough: it returns the
++ * source asset (and poster) unchanged, tagged `status: "passthrough-stub"` so
++ * callers can tell it apart from a real export. It does NOT transcode,
++ * resize, validate a weight cap, or otherwise pretend to process the asset.
++ *
++ * Kept intentionally minimal — the eventual provider decision (which vendor
++ * or self-hosted pipeline performs real transcoding) will determine the real
++ * request/result shape (batch? per-channel jobs? webhook-driven?), so this
++ * does not speculate beyond a single-asset, single-format call.
++ *
++ * // TODO: encoder wiring blocked on provider decision + encoding deps (see
++ * // creative-animation-generation-checklist-2026-07-10.md).
++ */
++
++export type AnimationExportChannelFormat = "mp4" | "webm" | "gif" | "lottie";
++
++export interface AnimationExportRequest {
++  /** Creative asset record key for the source generated animation. */
++  sourceAssetRecordKey: string;
++  /** Static poster/fallback asset record key. Always required — mirrors the consume-layer contract (landing-page `animation` element, email `gif` block). */
++  posterAssetRecordKey: string;
++  format: AnimationExportChannelFormat;
++}
++
++export interface AnimationExportResult {
++  format: AnimationExportChannelFormat;
++  /**
++   * The output asset record key. In this passthrough stub it is ALWAYS the
++   * source asset record key — no transcoding occurs, so it will not actually
++   * be in the requested `format` unless the source already happens to be.
++   */
++  outputAssetRecordKey: string;
++  posterAssetRecordKey: string;
++  status: "passthrough-stub";
++}
++
++/**
++ * Passthrough stub. See file header — this intentionally does no real work.
++ *
++ * // TODO: encoder wiring blocked on provider decision + encoding deps (see
++ * // creative-animation-generation-checklist-2026-07-10.md).
++ */
++export function exportAnimationAsset(request: AnimationExportRequest): AnimationExportResult {
++  return {
++    format: request.format,
++    outputAssetRecordKey: request.sourceAssetRecordKey,
++    posterAssetRecordKey: request.posterAssetRecordKey,
++    status: "passthrough-stub",
++  };
++}
+diff --git a/apps/creative-app/src/app/features/email-builder/EmailBuilder.tsx b/apps/creative-app/src/app/features/email-builder/EmailBuilder.tsx
+index 4d94bc78..448748c4 100644
+--- a/apps/creative-app/src/app/features/email-builder/EmailBuilder.tsx
++++ b/apps/creative-app/src/app/features/email-builder/EmailBuilder.tsx
+@@ -8,6 +8,7 @@ import {
+   CopyPlus,
+   Download,
+   Eye,
++  Film,
+   Heading as HeadingIcon,
+   Image as ImageIcon,
+   Mail,
+@@ -58,6 +59,7 @@ const ICONS: Record<string, typeof Mail> = {
+   Type,
+   MousePointerClick,
+   Image: ImageIcon,
++  Film,
+   Columns3,
+   Minus,
+   MoveVertical,
+diff --git a/apps/creative-app/src/app/features/email-builder/Inspector.tsx b/apps/creative-app/src/app/features/email-builder/Inspector.tsx
+index 8062986b..19620ebb 100644
+--- a/apps/creative-app/src/app/features/email-builder/Inspector.tsx
++++ b/apps/creative-app/src/app/features/email-builder/Inspector.tsx
+@@ -167,6 +167,17 @@ function BlockFields({
+           <AlignField value={styles.textAlign ?? "left"} onChange={(v) => patchStyles({ textAlign: v })} />
+         </>
+       );
++    case "gif":
++      return (
++        <>
++          <TextField label="Animated GIF URL" value={block.src} onChange={(v) => onChange({ src: v } as Partial<EmailBlock>)} />
++          <TextField label="Fallback image URL (required)" value={block.fallbackSrc} onChange={(v) => onChange({ fallbackSrc: v } as Partial<EmailBlock>)} placeholder="e.g. the GIF's first frame" />
++          <TextField label="Alt text" value={block.alt} onChange={(v) => onChange({ alt: v } as Partial<EmailBlock>)} />
++          <TextField label="Link (optional, e.g. a 'play' affordance)" value={block.href ?? ""} onChange={(v) => onChange({ href: v } as Partial<EmailBlock>)} placeholder="https://" />
++          <NumberField label="Width (px, 0 = full)" value={block.width ?? 0} onChange={(v) => onChange({ width: v || undefined } as Partial<EmailBlock>)} />
++          <AlignField value={styles.textAlign ?? "left"} onChange={(v) => patchStyles({ textAlign: v })} />
++        </>
++      );
+     case "spacer":
+       return <NumberField label="Height (px)" value={block.height} onChange={(v) => onChange({ height: v } as Partial<EmailBlock>)} />;
+     case "logo":
+diff --git a/apps/creative-app/src/app/features/landing-page-builder/components/builder/BuilderContext.tsx b/apps/creative-app/src/app/features/landing-page-builder/components/builder/BuilderContext.tsx
+index eb089761..f61f3877 100644
+--- a/apps/creative-app/src/app/features/landing-page-builder/components/builder/BuilderContext.tsx
++++ b/apps/creative-app/src/app/features/landing-page-builder/components/builder/BuilderContext.tsx
+@@ -169,6 +169,8 @@ export function createDefaultElement(type: ElementType): BuilderElement {
+       return { ...base, props: { text: 'Get Started', variant: 'primary' }, styles: { textAlign: 'center', padding: '1.25rem' } };
+     case 'image':
+       return { ...base, props: { src: '', alt: 'Image', objectFit: 'cover' }, styles: { width: '100%', height: '18.75rem', padding: '1.25rem' } };
++    case 'animation':
++      return { ...base, props: { src: '', assetRecordKey: null, posterSrc: '', posterAssetRecordKey: null, alt: 'Animated asset', objectFit: 'cover', loop: true, muted: true, autoplay: false, lazy: true }, styles: { width: '100%', height: '18.75rem', padding: '1.25rem' } };
+     case 'container':
+       return { ...base, props: { direction: 'column' }, styles: { padding: '40px 20px', display: 'flex', flexDirection: 'column', gap: '1rem', backgroundColor: 'var(--creative-builder-color-neutral-light)' } };
+     case 'spacer':
+diff --git a/apps/creative-app/src/app/features/landing-page-builder/components/builder/ComponentPanel.tsx b/apps/creative-app/src/app/features/landing-page-builder/components/builder/ComponentPanel.tsx
+index 114df4ce..ba444185 100644
+--- a/apps/creative-app/src/app/features/landing-page-builder/components/builder/ComponentPanel.tsx
++++ b/apps/creative-app/src/app/features/landing-page-builder/components/builder/ComponentPanel.tsx
+@@ -5,6 +5,7 @@ import {
+   HelpCircle, PanelBottom, BarChart3, Users, Images, Globe, Star, Clock, TrendingUp,
+   ChevronDown, Check, Layers as LayersIcon, Palette, Database, Trash2, Package, FolderOpen,
+   Bell, MessageSquare, Timer, CalendarDays, ShoppingCart, Rows3, Languages, FlaskConical, ClipboardList,
++  Film,
+ } from 'lucide-react';
+ import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+ import { type ElementType, ELEMENT_CONFIGS } from '@wa-aas/ui-kit/apps/creative-app/src/app/features/landing-page-builder/components/builder/types';
+@@ -25,6 +26,7 @@ const iconMap: Record<string, any> = {
+   ClipboardList,
+   HelpCircle, PanelBottom, BarChart3, Users, Images, Globe,
+   Bell, MessageSquare, Timer, CalendarDays, ShoppingCart, Rows3, Languages,
++  Film,
+ };
+ 
+ // Section descriptions for hover preview
+@@ -53,6 +55,7 @@ const SECTION_DESCRIPTIONS: Record<string, string> = {
+   text: 'Paragraph text element',
+   button: 'Interactive button element',
+   image: 'Image element',
++  animation: 'Generated animated asset (short looping video) with a required static poster fallback',
+   container: 'Flexible container for grouping elements',
+   spacer: 'Add vertical spacing between elements',
+   divider: 'Horizontal line divider',
+diff --git a/apps/creative-app/src/app/features/landing-page-builder/components/builder/DragPreviewLayer.tsx b/apps/creative-app/src/app/features/landing-page-builder/components/builder/DragPreviewLayer.tsx
+index c6eb14fd..b0782c67 100644
+--- a/apps/creative-app/src/app/features/landing-page-builder/components/builder/DragPreviewLayer.tsx
++++ b/apps/creative-app/src/app/features/landing-page-builder/components/builder/DragPreviewLayer.tsx
+@@ -3,13 +3,13 @@ import { type ElementType, ELEMENT_CONFIGS } from '@wa-aas/ui-kit/apps/creative-
+ import {
+   Type, AlignLeft, MousePointerClick, ImageIcon, Square, MoveVertical,
+   Minus, Menu, Sparkles, LayoutGrid, Megaphone, Quote, CreditCard,
+-  HelpCircle, PanelBottom, BarChart3, Users, Images, Globe,
++  HelpCircle, PanelBottom, BarChart3, Users, Images, Globe, Film,
+ } from 'lucide-react';
+ 
+ const iconMap: Record<string, any> = {
+   Type, AlignLeft, MousePointerClick, Image: ImageIcon, Square, MoveVertical,
+   Minus, Menu, Sparkles, LayoutGrid, Megaphone, Quote, CreditCard,
+-  HelpCircle, PanelBottom, BarChart3, Users, Images, Globe,
++  HelpCircle, PanelBottom, BarChart3, Users, Images, Globe, Film,
+ };
+ 
+ export function DragPreviewLayer() {
+diff --git a/apps/creative-app/src/app/features/landing-page-builder/components/builder/ElementRenderer.tsx b/apps/creative-app/src/app/features/landing-page-builder/components/builder/ElementRenderer.tsx
+index 2f5bddc4..ddedf687 100644
+--- a/apps/creative-app/src/app/features/landing-page-builder/components/builder/ElementRenderer.tsx
++++ b/apps/creative-app/src/app/features/landing-page-builder/components/builder/ElementRenderer.tsx
+@@ -53,6 +53,27 @@ function AnimWrapper({ anim, children, style }: { anim?: AnimationConfig; childr
+   return <motion.div {...animProps} style={style}>{children}</motion.div>;
+ }
+ 
++export interface ResolvedAnimationElementSources {
++  /** Resolved URL of the animated asset (video/loop), or '' when none is set. */
++  videoSrc: string;
++  /** Resolved URL of the static poster/fallback image, or '' when none is set. */
++  posterSrc: string;
++}
++
++/**
++ * Pure asset-resolution step for the `animation` element — kept separate from
++ * rendering so it is trivially unit-testable without mounting the component.
++ * Mirrors the `image` element's resolution: `resolveBuilderAssetUrl` prefers
++ * the creative asset record key over a raw URL for both the animated asset
++ * and its poster.
++ */
++export function resolveAnimationElementSources(props: Record<string, any>): ResolvedAnimationElementSources {
++  return {
++    videoSrc: resolveBuilderAssetUrl(props?.src, props?.assetRecordKey),
++    posterSrc: resolveBuilderAssetUrl(props?.posterSrc, props?.posterAssetRecordKey),
++  };
++}
++
+ // Legacy inline text editor for basic heading/text elements (saves to props.text)
+ function InlineText({ elementId, text, style, tag }: { elementId: string; text: string; style?: CSSProperties; tag?: string }) {
+   const { editingTextId, setEditingTextId, updateElement, selectedId } = useBuilder();
+@@ -194,6 +215,7 @@ export function ElementRenderer({ element, isPreview }: { element: BuilderElemen
+   const id = element.id;
+   const resolvedBackgroundImage = resolveBuilderAssetUrl(styles.backgroundImage, styles.backgroundAssetRecordKey);
+   const resolvedImageSrc = resolveBuilderAssetUrl(props.src, props.assetRecordKey);
++  const resolvedAnimationSources = resolveAnimationElementSources(props);
+ 
+   // Helper to update a top-level prop
+   const setProp = useCallback((key: string, val: any) => {
+@@ -330,6 +352,52 @@ export function ElementRenderer({ element, isPreview }: { element: BuilderElemen
+         </AnimWrapper>
+       );
+ 
++    case 'animation': {
++      const { videoSrc, posterSrc } = resolvedAnimationSources;
++      const altText = props.alt || 'Animated asset';
++      const mediaHeight = isMobile ? '180px' : (styles.height || '300px');
++      const mediaStyle: CSSProperties = { width: '100%', height: '100%', objectFit: props.objectFit || 'cover', borderRadius: '0.5rem', display: 'block' };
++
++      if (!videoSrc && !posterSrc) {
++        return (
++          <AnimWrapper anim={animation} style={mStyles}>
++            <div style={{ width: '100%', height: mediaHeight, backgroundColor: 'var(--creative-builder-color-neutral-light)', borderRadius: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--creative-builder-color-neutral-400)', fontSize: '0.875rem' }}>
++              {isPreview ? '' : 'Click to add an animated asset + poster'}
++            </div>
++          </AnimWrapper>
++        );
++      }
++
++      return (
++        <AnimWrapper anim={animation} style={mStyles}>
++          {/* Poster sits underneath as the real fallback: if the animated asset is
++              absent, still loading, or errors out (onError below), the poster is
++              what's visible — never a blank box. Autoplay defaults OFF and
++              preload defaults to "none" so this element never forces an
++              above-the-fold network/decode cost (LCP-conscious). */}
++          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
++            {posterSrc ? (
++              <img src={posterSrc} alt={altText} style={{ ...mediaStyle, position: 'absolute', inset: 0 }} />
++            ) : null}
++            {videoSrc ? (
++              <video
++                src={videoSrc}
++                poster={posterSrc || undefined}
++                loop={props.loop !== false}
++                muted={props.muted !== false}
++                autoPlay={props.autoplay === true}
++                playsInline
++                preload={props.lazy === false ? 'metadata' : 'none'}
++                aria-label={altText}
++                style={{ ...mediaStyle, position: 'relative' }}
++                onError={(e) => { (e.currentTarget as HTMLVideoElement).style.display = 'none'; }}
++              />
++            ) : null}
++          </div>
++        </AnimWrapper>
++      );
++    }
++
+     case 'container':
+       return <div style={mStyles}><div style={{ textAlign: 'center', color: 'var(--creative-builder-color-neutral-400)', fontSize: '0.8125rem', padding: '1.25rem' }}>{isPreview ? '' : 'Container Section'}</div></div>;
+ 
+diff --git a/apps/creative-app/src/app/features/landing-page-builder/components/builder/EnhancedExportModal.tsx b/apps/creative-app/src/app/features/landing-page-builder/components/builder/EnhancedExportModal.tsx
+index 817db60f..2dcab210 100644
+--- a/apps/creative-app/src/app/features/landing-page-builder/components/builder/EnhancedExportModal.tsx
++++ b/apps/creative-app/src/app/features/landing-page-builder/components/builder/EnhancedExportModal.tsx
+@@ -110,6 +110,23 @@ export function EnhancedExportModal({ isOpen, onClose }: EnhancedExportModalProp
+     if (el.type === 'image') {
+       return `${indent}<img src="${escapeHtml(resolveBuilderAssetUrl(el.props.src, el.props.assetRecordKey))}" alt="${escapeHtml(el.props.alt)}" style="${htmlStyles}" />\n`;
+     }
++    if (el.type === 'animation') {
++      const videoSrc = escapeHtml(resolveBuilderAssetUrl(el.props.src, el.props.assetRecordKey));
++      const posterSrc = escapeHtml(resolveBuilderAssetUrl(el.props.posterSrc, el.props.posterAssetRecordKey));
++      const altText = escapeHtml(el.props.alt || 'Animated asset');
++      if (!videoSrc) {
++        // No animated asset yet: the poster IS the exported element (never emit a blank/broken tag).
++        return posterSrc
++          ? `${indent}<img src="${posterSrc}" alt="${altText}" style="${htmlStyles}" />\n`
++          : `${indent}<div style="${htmlStyles}"><!-- animation: no asset set --></div>\n`;
++      }
++      const posterAttr = posterSrc ? ` poster="${posterSrc}"` : '';
++      const loopAttr = el.props.loop !== false ? ' loop' : '';
++      const mutedAttr = el.props.muted !== false ? ' muted' : '';
++      const autoplayAttr = el.props.autoplay === true ? ' autoplay' : '';
++      const preloadAttr = el.props.lazy === false ? 'metadata' : 'none';
++      return `${indent}<video src="${videoSrc}"${posterAttr} style="${htmlStyles}"${loopAttr}${mutedAttr}${autoplayAttr} playsinline preload="${preloadAttr}">${altText}</video>\n`;
++    }
+     if (el.type === 'container') {
+       return `${indent}<div style="${htmlStyles}">\n${children}${indent}</div>\n`;
+     }
+@@ -168,6 +185,19 @@ export function EnhancedExportModal({ isOpen, onClose }: EnhancedExportModalProp
+     if (el.type === 'image') {
+       return `${indent}<img src={${jsxSrc}} alt={${jsxAlt}} style={${styles}} />\n`;
+     }
++    if (el.type === 'animation') {
++      const jsxPosterSrc = serializeJsString(resolveBuilderAssetUrl(el.props.posterSrc, el.props.posterAssetRecordKey));
++      const hasVideo = Boolean(resolveBuilderAssetUrl(el.props.src, el.props.assetRecordKey));
++      if (!hasVideo) {
++        // No animated asset yet: the poster IS the exported element (never emit a blank/broken tag).
++        return `${indent}<img src={${jsxPosterSrc}} alt={${jsxAlt}} style={${styles}} />\n`;
++      }
++      const loopAttr = el.props.loop !== false ? ' loop' : '';
++      const mutedAttr = el.props.muted !== false ? ' muted' : '';
++      const autoplayAttr = el.props.autoplay === true ? ' autoPlay' : '';
++      const preload = el.props.lazy === false ? 'metadata' : 'none';
++      return `${indent}<video src={${jsxSrc}} poster={${jsxPosterSrc}} style={${styles}}${loopAttr}${mutedAttr}${autoplayAttr} playsInline preload="${preload}" aria-label={${jsxAlt}} />\n`;
++    }
+     if (el.type === 'container') {
+       return `${indent}<div style={${styles}}>\n${children}${indent}</div>\n`;
+     }
+diff --git a/apps/creative-app/src/app/features/landing-page-builder/components/builder/PropertiesPanel.tsx b/apps/creative-app/src/app/features/landing-page-builder/components/builder/PropertiesPanel.tsx
+index 32ac6878..4d6790dd 100644
+--- a/apps/creative-app/src/app/features/landing-page-builder/components/builder/PropertiesPanel.tsx
++++ b/apps/creative-app/src/app/features/landing-page-builder/components/builder/PropertiesPanel.tsx
+@@ -430,6 +430,7 @@ export function PropertiesPanel({ isMobileDrawer }: { isMobileDrawer?: boolean }
+   const [showPresets, setShowPresets] = useState(false);
+   const [showAISuggestions, setShowAISuggestions] = useState(false);
+   const [showImageAssetPicker, setShowImageAssetPicker] = useState(false);
++  const [showPosterAssetPicker, setShowPosterAssetPicker] = useState(false);
+   const [isLoading, setIsLoading] = useState(true);
+   const element = getSelectedElement();
+ 
+@@ -493,6 +494,14 @@ export function PropertiesPanel({ isMobileDrawer }: { isMobileDrawer?: boolean }
+       },
+     });
+   };
++  const updatePosterSource = (url: string, assetRecordKey?: string | null) => {
++    updateElement(element.id, {
++      props: {
++        posterSrc: url,
++        posterAssetRecordKey: assetRecordKey ?? null,
++      },
++    });
++  };
+ 
+   const renderContentFields = () => {
+     switch (element.type) {
+@@ -529,6 +538,46 @@ export function PropertiesPanel({ isMobileDrawer }: { isMobileDrawer?: boolean }
+             </div>
+           </Section>
+         );
++      case 'animation':
++        return (
++          <Section title="Content">
++            <TextInput label="Animated Asset URL" value={element.props.src || ''} onChange={(v) => updateImageSource(v, null)} placeholder="https://... (generated video/loop)" />
++            <TextInput label="Alt Text" value={element.props.alt || ''} onChange={(v) => updateProp('alt', v)} />
++            <TextInput label="Poster Image URL" value={element.props.posterSrc || ''} onChange={(v) => updatePosterSource(v, null)} placeholder="https://..." />
++            <button type="button"
++              onClick={() => setShowPosterAssetPicker(true)}
++              className="w-full flex items-center justify-center gap-1.5 px-2 py-1.5 text-[var(--typography-font-size-caption)] bg-[var(--dt-color-accent-soft)] dark:bg-[color-mix(in_srgb,var(--dt-color-accent)_30%,transparent)] border border-[var(--dt-color-accent)] dark:border-[var(--dt-color-accent)] text-[var(--dt-color-accent)] dark:text-[var(--dt-color-accent)] rounded-lg hover:bg-[var(--dt-color-accent-soft)] dark:hover:bg-[color-mix(in_srgb,var(--dt-color-accent)_50%,transparent)] transition-colors"
++            >
++              <ImageIcon className="w-3.5 h-3.5" />
++              Choose Poster from Assets
++            </button>
++            <AssetLibraryModal
++              isOpen={showPosterAssetPicker}
++              onClose={() => setShowPosterAssetPicker(false)}
++              onSelectAsset={(asset: Asset) => {
++                updatePosterSource(resolveBuilderAssetUrl(asset.url, asset.creativeAssetRecordKey), asset.creativeAssetRecordKey);
++                if (!element.props.alt) updateProp('alt', asset.name.replace(/\.[^.]+$/, ''));
++              }}
++            />
++            <SelectInput label="Fit" value={element.props.objectFit} options={[{ label: 'Cover', value: 'cover' }, { label: 'Contain', value: 'contain' }, { label: 'Fill', value: 'fill' }]} onChange={(v) => updateProp('objectFit', v)} />
++            <label className="flex items-center gap-2 text-[var(--typography-font-size-caption)] font-medium text-[var(--dt-color-foreground)]">
++              <input type="checkbox" checked={element.props.loop !== false} onChange={(e) => updateProp('loop', e.target.checked)} className="h-4 w-4 rounded border-[var(--dt-color-border)]" />
++              Loop playback
++            </label>
++            <label className="flex items-center gap-2 text-[var(--typography-font-size-caption)] font-medium text-[var(--dt-color-foreground)]">
++              <input type="checkbox" checked={element.props.muted !== false} onChange={(e) => updateProp('muted', e.target.checked)} className="h-4 w-4 rounded border-[var(--dt-color-border)]" />
++              Muted
++            </label>
++            <label className="flex items-center gap-2 text-[var(--typography-font-size-caption)] font-medium text-[var(--dt-color-foreground)]">
++              <input type="checkbox" checked={element.props.autoplay === true} onChange={(e) => updateProp('autoplay', e.target.checked)} className="h-4 w-4 rounded border-[var(--dt-color-border)]" />
++              Autoplay (stays off by default — LCP-conscious)
++            </label>
++            <label className="flex items-center gap-2 text-[var(--typography-font-size-caption)] font-medium text-[var(--dt-color-foreground)]">
++              <input type="checkbox" checked={element.props.lazy !== false} onChange={(e) => updateProp('lazy', e.target.checked)} className="h-4 w-4 rounded border-[var(--dt-color-border)]" />
++              Lazy load (defer until needed)
++            </label>
++          </Section>
++        );
+       case 'spacer':
+         return (<Section title="Content"><NumberInput label="Height" value={String(element.props.height || 60)} onChange={(v) => updateProp('height', Number(v))} suffix="px" /></Section>);
+       case 'navbar':
+diff --git a/apps/creative-app/src/app/features/landing-page-builder/components/builder/animation-element.test.ts b/apps/creative-app/src/app/features/landing-page-builder/components/builder/animation-element.test.ts
+new file mode 100644
+index 00000000..11f96efe
+--- /dev/null
++++ b/apps/creative-app/src/app/features/landing-page-builder/components/builder/animation-element.test.ts
+@@ -0,0 +1,60 @@
++/**
++ * Real unit tests for the `animation` landing-page element — the
++ * asset-resolution + default-props logic, kept pure/hook-free so it is
++ * testable without mounting `ElementRenderer` (which requires a
++ * `BuilderProvider` + react-query context; see the file's module docs).
++ */
++import { describe, expect, it } from "bun:test";
++import { createDefaultElement } from "./BuilderContext";
++import { resolveAnimationElementSources } from "./ElementRenderer";
++
++describe("animation element defaults", () => {
++  it("creates an animation element with a required-poster-first, LCP-conscious default shape", () => {
++    const el = createDefaultElement("animation");
++
++    expect(el.type).toBe("animation");
++    expect(el.props.src).toBe("");
++    expect(el.props.posterSrc).toBe("");
++    expect(el.props.loop).toBe(true);
++    expect(el.props.muted).toBe(true);
++    // Autoplay defaults OFF — never forces above-the-fold decode cost.
++    expect(el.props.autoplay).toBe(false);
++    expect(el.props.lazy).toBe(true);
++  });
++});
++
++describe("resolveAnimationElementSources", () => {
++  it("resolves to empty sources when no animated asset or poster is set", () => {
++    const { videoSrc, posterSrc } = resolveAnimationElementSources({});
++    expect(videoSrc).toBe("");
++    expect(posterSrc).toBe("");
++  });
++
++  it("falls back to the poster only when no animated asset is present", () => {
++    const { videoSrc, posterSrc } = resolveAnimationElementSources({
++      posterSrc: "https://cdn.test/poster.jpg",
++    });
++    expect(videoSrc).toBe("");
++    expect(posterSrc).toBe("https://cdn.test/poster.jpg");
++  });
++
++  it("resolves both the animated asset and its poster from raw URLs", () => {
++    const { videoSrc, posterSrc } = resolveAnimationElementSources({
++      src: "https://cdn.test/clip.mp4",
++      posterSrc: "https://cdn.test/poster.jpg",
++    });
++    expect(videoSrc).toBe("https://cdn.test/clip.mp4");
++    expect(posterSrc).toBe("https://cdn.test/poster.jpg");
++  });
++
++  it("prefers the creative asset record key over a raw URL, for both the clip and its poster (mirrors the image element)", () => {
++    const { videoSrc, posterSrc } = resolveAnimationElementSources({
++      src: "https://cdn.test/stale.mp4",
++      assetRecordKey: "asset-clip-1",
++      posterSrc: "https://cdn.test/stale-poster.jpg",
++      posterAssetRecordKey: "asset-poster-1",
++    });
++    expect(videoSrc).toBe("/backend/assets/asset-clip-1/download");
++    expect(posterSrc).toBe("/backend/assets/asset-poster-1/download");
++  });
++});
+diff --git a/apps/creative-app/src/app/features/landing-page-builder/components/builder/types.ts b/apps/creative-app/src/app/features/landing-page-builder/components/builder/types.ts
+index d87c98b3..dcb18d75 100644
+--- a/apps/creative-app/src/app/features/landing-page-builder/components/builder/types.ts
++++ b/apps/creative-app/src/app/features/landing-page-builder/components/builder/types.ts
+@@ -26,6 +26,7 @@ export type ElementType =
+   | 'text'
+   | 'button'
+   | 'image'
++  | 'animation'
+   | 'container'
+   | 'spacer'
+   | 'divider'
+@@ -100,6 +101,40 @@ export interface AnimationConfig {
+   easing: string;
+ }
+ 
++/**
++ * Props for the `animation` element (a generated animated asset — short looping
++ * video/clip — with a REQUIRED static poster fallback). Documents the shape
++ * carried in `BuilderElement.props` (which stays `Record<string, any>` like
++ * every other element); not structurally enforced.
++ *
++ * Mirrors the `image` element's asset-reference mechanism exactly:
++ * - `src`/`assetRecordKey` resolve to the animated asset URL via
++ *   `resolveBuilderAssetUrl` (same helper the image element uses).
++ * - `posterSrc`/`posterAssetRecordKey` resolve the same way, for the static
++ *   fallback shown when there is no animated asset, autoplay is blocked, or
++ *   the asset fails to load.
++ */
++export interface AnimationElementProps {
++  /** Direct URL to the animated asset (e.g. a generated `local-dev-video` output). */
++  src?: string;
++  /** Creative asset record key; resolved ahead of `src` when present. */
++  assetRecordKey?: string | null;
++  /** Direct URL to the static poster/fallback image. */
++  posterSrc?: string;
++  /** Creative asset record key for the poster; resolved ahead of `posterSrc`. */
++  posterAssetRecordKey?: string | null;
++  alt?: string;
++  /** Loop playback. Defaults to true. */
++  loop?: boolean;
++  /** Mute audio. Defaults to true (required for unattended autoplay anywhere it's allowed). */
++  muted?: boolean;
++  /** Autoplay the animated asset. Defaults to FALSE — stays LCP-conscious; the poster renders until a user or in-view trigger starts playback. */
++  autoplay?: boolean;
++  /** Defer loading until needed (`preload="none"`). Defaults to true. */
++  lazy?: boolean;
++  objectFit?: 'cover' | 'contain' | 'fill';
++}
++
+ export interface DesignTokens {
+   colors: { name: string; value: string; group?: 'brand' | 'neutral' | 'semantic' }[];
+   fontPrimary: string;
+@@ -228,6 +263,7 @@ export const ELEMENT_CONFIGS: Record<ElementType, { label: string; icon: string;
+   text: { label: 'Paragraph', icon: 'AlignLeft', category: 'Basic' },
+   button: { label: 'Button', icon: 'MousePointerClick', category: 'Basic' },
+   image: { label: 'Image', icon: 'Image', category: 'Basic' },
++  animation: { label: 'Animation', icon: 'Film', category: 'Basic' },
+   container: { label: 'Container', icon: 'Square', category: 'Layout' },
+   spacer: { label: 'Spacer', icon: 'MoveVertical', category: 'Layout' },
+   divider: { label: 'Divider', icon: 'Minus', category: 'Layout' },

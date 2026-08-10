@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LegalDocumentDraftingOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "document-drafting" },
+        "drafts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["document_type", "title", "content"],
+            "properties": {
+              "document_type": { "type": "string" },
+              "title": { "type": "string" },
+              "content": { "type": "string" },
+              "authority_anchors": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "placeholders": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "risk": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "drafting_assumptions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

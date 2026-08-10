@@ -1,0 +1,595 @@
+# SQL File Port-App Naming Phase 2 Report
+
+Generated: 2026-07-18T22:55:02.719Z
+
+## Artifacts
+
+- Refreshed SQL index: `.agents/knowledge-base/Scrolls/indexes/sql-file-index.md`
+- Current mapping manifest: `.agents/knowledge-base/Scrolls/indexes/sql-file-port-app-phase2-current-mapping.json`
+- Approved Phase 1 rename manifest: `.agents/knowledge-base/Scrolls/indexes/sql-file-port-app-phase1-mapping.json`
+- Strategy: `.agents/knowledge-base/Scrolls/strategies/sql-file-port-app-naming-strategy.md`
+- Checklist: `.agents/knowledge-base/Scrolls/checklists/sql-file-port-app-naming-checklist.md`
+
+## Phase 2 Results
+
+- Current source-like SQL files: 472
+- Prior local SQL index files: 310
+- Mapping rows: 472
+- New-path collisions: 0
+- Unclassified SQL files: 0
+- Exceptions with written reasons: 447
+- Current files not in prior index: 341
+- Prior-index files not found in current scan: 179
+
+## Classification Counts
+
+- backend-seed-sql: 2
+- canonical-app-schema-source: 25
+- database-bootstrap: 3
+- docker-entrypoint-bootstrap: 1
+- drizzle-migration: 3
+- flyway-migration-root: 268
+- generated-artifact-mirror: 74
+- generated-reference-sql: 2
+- generated-schema-mirror: 51
+- local-sqlite-migration: 1
+- operator-read-query: 1
+- performance-proof-fixture: 1
+- provider-bootstrap-pack: 8
+- reference-only-candidate: 6
+- scenario-fixture: 1
+- schema-pack-candidate: 13
+- transition-schema-pack: 12
+
+## Rename Policy Counts
+
+- alias-only: 274
+- bootstrap-only: 4
+- direct-rename-after-manifest-review: 25
+- direct-rename-after-ownership-review: 19
+- generator-owned: 145
+- review-resource-references: 5
+
+## Collision Review
+
+- No duplicate `newPath` values were found.
+
+## Exception Review
+
+Every non-direct or high-risk row in the mapping includes `exceptionReason`. The main categories are generated mirrors, Flyway/Drizzle alias-only history files, provider/bootstrap SQL, reference-only candidates, and backend seed resources.
+
+## Prior Index Drift
+
+The prior local index is retained as history, but the current tree has moved and expanded. The refreshed index is the Phase 2 reference for the rename.
+
+### Current Files Not In Prior Index
+
+- apps/app-shell-app/platform-ops/scripts/db/creative-compatibility-retirement.sql
+- apps/crm-app/db/postgres-schema/3002_crm_000_extensions.sql
+- apps/crm-app/db/postgres-schema/3002_crm_010_crm_core.sql
+- apps/crm-app/db/postgres-schema/3002_crm_015_crm_document_runtime.sql
+- apps/crm-app/db/postgres-schema/3002_crm_017_crm_contact_enrichment_runtime.sql
+- apps/crm-app/db/postgres-schema/3002_crm_018_crm_property_enrichment_runtime.sql
+- apps/crm-app/db/postgres-schema/3002_crm_019_crm_company_enrichment_runtime.sql
+- apps/crm-app/db/postgres-schema/3002_crm_020_crm_airtable_metadata.sql
+- apps/crm-app/db/postgres-schema/3002_crm_021_crm_document_delivery_runtime.sql
+- apps/crm-app/db/postgres-schema/3002_crm_022_crm_document_completion_runtime.sql
+- apps/crm-app/db/postgres-schema/3002_crm_023_crm_saved_view_ownership.sql
+- apps/crm-app/db/postgres-schema/3002_crm_999_crm-schema-pack.sql
+- apps/customer-success-app/schema_customer-success/postgres/3007_success_000_extensions.sql
+- apps/customer-success-app/schema_customer-success/postgres/3007_success_010_customer_success_core.sql
+- apps/customer-success-app/schema_customer-success/postgres/3007_success_999_customer-success-schema-pack.sql
+- apps/desktop/src/database/migrations/0000_initial.sql
+- apps/finance-app/db/postgres-schema/3004_finance_050_finance_accounting_core.sql
+- apps/finance-app/db/postgres-schema/3004_finance_060_finance_close_core.sql
+- apps/finance-app/db/postgres-schema/3004_finance_070_finance_adjustment_workflows.sql
+- apps/finance-app/db/postgres-schema/3004_finance_080_finance_bank_reconciliation.sql
+- apps/finance-app/db/postgres-schema/3004_finance_090_finance_multi_entity_intercompany.sql
+- apps/finance-app/db/postgres-schema/3004_finance_100_finance_financial_statements.sql
+- apps/finance-app/db/postgres-schema/3004_finance_110_finance_budget_versions.sql
+- apps/finance-app/db/postgres-schema/3004_finance_120_finance_forecast_assumptions.sql
+- apps/finance-app/db/postgres-schema/3004_finance_130_finance_merchant_domain.sql
+- apps/finance-app/db/postgres-schema/3004_finance_140_finance_payfac_money_movement.sql
+- apps/product-app/schema_product/postgres/3006_product_030_product_erp_supply_chain.sql
+- apps/product-app/scripts/golden-scenario-inventory.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_000_extensions.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_010_projects_state_core.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_020_projects_state_workspace_scope.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_030_projects_state_workspace_backfill.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_110_personal_airtable_metadata.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_120_personal_airtable_tasks.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_130_scrolls_markdown_documents.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_140_collaboration_foundation.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_150_recurring_tasks_and_templates.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_160_saved_views.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_170_attachment_asset_metadata.sql
+- apps/project-management-app/db/postgres-schema/3003_projects_999_project-management-schema-pack.sql
+- apps/project-management-app/src/app/drizzle/0000_warm_clint_barton.sql
+- apps/project-management-app/src/app/drizzle/0001_foamy_piledriver.sql
+- apps/project-management-app/src/app/drizzle/0002_worthless_norman_osborn.sql
+- apps/tech-app/db/schema_tech/postgres/3009_tech_000_extensions.sql
+- apps/tech-app/db/schema_tech/postgres/3009_tech_010_tech_core.sql
+- apps/tech-app/db/schema_tech/postgres/3009_tech_999_tech-schema-pack.sql
+- libraries/artifacts/schema-packs/crm/postgres/3002_crm_021_crm_document_delivery_runtime.sql
+- libraries/artifacts/schema-packs/crm/postgres/3002_crm_022_crm_document_completion_runtime.sql
+- libraries/artifacts/schema-packs/crm/postgres/3002_crm_023_crm_saved_view_ownership.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_050_finance_accounting_core.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_060_finance_close_core.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_070_finance_adjustment_workflows.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_080_finance_bank_reconciliation.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_090_finance_multi_entity_intercompany.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_100_finance_financial_statements.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_110_finance_budget_versions.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_120_finance_forecast_assumptions.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_130_finance_merchant_domain.sql
+- libraries/artifacts/schema-packs/finance/postgres/3004_finance_140_finance_payfac_money_movement.sql
+- libraries/artifacts/schema-packs/platform/postgres/3000_shell_060_agency_hierarchy.sql
+- libraries/artifacts/schema-packs/platform/postgres/3000_shell_061_agency_invites.sql
+- libraries/artifacts/schema-packs/projects/postgres-transition/3003_projects_140_collaboration_foundation.sql
+- libraries/artifacts/schema-packs/projects/postgres-transition/3003_projects_150_recurring_tasks_and_templates.sql
+- libraries/artifacts/schema-packs/projects/postgres-transition/3003_projects_160_saved_views.sql
+- libraries/artifacts/schema-packs/projects/postgres-transition/3003_projects_170_attachment_asset_metadata.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V107__add_lead_caravan_inquiries.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V145__add_lead_caravan_inquiry_qualification.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V147__add_lead_caravan_payments.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V172__seed_lead_caravan_tenant.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V181__add_lead_caravan_booking_niche_fields.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V182__seed_lead_caravan_solar_niche.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V184__allow_lead_caravan_digital_payment_kind.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V187__promote_benjilee_crm_permissions_admin.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V219__add_lead_caravan_bookings.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V220__add_booking_tenant_dimension.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V246__add_lead_caravan_refunds.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V247__generalize_lead_caravan_payment_providers.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V267__add_lead_caravan_job_applications.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V272__add_booking_schedule_config.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V100__add_customer_success_lifecycle_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V207__add_customer_success_escalations.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V208__add_customer_success_qbrs.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V209__add_customer_success_portal_workspace_fields.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V210__add_customer_success_ownership_events.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V211__add_customer_success_lifecycle_reason_fields.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V212__add_customer_success_renewal_stage_events.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V213__add_customer_success_feedback.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V214__add_customer_success_portal_publish_events.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V215__add_customer_success_qbr_action_items.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V216__add_customer_success_onboarding_templates.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V217__add_customer_success_audit_events.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V242__add_customer_success_search_fts_indexes.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V101__add_finance_snapshot_lineage.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V115__add_finance_personal_tax_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V116__create_finance_card_program_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V117__add_finance_tax_payments.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V118__add_finance_tax_audit_events.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V119__add_finance_card_authorization_events.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V120__repair_finance_card_transaction_reconciliation_columns.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V128__add_finance_card_fk_indexes.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V188__add_finance_accounting_core.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V192__add_finance_bank_reconciliation.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V193__add_finance_close_core.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V194__add_finance_adjustment_workflows.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V199__add_finance_multi_entity_intercompany.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V200__add_finance_financial_statements.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V201__add_finance_budget_versions.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V206__add_finance_forecast_assumptions.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V235__add_finance_merchant_domain.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V236__add_finance_payfac_money_movement.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V240__add_finance_search_fts_indexes.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V244__add_finance_merchant_risk_alerts.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V248__add_finance_transaction_provider.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V250__add_finance_planning_scenarios_and_variance.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V251__add_finance_settlement_reconciliation.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V102__add_company_settings_feature_flags_json.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V103__add_profile_onboarding_progress.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V106__add_auth_public_throttle_buckets.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V130__exempt_identity_tables_from_rls.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V161__add_phone_verification.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V183__add_front_end_template_examples.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V221__seed_bookwithbenji_tenant.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V234__add_email_change_tokens.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V245__add_user_settings_feature_flags_json.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V249__add_site_payment_provider_settings.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V252__create_lead_caravan_site_content.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V95__harden_app_shell_user_runtime_indexes.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V99__add_client_dns_and_email_domains.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/product/V113__create_product_runtime_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/product/V136__create_product_seasonal_offers_table.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/product/V180__add_product_erp_supply_chain_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/product/V241__add_product_search_fts_indexes.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/shared/V146__enable_rls_for_tech_and_product_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/tech/V114__create_tech_runtime_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/tech/V126__create_tech_server_registry.sql
+- services/App-Shell/model-management/generated-airtable/intake/appbase123-tblcontacts123-viwgrid123/sql/000_airtable_source.sql
+- services/App-Shell/model-management/generated-airtable/intake/appbase123-tblcontacts123-viwgrid123/sql/010_airtable_schema.sql
+- services/App-Shell/scripts/repo/search-platform-fts-proof.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V104__allow_multi_channel_contact_chats.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V10__add_chat_attachment_objects.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V11__add_chat_message_delivery_state.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V122__add_chat_conversation_control_actions.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V123__extend_chat_conversation_control_runtime_proof.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V12__add_internal_direct_chats.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V13__add_chat_integration_management.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V148__create_messaging_asset_bridge_links.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V149__harden_inbox_os_message_authority.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V14__link_chat_message_attachments_to_objects.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V19__add_chat_integration_credentials.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V34__scope_chat_integration_credentials.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V47__harden_sync_run_scope_and_chat_search.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V4__create_ably_chat_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V5__add_twilio_chat_integration.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V69__create_chat_app_inbox_os_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V76__add_chat_attachment_public_token_lifecycle.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V77__hash_chat_attachment_public_tokens.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V7__add_chat_conversation_state.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V85__scope_chat_rooms_to_workspaces.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V86__add_chat_notifications.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V87__add_chat_push_subscriptions.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V88__add_chat_notification_delivery_attempts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V89__add_chat_message_comments.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V97__add_chat_rbac_and_manager_overrides.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/chat/V9__add_chat_message_attachments.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V108__add_creative_landing_page_projects.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V163__create_creative_video_editor_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V164__create_creative_ai_generation_jobs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V165__create_creative_ai_workflows.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V166__extend_creative_ai_generation_operations.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V167__harden_creative_ai_workflows_rls.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V224__create_creative_live_platforms.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V225__create_creative_live_accounts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V226__create_creative_live_events.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V227__create_creative_live_destinations.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V228__create_creative_live_stream_jobs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V229__create_creative_live_chat_messages.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V230__create_creative_live_metrics_snapshots.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V233__create_visitor_fingerprint_demo_snapshots.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V42__create_creative_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V56__expand_creative_content_templates.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V62__add_creative_write_workflow_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/creative/V98__add_creative_landing_page_projects.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V133__add_crm_notes_and_tasks.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V134__add_crm_offer_checkout_routing.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V135__add_email_sent_activity_type.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V158__add_crm_sending_domains.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V159__create_email_sending_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V160__add_email_event_provider_identity.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V171__add_crm_pipeline_forecasting.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V191__add_crm_sales_leaderboards.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V204__extend_crm_sales_leaderboard_visibility.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V218__add_meeting_booked_activity_type.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V222__add_crm_document_signing_deliveries.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V223__add_crm_document_signing_completions.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V231__add_crm_customer_invoices.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V232__add_crm_ui_backed_fields.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V237__add_crm_search_fts_indexes.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V258__seed_crm_competitor_research_enrichment_provider.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V266__harden_crm_saved_view_ownership.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V33__create_crm_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V49__add_company_settings_points_of_contact.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V51__add_crm_document_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V52__add_mailgun_event_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V53__add_crm_contact_enrichment_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V54__add_crm_property_enrichment_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V55__add_crm_company_enrichment_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V57__add_crm_form_submissions_and_company_custom_fields.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V59__add_crm_webhook_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V66__add_lander_pixel_tracking.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V67__harden_lander_pixel_privacy.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V68__add_lander_pixel_identity_stitching.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V70__refresh_crm_airtable_metadata_from_app_schema_pack.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V92__add_crm_automation_versions_and_runs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/crm/V94__add_company_niche_fields.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/experience/V253__create_experience_graph_definitions.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/experience/V254__create_experience_telemetry.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/experience/V255__create_experience_decisioning_reward.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/experience/V256__create_experience_identity_consent.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/experience/V257__create_site_tenant_map.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/finance/V30__create_finance_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/finance/V38__add_finance_workflows.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V152__create_game_economy_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V153__enable_rls_for_game_economy_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V154__create_game_session_persistence_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V155__enable_rls_for_game_session_persistence_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V156__create_game_asset_catalog_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V157__enable_rls_for_game_asset_catalog_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V162__add_game_system_org_and_manifest_function.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V270__create_game_titles_table.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/game/V271__enable_rls_for_game_titles_table.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V112__create_legal_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V190__add_legal_operating_backbone.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V195__add_legal_contract_handoff_state.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V196__deepen_legal_compliance_ip_litigation.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V197__add_legal_access_policy_fields.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V198__add_legal_litigation_child_records.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V203__add_legal_operations_records.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V205__add_legal_contract_edit_collections.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/legal/V243__add_legal_search_fts_indexes.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V109__add_auth_public_throttle_buckets.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V129__add_recurring_billing_subscriptions.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V15__allow_square_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V16__allow_authorizenet_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V173__add_agency_account_hierarchy.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V174__exempt_agency_tables_from_rls.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V177__add_agency_invites.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V17__allow_sezzle_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V18__allow_paddle_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V1__initial_auth_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V20__extend_profile_for_settings.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V21__add_user_preferences.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V22__add_company_settings.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V239__add_stripe_connect_merchant_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V23__add_organization_workspace_access.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V24__scope_company_settings_to_organizations.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V25__add_organization_admin_and_invites.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V264__align_canonical_rbac_membership_grants.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V27__add_session_security_metadata.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V28__add_login_challenges.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V29__add_organization_billing_settings.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V2__create_orders_table.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V31__add_organization_billing_invoices.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V32__add_billing_provider_enrichment.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V35__add_profile_onboarding_status.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V36__add_profile_onboarding_workspace.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V37__add_profile_onboarding_activity_log.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V41__harden_auth_login_attempts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V45__create_password_reset_tokens.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V46__tokenize_organization_invites.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V48__add_organization_admin_compliance_programs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V50__add_company_settings_operating_mode.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V60__add_google_calendar_oauth_state_context.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V64__add_company_settings_release_and_cohort.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V65__add_session_device_location_metadata.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V83__add_user_mfa_settings.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V90__backfill_user_access_memberships.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V91__apply_approved_rbac_policy_changes.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/platform/V93__add_front_end_preview_drafts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V105__add_personal_airtable_tasks_compatibility.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V110__add_project_scrolls_approval_reviews.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V131__create_project_management_agent_runs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V132__create_project_workflow_builder.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V137__create_project_management_rbac.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V138__add_project_management_custom_fields.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V139__add_project_management_sprints.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V140__add_project_management_attachments_and_hierarchy.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V141__enable_rls_for_project_and_outreach_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V168__create_project_collaboration_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V170__add_project_management_notifications.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V175__add_project_management_recurring_tasks_and_templates.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V176__add_project_management_saved_views.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V178__add_project_attachment_removed_notification_event.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V185__add_project_management_attachment_asset_metadata.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V186__harden_project_management_recurring_template_rls.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V238__add_project_management_search_fts_indexes.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V268__add_pm_reporting_and_hiring_intake.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V26__add_projects_state.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V273__add_project_management_project_members.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V43__scope_projects_state_by_workspace.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V44__backfill_projects_state_workspace_scope.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/project-management/V96__create_project_management_entities.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V111__add_asset_storage_records.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V121__add_rls_policy_baseline.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V124__add_outreach_action_queue_runtime.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V125__add_crm_creative_fk_indexes.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V127__add_workflow_command_outbox_relayed_at.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V151__add_high_value_table_comments.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V259__harden_current_tenant_table_rls.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V260__index_priority_foreign_key_paths.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V261__protect_priority_audit_trails.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V262__protect_remaining_insert_only_audit_trails.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V263__protect_creative_and_inbox_audit_trails.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V265__index_memory_event_retention.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V39__add_workflow_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V3__create_airtable_cache_table.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V40__create_airtable_full_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V61__add_platform_event_log.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V63__add_memory_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V6__create_google_calendar_connections.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V71__promote_reserved_admin_users.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V72__add_platform_event_log_security_dashboard_index.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V73__add_company_custom_domains.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V74__add_google_calendar_source_context.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V75__add_scheduled_job_runs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V78__add_service_runs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V79__add_service_artifacts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V80__add_service_artifact_external_storage.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V81__add_integration_provider_freshness_cursors.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V82__add_ops_dead_letter_summary_snapshots.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V84__share_google_calendar_org_team_connections.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/shared/V8__expand_airtable_cache_for_renamed_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/telephony/V142__create_telephony_sip_edge_beta.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/telephony/V143__add_telephony_call_activity_types.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/telephony/V144__extend_telephony_production_readiness.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/telephony/V150__enable_rls_for_telephony_destination_blocklist.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/telephony/V58__add_twilio_call_logs.sql
+- services/finance/db/personal-db/db/postgres-schema/5433_personal-db_000_create_database.sql
+- services/finance/db/personal-db/db/postgres-schema/5433_personal-db_010_personal_airtable_metadata.sql
+- services/finance/db/personal-db/db/postgres-schema/5433_personal-db_020_personal_airtable_tables.sql
+- services/finance/db/personal-db/db/postgres-schema/5433_personal-db_030_personal_airtable_records.sql
+- services/finance/db/personal-db/db/postgres-schema/5433_personal-db_999_personal-schema-pack.sql
+
+### Prior Files Not Found In Current Scan
+
+- apps/crm-tool/db/postgres-schema/3002_crm_000_extensions.sql
+- apps/crm-tool/db/postgres-schema/3002_crm_010_crm_core.sql
+- apps/crm-tool/db/postgres-schema/3002_crm_015_crm_document_runtime.sql
+- apps/crm-tool/db/postgres-schema/3002_crm_017_crm_contact_enrichment_runtime.sql
+- apps/crm-tool/db/postgres-schema/3002_crm_018_crm_property_enrichment_runtime.sql
+- apps/crm-tool/db/postgres-schema/3002_crm_019_crm_company_enrichment_runtime.sql
+- apps/crm-tool/db/postgres-schema/3002_crm_020_crm_airtable_metadata.sql
+- apps/crm-tool/db/postgres-schema/3002_crm_999_crm-schema-pack.sql
+- apps/customer-success/schema_customer-success/postgres/3007_success_000_extensions.sql
+- apps/customer-success/schema_customer-success/postgres/3007_success_010_customer_success_core.sql
+- apps/customer-success/schema_customer-success/postgres/3007_success_999_customer-success-schema-pack.sql
+- apps/project-management/db/postgres-schema/3003_projects_000_extensions.sql
+- apps/project-management/db/postgres-schema/3003_projects_010_projects_state_core.sql
+- apps/project-management/db/postgres-schema/3003_projects_020_projects_state_workspace_scope.sql
+- apps/project-management/db/postgres-schema/3003_projects_030_projects_state_workspace_backfill.sql
+- apps/project-management/db/postgres-schema/3003_projects_110_personal_airtable_metadata.sql
+- apps/project-management/db/postgres-schema/3003_projects_120_personal_airtable_tasks.sql
+- apps/project-management/db/postgres-schema/3003_projects_130_scrolls_markdown_documents.sql
+- apps/project-management/db/postgres-schema/3003_projects_999_project-management-schema-pack.sql
+- apps/project-management/src/app/drizzle/0000_warm_clint_barton.sql
+- apps/tech/db/schema_tech/postgres/3009_tech_000_extensions.sql
+- apps/tech/db/schema_tech/postgres/3009_tech_010_tech_core.sql
+- apps/tech/db/schema_tech/postgres/3009_tech_999_tech-schema-pack.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V100__add_customer_success_lifecycle_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V101__add_finance_snapshot_lineage.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V102__add_company_settings_feature_flags_json.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V103__add_profile_onboarding_progress.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V106__add_auth_public_throttle_buckets.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V107__add_lead_caravan_inquiries.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V113__create_product_runtime_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V114__create_tech_runtime_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V115__add_finance_personal_tax_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V116__create_finance_card_program_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V117__add_finance_tax_payments.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V118__add_finance_tax_audit_events.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V119__add_finance_card_authorization_events.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V120__repair_finance_card_transaction_reconciliation_columns.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V126__create_tech_server_registry.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V128__add_finance_card_fk_indexes.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V130__exempt_identity_tables_from_rls.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V136__create_product_seasonal_offers_table.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V145__add_lead_caravan_inquiry_qualification.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V146__enable_rls_for_tech_and_product_tables.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V147__add_lead_caravan_payments.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V95__harden_app_shell_user_runtime_indexes.sql
+- services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/V99__add_client_dns_and_email_domains.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V104__allow_multi_channel_contact_chats.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V105__add_personal_airtable_tasks_compatibility.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V108__add_creative_landing_page_projects.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V109__add_auth_public_throttle_buckets.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V10__add_chat_attachment_objects.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V110__add_project_scrolls_approval_reviews.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V111__add_asset_storage_records.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V112__create_legal_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V11__add_chat_message_delivery_state.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V121__add_rls_policy_baseline.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V122__add_chat_conversation_control_actions.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V123__extend_chat_conversation_control_runtime_proof.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V124__add_outreach_action_queue_runtime.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V125__add_crm_creative_fk_indexes.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V127__add_workflow_command_outbox_relayed_at.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V129__add_recurring_billing_subscriptions.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V12__add_internal_direct_chats.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V131__create_project_management_agent_runs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V132__create_project_workflow_builder.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V133__add_crm_notes_and_tasks.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V134__add_crm_offer_checkout_routing.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V135__add_email_sent_activity_type.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V137__create_project_management_rbac.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V138__add_project_management_custom_fields.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V139__add_project_management_sprints.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V13__add_chat_integration_management.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V140__add_project_management_attachments_and_hierarchy.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V141__enable_rls_for_project_and_outreach_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V142__create_telephony_sip_edge_beta.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V143__add_telephony_call_activity_types.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V144__extend_telephony_production_readiness.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V148__create_messaging_asset_bridge_links.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V149__harden_inbox_os_message_authority.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V14__link_chat_message_attachments_to_objects.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V150__enable_rls_for_telephony_destination_blocklist.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V151__add_high_value_table_comments.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V15__allow_square_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V16__allow_authorizenet_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V17__allow_sezzle_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V18__allow_paddle_orders.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V19__add_chat_integration_credentials.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V1__initial_auth_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V20__extend_profile_for_settings.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V21__add_user_preferences.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V22__add_company_settings.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V23__add_organization_workspace_access.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V24__scope_company_settings_to_organizations.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V25__add_organization_admin_and_invites.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V26__add_projects_state.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V27__add_session_security_metadata.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V28__add_login_challenges.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V29__add_organization_billing_settings.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V2__create_orders_table.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V30__create_finance_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V31__add_organization_billing_invoices.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V32__add_billing_provider_enrichment.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V33__create_crm_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V34__scope_chat_integration_credentials.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V35__add_profile_onboarding_status.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V36__add_profile_onboarding_workspace.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V37__add_profile_onboarding_activity_log.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V38__add_finance_workflows.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V39__add_workflow_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V3__create_airtable_cache_table.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V40__create_airtable_full_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V41__harden_auth_login_attempts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V42__create_creative_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V43__scope_projects_state_by_workspace.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V44__backfill_projects_state_workspace_scope.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V45__create_password_reset_tokens.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V46__tokenize_organization_invites.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V47__harden_sync_run_scope_and_chat_search.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V48__add_organization_admin_compliance_programs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V49__add_company_settings_points_of_contact.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V4__create_ably_chat_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V50__add_company_settings_operating_mode.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V51__add_crm_document_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V52__add_mailgun_event_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V53__add_crm_contact_enrichment_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V54__add_crm_property_enrichment_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V55__add_crm_company_enrichment_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V56__expand_creative_content_templates.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V57__add_crm_form_submissions_and_company_custom_fields.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V58__add_twilio_call_logs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V59__add_crm_webhook_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V5__add_twilio_chat_integration.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V60__add_google_calendar_oauth_state_context.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V61__add_platform_event_log.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V62__add_creative_write_workflow_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V63__add_memory_runtime_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V64__add_company_settings_release_and_cohort.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V65__add_session_device_location_metadata.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V66__add_lander_pixel_tracking.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V67__harden_lander_pixel_privacy.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V68__add_lander_pixel_identity_stitching.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V69__create_chat_app_inbox_os_schema.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V6__create_google_calendar_connections.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V70__refresh_crm_airtable_metadata_from_app_schema_pack.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V71__promote_reserved_admin_users.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V72__add_platform_event_log_security_dashboard_index.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V73__add_company_custom_domains.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V74__add_google_calendar_source_context.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V75__add_scheduled_job_runs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V76__add_chat_attachment_public_token_lifecycle.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V77__hash_chat_attachment_public_tokens.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V78__add_service_runs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V79__add_service_artifacts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V7__add_chat_conversation_state.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V80__add_service_artifact_external_storage.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V81__add_integration_provider_freshness_cursors.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V82__add_ops_dead_letter_summary_snapshots.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V83__add_user_mfa_settings.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V84__share_google_calendar_org_team_connections.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V85__scope_chat_rooms_to_workspaces.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V86__add_chat_notifications.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V87__add_chat_push_subscriptions.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V88__add_chat_notification_delivery_attempts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V89__add_chat_message_comments.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V8__expand_airtable_cache_for_renamed_tables.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V90__backfill_user_access_memberships.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V91__apply_approved_rbac_policy_changes.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V92__add_crm_automation_versions_and_runs.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V93__add_front_end_preview_drafts.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V94__add_company_niche_fields.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V96__create_project_management_entities.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V97__add_chat_rbac_and_manager_overrides.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V98__add_creative_landing_page_projects.sql
+- services/chat/chat-gateway/src/main/resources/db/migration/V9__add_chat_message_attachments.sql
+- services/finance/personal-db/db/postgres-schema/5433_personal-db_000_create_database.sql
+- services/finance/personal-db/db/postgres-schema/5433_personal-db_010_personal_airtable_metadata.sql
+- services/finance/personal-db/db/postgres-schema/5433_personal-db_020_personal_airtable_tables.sql
+- services/finance/personal-db/db/postgres-schema/5433_personal-db_030_personal_airtable_records.sql
+- services/finance/personal-db/db/postgres-schema/5433_personal-db_999_personal-schema-pack.sql
+
+## Phase 2 Exit Proof
+
+- [x] Mapping manifest exists and covers every current source-like SQL file in the refreshed inventory.
+- [x] No two files map to the same `newPath`.
+- [x] Every exception has a written `exceptionReason` in the mapping manifest.

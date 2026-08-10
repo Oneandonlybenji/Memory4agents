@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FrontendInteractionAndA11yOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "interaction-and-a11y" },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["element", "behavior", "keyboard"],
+            "properties": {
+              "element": { "type": "string" },
+              "behavior": { "type": "string" },
+              "keyboard": { "type": "string" },
+              "aria": { "type": "string" },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["responsive", "dark", "forced-colors", "reduced-motion", "focus", "error"]
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "a11y_notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

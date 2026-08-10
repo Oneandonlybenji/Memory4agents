@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodexSchemaMigratorOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../../services/App-Shell/memory/common-agent-output.schema.json" },
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "schema-migrator" },
+        "schema_changes": { "type": "array", "items": { "type": "string" } },
+        "generated_outputs": { "type": "array", "items": { "type": "string" } },
+        "migration_notes": { "type": "array", "items": { "type": "string" } },
+        "contract_impacts": { "type": "array", "items": { "type": "string" } },
+        "verification_checks": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["agent_name", "schema_changes", "verification_checks"]
+    }
+  ],
+  "additionalProperties": true
+}
+

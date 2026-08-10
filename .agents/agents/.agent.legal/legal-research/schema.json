@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LegalResearchOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "legal-research" },
+        "issue_briefs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["issue", "jurisdiction", "summary"],
+            "properties": {
+              "issue": { "type": "string" },
+              "jurisdiction": { "type": "string" },
+              "summary": { "type": "string" },
+              "authorities": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "open_questions": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["high", "medium", "low"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "authority_gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

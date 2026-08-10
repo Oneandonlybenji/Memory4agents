@@ -1,0 +1,750 @@
+{
+  "ok": true,
+  "crmRouteStatus": 200,
+  "crmBackendStatus": 200,
+  "observedCrmBackend": true,
+  "hasCrmDashboard": true,
+  "hasCrmRecords": true,
+  "hasTenantCounts": false,
+  "workspaceUnavailable": false,
+  "routeOnlyWorkspaceCard": false,
+  "unable": false,
+  "loading": false,
+  "crmSource": "airtable",
+  "crmSnapshotVersion": "airtable-appzqSJLhgJjgAcxX-2026-06-26",
+  "crmGeneratedAt": "2026-06-26T20:49:33.587003Z",
+  "crmCounts": {
+    "contacts": 3638,
+    "companies": 12228,
+    "properties": 759,
+    "locations": 26675,
+    "sources": 1290,
+    "offers": 107,
+    "deals": 15,
+    "dealCount": 15,
+    "niches": 7,
+    "research": 96,
+    "jobs": 245,
+    "agreements": 20,
+    "units": 0,
+    "channels": 0,
+    "conversations": 1
+  },
+  "layoutOk": true,
+  "layout": {
+    "ok": true,
+    "shellFlex": true,
+    "shellHeightOk": true,
+    "sidebarWidthOk": true,
+    "sidebarColumnOk": true,
+    "sidebarInDesktopFlow": true,
+    "mainStartsInViewport": true,
+    "mainStartsAfterSidebar": true,
+    "mainWidthOk": true,
+    "scrollWidthOk": true,
+    "pageShellWidthOk": true,
+    "mobileNavFixedOk": true,
+    "dashboardFirstViewportVisible": true
+  },
+  "layoutMetrics": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "shell": {
+      "found": true,
+      "selector": ".device-surface-screen",
+      "className": "device-surface-screen device-surface-grid-scope flex h-dvh overflow-hidden bg-background text-foreground",
+      "display": "flex",
+      "position": "static",
+      "flexDirection": "row",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "left": 0,
+      "right": 1440,
+      "top": 0,
+      "bottom": 1000,
+      "width": 1440,
+      "height": 1000
+    },
+    "sidebar": {
+      "found": true,
+      "selector": "[data-sidebar-slot=\"workspace\"]",
+      "className": "fixed inset-y-0 left-0 z-50 flex w-[var(--surface-shell-sidebar-width-mobile)] flex-col overflow-hidden border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-2xl transition-all duration-300 md:static md:translate-x-0 md:shadow-none lg:w-[var(--surface-device-sidebar-width)] -translate-x-full",
+      "display": "flex",
+      "position": "static",
+      "flexDirection": "column",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "left": 0,
+      "right": 217.48,
+      "top": 0,
+      "bottom": 1000,
+      "width": 217.48,
+      "height": 1000
+    },
+    "main": {
+      "found": true,
+      "selector": ".crm-shell-main",
+      "className": "device-surface-shell-main bg-background crm-shell-main",
+      "display": "flex",
+      "position": "static",
+      "flexDirection": "column",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "left": 217.48,
+      "right": 1440,
+      "top": 0,
+      "bottom": 1000,
+      "width": 1222.52,
+      "height": 1000
+    },
+    "scroll": {
+      "found": true,
+      "selector": ".crm-shell-scroll",
+      "className": "min-w-0 flex-1 overflow-y-auto crm-shell-scroll relative min-h-0 overflow-auto bg-[color-mix(in_srgb,var(--background)_92%,var(--muted)_8%)] [scrollbar-gutter:stable] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]",
+      "display": "block",
+      "position": "relative",
+      "flexDirection": "row",
+      "overflowX": "hidden",
+      "overflowY": "auto",
+      "left": 217.48,
+      "right": 1440,
+      "top": 64,
+      "bottom": 1000,
+      "width": 1222.52,
+      "height": 936
+    },
+    "pageShell": {
+      "found": true,
+      "selector": ".crm-page-shell",
+      "className": "device-surface-content crm-page-shell flex flex-col gap-5 py-4 sm:py-5 lg:gap-6 lg:py-6 crm-dashboard-page",
+      "display": "flex",
+      "position": "relative",
+      "flexDirection": "column",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "left": 217.48,
+      "right": 1432,
+      "top": 64,
+      "bottom": 3246.31,
+      "width": 1214.52,
+      "height": 3182.31
+    },
+    "mobileNav": {
+      "found": true,
+      "selector": ".crm-mobile-bottom-nav",
+      "className": "crm-mobile-bottom-nav fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card/98 backdrop-blur safe-area-bottom md:hidden",
+      "display": "none",
+      "position": "fixed",
+      "flexDirection": "row",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    }
+  },
+  "crmBackendResponses": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm",
+      "status": 200,
+      "contentType": "application/json"
+    }
+  ],
+  "crmAssetResponses": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/css/11deb37337b71294.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/css/0383be655a064713.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/css/a3d8bc0090e3b562.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/css/d6aa8f1a5727cd42.css",
+      "status": 200,
+      "contentType": "text/css; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/webpack-78da6808e044b870.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/c382c4fd-c612109d33ec3230.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/main-app-40875e25f55a922b.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/7415-38eb9aea4271e145.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/1765-22d12a7c27ae132e.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/2638-da366f1622d1a63f.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/4726-6f9c1c5a7cf605a8.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/2687-452144b72f3eb664.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/5699-b0d21a7452cf9d2a.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/5991-1495735d9974e568.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/1772-af715a577ca70f6b.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/2349-1728ccdc200b0b08.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/app/error.next-af68bd05e6229d92.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/app/layout.next-3476c42162d2f1e7.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/3001-b5b5a1d85b9b4d87.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/855-5641a3680b99d1e5.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/app/loading.next-ef7d071f146cdae6.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/ed33fc6b-5d53ce03463e0f96.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/app/%5B%5B...path%5D%5D/page.next-1142cb910d0bec20.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/2663.bc31936d6f3761df.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/7555.ec3ff6851e3562cf.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/938.5c1e37b95cee02a8.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/9643.e807e7de1a3a5670.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/8026.1f497f0f194e3f7a.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    }
+  ],
+  "assetFailures": [],
+  "strictMimeErrors": [],
+  "failedRequests": [
+    "GET http://127.0.0.1:3002/crm/notifications?_rsc=1r34m :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/dashboards?_rsc=1r34m :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/workspace?_rsc=1r34m :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/launchpad?_rsc=1r34m :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/contacts?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/contacts/appzqsjlhgjjgacxx-contacts-recy0xacvviwkbv18?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/contacts/appzqsjlhgjjgacxx-contacts-recscm3qpxk5g95xv?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/contacts/appzqsjlhgjjgacxx-contacts-recapxauwqkutvs0g?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/contacts?queue=stalled&_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/contacts?queue=new_leads&_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/contacts?queue=follow_up&_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/contacts?queue=hot&_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/segments?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/offers?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/companies?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/notifications?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/dashboards?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/launchpad?_rsc=p37cr :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:3002/crm/workspace?_rsc=p37cr :: net::ERR_ABORTED"
+  ],
+  "startedAt": "2026-07-16T18:01:16.365Z",
+  "targetUrl": "http://127.0.0.1:3002/crm?dataSource=backend",
+  "authSource": "backend-login",
+  "loginStatus": 200,
+  "cookieName": "wa_aas_session",
+  "status": 200,
+  "title": "crm tool",
+  "screenshot": ".agents/knowledge-base/Scrolls/apps/CRMscrolls/checklists/artifacts/CRM_DEPENDENCY_AND_PLATFORM_ADOPTION_2026-07-16/runtime/crm-ui-runtime.png",
+  "textSample": "Wa-aas\nHO\n\nHome\n\nWorkspace status\n\nHome\nDashboard\nContacts\nSales\nMarketing\nPayments\nDocuments\nAdmin\nLaunchpad\nWorkspace\nDashboards\nTools\nNotifications\nDashboard\nHome workspace\nCore CRM\nWorkspace status\nSearch CRM pages and actions\nK\nNew\nToday\n7 days\n30 days\nQuarter\nCRM\nDashboard\nDashboard, Local\n\nAction-first view of audience health, pipeline coverage, and the next work that needs operator attention.\n\nStale\nPayload Jun 26, 4:49 PM\nWorkspace status\nSnapshot airtable-appzqSJLhgJjgAcxX-2026-06-26\n0% engaged\n0% at-risk\n100% stale (> 7d)\nRefresh\nOpen contacts\nCRM data is stale\nCRM payload is stale; refresh the backend snapshot before acting on it Last synced 20 days ago.\nRetry sync\nAt-risk contacts\n0\n0 bounced · 0 unsubscribed\nReview people\nProspect companies\n12,228\n12,228 total company records\nOpen accounts\nOffers awaiting launch\n0\n0 already running\nOpen pipeline\nSegments in play\n7\n7.3K contacts matched\nOpen segments\nToday's prospect queue\n\nRanked contacts a rep can work now, based on intent, follow-up commitments, and contactability.\n\nOpen hot leads\nHot\n0\nFollow-up\n0\nNew\n3638\nStalled\n0\nTRIM({First Name}&' '&{Last Name})\nSynced CRM · Needs first touch\nnew leads\nScore 72\naalosi@firstam.com\nSynced CRM · Needs first touch\nnew leads\nScore 0\naanand@universityventures.com Radia\nSynced CRM · Needs first touch\nnew leads\nScore 0\naappel@veritascapital.com Appel\nSynced CRM · Needs first touch\nnew leads\nScore 0\naaquino@spencertraskco.com Aquino\nSynced CRM · Needs first touch\nnew leads\nScore 0\naarmstrong@spirecapital.com Armstrong\nSynced CRM · Needs first touch\nnew leads\nScore 0\nManager vis",
+  "errors": [
+    "warning: [.WebGL-0x27f400145400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x27f400145400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x27f400145400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x27f400145400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ],
+  "responseLog": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/app/layout.next-3476c42162d2f1e7.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/3001-b5b5a1d85b9b4d87.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/855-5641a3680b99d1e5.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/app/loading.next-ef7d071f146cdae6.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/ed33fc6b-5d53ce03463e0f96.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/app/%5B%5B...path%5D%5D/page.next-1142cb910d0bec20.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/2663.bc31936d6f3761df.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/7555.ec3ff6851e3562cf.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/user-preferences",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/session/check",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/user-preferences",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3002/backend/platform-events",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3002/backend/platform-events",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/profile",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/session/check",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/938.5c1e37b95cee02a8.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/9643.e807e7de1a3a5670.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/crm/_next/static/chunks/8026.1f497f0f194e3f7a.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=UTF-8"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3002/backend/platform-events",
+      "status": 202,
+      "contentType": "application/json"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3002/backend/platform-events",
+      "status": 202,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/deals",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/pipeline/board",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/forecast",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/sales/leaderboard?periodType=quarter&rankingMode=quota_attainment&visibility=personal",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/sales/leaderboard?periodType=quarter&rankingMode=quota_attainment&visibility=manager",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/documents",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/documents/compare",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/invoices",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/saved-views?viewType=contact",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/custom-properties",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/documents",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/custom-properties?entityType=contact&status=active",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/custom-properties?entityType=company&status=active",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/review-queue?limit=50",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/service-runs/status",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/service-runs/outcomes?limit=25",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/service-runs/recent?limit=30",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/email/subscribers",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/service-runs/recent?limit=40",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/email/lists",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/email/messages",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/sending-domains",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/twilio/phone-numbers",
+      "status": 500,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/telephony/numbers",
+      "status": 500,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/service-runs/status",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/service-runs/outcomes?limit=25",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/service-runs/recent?limit=30",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/service-runs/recent?limit=40",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/twilio/phone-numbers",
+      "status": 500,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/telephony/numbers",
+      "status": 500,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/research?type=user",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/research?type=team",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/research?type=market",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/research?type=customer",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/research?type=property",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/research?type=investor",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/research?type=competitor",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm/research?type=counter-surveillance",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:3002/backend/crm",
+      "status": 200,
+      "contentType": "application/json"
+    }
+  ]
+}

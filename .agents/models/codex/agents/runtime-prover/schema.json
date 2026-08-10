@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodexRuntimeProverOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../../services/App-Shell/memory/common-agent-output.schema.json" },
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "runtime-prover" },
+        "proof_lanes": { "type": "array", "items": { "type": "string" } },
+        "commands_and_routes": { "type": "array", "items": { "type": "string" } },
+        "observed_results": { "type": "array", "items": { "type": "string" } },
+        "unverified_claims": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["agent_name", "proof_lanes", "observed_results", "unverified_claims"]
+    }
+  ],
+  "additionalProperties": true
+}

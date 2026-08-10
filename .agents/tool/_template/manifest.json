@@ -1,0 +1,20 @@
+{
+  "name": "Micro App Name",
+  "route": "/tools/micro-app-name",
+  "stage": "idea",
+  "persona": "Primary user",
+  "problem": "The specific job or workflow this app improves.",
+  "primaryAction": "The main action a user should complete.",
+  "successMetric": "The measurable proof that the app is useful.",
+  "marketReady": false,
+  "data": {
+    "inputs": [],
+    "outputs": [],
+    "sensitiveFields": []
+  },
+  "owner": {
+    "product": "",
+    "engineering": "",
+    "design": ""
+  }
+}

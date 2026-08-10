@@ -1,0 +1,10 @@
+* @platform-team
+.github/workflows/** @platform-team
+/apps/subapps/crm/ @crm-team
+/services/identity/ @platform-backend
+
+# GitOps desired state: changing a release manifest = a production promotion/rollback.
+# Require review here so the PR merge is a real release sign-off gate (reconcile
+# converges the live edge to whatever lands on main under launch/env/releases/).
+/launch/env/releases/** @platform-team
+

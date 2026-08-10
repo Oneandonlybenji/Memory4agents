@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "wa-aas.doc-entry/v1",
+  "generatedAt": "2026-08-03T20:45:00.217Z",
+  "slug": "stearns-oak-referral-fee",
+  "date": "2026-05-22",
+  "title": "Referral Fee Agreement",
+  "client": "Stearns and Oak",
+  "counterparty": "Stearns and Oak",
+  "agreementType": "Referral Fee Agreement",
+  "revenueSummary": "50% of Company Proceeds success fee for consummated transactions from Finder-introduced Clients, paid within 10 business days of Company receipt",
+  "deliverables": [
+    "Legal execution cleanup",
+    "Buyer and seller introduction tracking",
+    "Prior-relationship notice gate",
+    "Finder fee payout ledger"
+  ],
+  "channels": [
+    "Referral introductions",
+    "Business buyer introductions",
+    "Business seller introductions"
+  ],
+  "notes": [],
+  "missingFields": [
+    "Finder entity type",
+    "Finder state of organization",
+    "Finder address",
+    "Finder signature name/title"
+  ],
+  "ids": {
+    "legalContractId": "contract-stearns-oak-referral-fee",
+    "projectId": "project-stearns-oak-referral-fee",
+    "crmCompanyId": "company-stearns-oak-referral-fee",
+    "crmAgreementId": "agreement-stearns-oak-referral-fee",
+    "financeRecordId": "TXN-STEARNS-OAK-REFERRAL-FEE-001",
+    "creativeCampaignId": "10"
+  },
+  "sourceDocument": null,
+  "appTargets": {
+    "legal": {
+      "id": "contract-stearns-oak-referral-fee",
+      "file": "apps/legal-app/src/app/models/legal.ts",
+      "test": "apps/legal-app/src/app/legal-cross-app-agreement-sync.test.ts"
+    },
+    "projects": {
+      "id": "project-stearns-oak-referral-fee",
+      "file": "apps/project-management-app/src/app/data/mock-project-context.ts",
+      "test": "apps/project-management-app/src/app/agreement-deliverables-sync.test.ts"
+    },
+    "finance": {
+      "id": "TXN-STEARNS-OAK-REFERRAL-FEE-001",
+      "file": "apps/finance-app/src/app/data/mock-data.ts",
+      "test": "apps/finance-app/src/app/data/agreement-revenue-sync.test.ts"
+    },
+    "crm": {
+      "companyId": "company-stearns-oak-referral-fee",
+      "agreementId": "agreement-stearns-oak-referral-fee",
+      "file": "apps/crm-app/src/features/crm-core/offline-data.ts",
+      "test": "apps/crm-app/src/features/crm-core/offline-data-agreement-sync.test.ts"
+    },
+    "creative": {
+      "id": "10",
+      "file": "apps/creative-app/src/app/data/mock-campaigns.ts",
+      "test": "apps/creative-app/src/app/data/agreement-campaign-sync.test.ts"
+    }
+  },
+  "paths": {
+    "checklistPath": "/mnt/wsl/docker-desktop-bind-mounts/Ubuntu/5ad7bfa3ee11d73840e7953f55dfbddbabd9a6fa93ea7fe03e7932038aee626b/.agents/knowledge-base/Scrolls/apps/Legalscrolls/checklists/doc-entry-stearns-oak-referral-fee.md",
+    "checklistRepoPath": ".agents/knowledge-base/Scrolls/apps/Legalscrolls/checklists/doc-entry-stearns-oak-referral-fee.md",
+    "manifestPath": "/mnt/wsl/docker-desktop-bind-mounts/Ubuntu/5ad7bfa3ee11d73840e7953f55dfbddbabd9a6fa93ea7fe03e7932038aee626b/.agents/knowledge-base/Scrolls/apps/Legalscrolls/tools/doc-entry/stearns-oak-referral-fee.json",
+    "manifestRepoPath": ".agents/knowledge-base/Scrolls/apps/Legalscrolls/tools/doc-entry/stearns-oak-referral-fee.json"
+  }
+}

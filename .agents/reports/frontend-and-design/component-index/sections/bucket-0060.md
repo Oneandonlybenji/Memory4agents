@@ -1,0 +1,44 @@
+<!-- bucket 0060 -->
+
+#### design_system/base/mirrored-components/apps/app-shell-app/shell_components
+
+- **Breadcrumb** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/breadcrumb.tsx` — nav breadcrumb trail with list/item/link/ellipsis parts _(mirror/variant copy)_
+- **Button** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/button.tsx` — cva-variant button with loading/close icon support _(mirror/variant copy)_
+- **Calendar** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/calendar.tsx` — DayPicker-based date calendar wrapper _(mirror/variant copy)_
+- **Card** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/card.tsx` — bordered card with header/content/footer subparts _(mirror/variant copy)_
+- **Carousel** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/carousel.tsx` — Embla-powered carousel with prev/next buttons _(mirror/variant copy)_
+- **CartSummary** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/cart-summary.tsx` — checkout cart line-items summary card _(mirror/variant copy)_
+- **Chart** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/chart.tsx` — Recharts wrapper with themeable ChartConfig _(mirror/variant copy)_
+- **Checkbox** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/checkbox.tsx` — Radix checkbox with validation-state styling _(mirror/variant copy)_
+- **CheckoutForm** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/checkout-form.tsx` — controlled checkout form for CheckoutFormValues _(mirror/variant copy)_
+- **Collapsible** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/collapsible.tsx` — Radix collapsible root/trigger/content wrapper _(mirror/variant copy)_
+- **Command** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/command.tsx` — cmdk command palette with search dialog _(mirror/variant copy)_
+- **ContextMenu** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/context-menu.tsx` — Radix right-click context menu primitives _(mirror/variant copy)_
+- **CustomModal** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/custom-modal.tsx` — sized Radix dialog modal with header/close _(mirror/variant copy)_
+- **DatePicker** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/date-picker.tsx` — popover-driven calendar date picker input _(mirror/variant copy)_
+- **Dialog** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/dialog.tsx` — Radix dialog primitives (root/trigger/content) _(mirror/variant copy)_
+- **Drawer** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/drawer.tsx` — Vaul-based slide-in drawer primitives _(mirror/variant copy)_
+- **DropdownMenu** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/dropdown-menu.tsx` — Radix dropdown menu with check/radio items _(mirror/variant copy)_
+- **Form** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/form.tsx` — react-hook-form field/label/message wrappers _(mirror/variant copy)_
+- **HoverCard** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/hover-card.tsx` — Radix hover-triggered popover card _(mirror/variant copy)_
+- **ImageTooltips** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/image-tooltips.tsx` — tooltip-annotated image hotspot markers _(mirror/variant copy)_
+- **ImageWithFallback** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/image-with-fallback.tsx` — img tag falling back to placeholder SVG on error _(mirror/variant copy)_
+- **InputOTP** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/input-otp.tsx` — one-time-password segmented input via input-otp _(mirror/variant copy)_
+- **Input** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/input.tsx` — styled text input with validation-state attribute _(mirror/variant copy)_
+- **Label** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/label.tsx` — Radix form label primitive _(mirror/variant copy)_
+- **LaunchpadBrand** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/launchpad-brand.tsx` — launchpad logo/link brand mark, light/dark theme _(mirror/variant copy)_
+- **LazyChart / ChartLoadingShell** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/lazy-chart.tsx` — dynamically-imported chart with loading skeleton _(mirror/variant copy)_
+- **Menubar** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/menubar.tsx` — Radix menubar with check/radio submenu items _(mirror/variant copy)_
+- **MiniAreaChart** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/mini-area-chart.tsx` — hand-rolled small SVG area chart _(mirror/variant copy)_
+- **MiniDonut** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/mini-donut.tsx` — hand-rolled small SVG donut chart _(mirror/variant copy)_
+- **MobileKeyboardProvider** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/mobile-keyboard-provider.tsx` — context provider tracking mobile on-screen keyboard state _(mirror/variant copy)_
+- **Modal** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/modal.tsx` — sized Radix dialog modal with icon title _(mirror/variant copy)_
+- **Motion** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/motion.tsx` — motion/react animation wrapper with optional gsap import _(mirror/variant copy)_
+- **NavigationMenu** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/navigation-menu.tsx` — Radix navigation menu with viewport dropdown _(mirror/variant copy)_
+- **Pagination** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/pagination.tsx` — page-number nav built on Button variants _(mirror/variant copy)_
+- **Popover** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/popover.tsx` — Radix popover root/trigger/content primitives _(mirror/variant copy)_
+- **PricingTable** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/pricing-table.tsx` — pricing tier cards with badge/CTA _(mirror/variant copy)_
+- **Progress** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/progress.tsx` — Radix linear progress bar _(mirror/variant copy)_
+- **RadioGroup** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/radio-group.tsx` — Radix radio group with validation-state styling _(mirror/variant copy)_
+- **Resizable** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/resizable.tsx` — react-resizable-panels group/handle wrapper _(mirror/variant copy)_
+- **ScrollArea** `design_system/base/mirrored-components/apps/app-shell-app/shell_components/scroll-area.tsx` — Radix custom-scrollbar scroll container _(mirror/variant copy)_

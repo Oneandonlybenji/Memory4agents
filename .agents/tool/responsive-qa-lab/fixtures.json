@@ -1,0 +1,13 @@
+{
+  "devices": [
+    { "id": "iphone-14", "label": "iPhone 14", "viewport": "390x844" },
+    { "id": "ipad-air", "label": "iPad Air", "viewport": "820x1180" },
+    { "id": "desktop-1440", "label": "Desktop 1440", "viewport": "1440x900" }
+  ],
+  "starterChecks": [
+    { "id": "nav-wrap", "label": "Primary nav does not wrap", "status": "draft" },
+    { "id": "table-overflow", "label": "Tables collapse cleanly on mobile", "status": "next" },
+    { "id": "cta-spacing", "label": "CTA spacing stays tappable", "status": "ready" }
+  ],
+  "seedNote": "Use this starter to capture responsive regressions before deciding whether the workflow needs a shared QA service."
+}

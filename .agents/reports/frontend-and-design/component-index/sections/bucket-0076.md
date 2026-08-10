@@ -1,0 +1,44 @@
+<!-- bucket 0076 -->
+
+#### sites/_starter-template/templates/astro/wa-aas/digital-product/src/app (shadcn/ui mirror + route shims)
+
+- **Calendar** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/calendar.tsx` — date picker calendar UI primitive _(mirror/variant copy)_
+- **Card** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/card.tsx` — card container with header/content/footer _(mirror/variant copy)_
+- **Carousel** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/carousel.tsx` — sliding carousel/embla-based item viewer _(mirror/variant copy)_
+- **Chart** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/chart.tsx` — recharts-based chart wrapper with theming _(mirror/variant copy)_
+- **Checkbox** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/checkbox.tsx` — radix checkbox form control _(mirror/variant copy)_
+- **Collapsible** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/collapsible.tsx` — radix collapsible show/hide section _(mirror/variant copy)_
+- **Command** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/command.tsx` — cmdk command palette/search UI _(mirror/variant copy)_
+- **ContextMenu** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/context-menu.tsx` — radix right-click context menu _(mirror/variant copy)_
+- **Dialog** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/dialog.tsx` — radix modal dialog primitive _(mirror/variant copy)_
+- **Drawer** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/drawer.tsx` — vaul-based slide-out drawer panel _(mirror/variant copy)_
+- **DropdownMenu** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/dropdown-menu.tsx` — radix dropdown menu primitive _(mirror/variant copy)_
+- **Form** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/form.tsx` — react-hook-form field wrappers/labels/messages _(mirror/variant copy)_
+- **HoverCard** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/hover-card.tsx` — radix hover-triggered popover card _(mirror/variant copy)_
+- **InputOTP** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/input-otp.tsx` — one-time-passcode segmented input _(mirror/variant copy)_
+- **Input** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/input.tsx` — styled text input form control _(mirror/variant copy)_
+- **Label** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/label.tsx` — radix accessible form label _(mirror/variant copy)_
+- **Menubar** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/menubar.tsx` — radix desktop-style menu bar _(mirror/variant copy)_
+- **NavigationMenu** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/navigation-menu.tsx` — radix top nav menu with flyouts _(mirror/variant copy)_
+- **Pagination** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/pagination.tsx` — page-number navigation controls _(mirror/variant copy)_
+- **Popover** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/popover.tsx` — radix floating popover primitive _(mirror/variant copy)_
+- **Progress** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/progress.tsx` — radix progress bar indicator _(mirror/variant copy)_
+- **RadioGroup** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/radio-group.tsx` — radix radio-button group control _(mirror/variant copy)_
+- **Resizable** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/resizable.tsx` — resizable split-panel layout primitive _(mirror/variant copy)_
+- **ScrollArea** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/scroll-area.tsx` — radix custom-scrollbar viewport _(mirror/variant copy)_
+- **Select** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/select.tsx` — radix select/dropdown form control _(mirror/variant copy)_
+- **Separator** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/separator.tsx` — radix visual divider line _(mirror/variant copy)_
+- **Sheet** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/sheet.tsx` — radix slide-in side panel _(mirror/variant copy)_
+- **Sidebar** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/sidebar.tsx` — composable app sidebar layout system _(mirror/variant copy)_
+- **Skeleton** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/skeleton.tsx` — loading-state placeholder block _(mirror/variant copy)_
+- **Slider** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/slider.tsx` — radix range slider control _(mirror/variant copy)_
+- **Sonner** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/sonner.tsx` — toast notification provider wrapper _(mirror/variant copy)_
+- **Switch** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/switch.tsx` — radix toggle switch control _(mirror/variant copy)_
+- **Table** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/table.tsx` — styled table/thead/tbody/row primitives _(mirror/variant copy)_
+- **Tabs** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/tabs.tsx` — radix tabbed panel navigation _(mirror/variant copy)_
+- **Textarea** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/textarea.tsx` — styled multiline text input _(mirror/variant copy)_
+- **ToggleGroup** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/toggle-group.tsx` — radix grouped toggle buttons _(mirror/variant copy)_
+- **Toggle** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/toggle.tsx` — radix single toggle button _(mirror/variant copy)_
+- **Tooltip** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/components/ui/tooltip.tsx` — radix hover tooltip primitive _(mirror/variant copy)_
+- **router-shim** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/lib/router-shim.tsx` — react-router API shim (Link/useNavigate) for Astro _(mirror/variant copy)_
+- **CartRoute** `sites/_starter-template/templates/astro/wa-aas/digital-product/src/app/routes-react/CartRoute.tsx` — cart page route composing StoreProvider/Layout/CartPage _(mirror/variant copy)_

@@ -1,0 +1,30 @@
+# App Shell v0.1 Production User Human And Setup Blockers
+
+Last reviewed: 2026-07-01
+
+Tacks onto: [APP_SHELL_V0_1_PRODUCTION_USER_CHECKLIST.md](APP_SHELL_V0_1_PRODUCTION_USER_CHECKLIST.md)
+
+Purpose: track the remaining items that cannot be honestly completed from local code changes alone. These need human product/security/ops decisions, production or integrated environment setup, external credentials, or manual smoke evidence.
+
+## Human Review Blockers
+
+- [x] H1 - Approve the first-user v0.1 app set. Decision (owner, 2026-07-01): all 10 currently enabled apps — Chat, CRM, Projects, Finance, Creative, Customer Success, Product, Legal, Game as workspace apps, plus Tech platform-admin gated (matches `LAUNCHPAD_CORE_APP_LAUNCH_CHECKLIST_2026-07-01.md` state). Follow-through still open in the main checklist: first-action hooks and real-data proof for every app in the set.
+- [x] H2 - Approve the public route contract. Decision (owner, 2026-07-01): App Shell owns auth compatibility pages plus shell routes only; marketing/legal/help stay on the standalone sites. Follow-through: remove the now-out-of-scope public pages from the v0.1 test/screenshot contract instead of fixing their 404s.
+- [x] H3 - Choose the entitlement path. Decision (owner, 2026-07-01): checkout entry points stay visible and collect payment, but entitlement activation is manual/admin-granted in v0.1 (no automated webhook fulfillment required for launch). Follow-through: payment-flow smoke still needed for the visible checkout; S5 narrows to checkout-entry/payment proof, deferring webhook idempotency/replay automation evidence.
+- [x] H4 - Approve account-security policy. Decision (owner, 2026-07-01): verified email required before protected routes; MFA available but opt-in; fresh-auth/step-up required for MFA and account-security changes.
+- [x] H5 - Approve onboarding workspace semantics. Decision (owner, 2026-07-01): the workspace picker offers only workspace IDs the backend honors 1:1 — no options the backend normalizes away; onboarding completion returns the user to the launchpad. Follow-through: audit the frontend picker option list against backend behavior and remove/align any non-parity entries, then prove the onboarding → launchpad flow in the integrated smoke.
+
+## Environment And Setup Blockers
+
+- Monthly closeout 2026-06-05: `node scripts/environment/generate-env-contracts.mjs --check` passed and proved `env/deployment-secret-manifest.json` matches `env/registry.mjs` without exposing values. The suggested root aliases `env:generate:check` and `env:check` are not present in this checkout. `bun test scripts/environment/check-env-contract.test.mjs` failed on current unregistered env keys (`FLYWAY_IMAGE`, `POSTGRES_IMAGE`, App Shell gate host/runtime keys, local subapp host keys, Creative/Postgres container keys, and `WA_AAS_BACKEND_CLEAR_KSP_STATE`) and timed out on the validation assertion. Treat S2 as still blocked until those keys are registered or intentionally excluded and the real staging/production secret store is populated.
+
+- Biweekly smoke update 2026-06-05: `bun run shell:check-types` passed and `bun run build:app-shell` passed in 2m59s with `/tools/workflow-builder` present in the Next route output. This is local build proof only. No public HTTPS App Shell host, tester identity, build SHA, public credentials/session, or deployed backend/session evidence was available in this sandbox, so S3, S4, and S7 remain blocked. `node_modules/.bin/playwright test -c scripts/testing/playwright.app-shell.config.ts` started the Turbo web server but did not reach test discovery or route assertions here; treat browser smoke as blocked by local e2e target startup until rerun in a normal local shell or CI runner.
+
+- [ ] S1 - Provide an integrated shell e2e target for `playwright.app-shell.config.ts`. The target must include the App Shell proxy plus public front-end routes and subapp surfaces; a standalone local App Shell listener currently fails the suite with public route 404s and missing subapp headings. 2026-07-01 narrowing: per H2, the public-frontend screenshot/accessibility specs were rescoped to auth/checkout handoff routes only and pass against the local `apps/front-end` stub (19/20, one transient ENOMEM connection failure), so marketing-page 404s no longer block this; the remaining S1 work is the integrated shell-proxy target itself.
+- [ ] S2 - Populate the production/staging secret store and run env generation/check/doctor commands for the v0.1 target. Include app/API hosts, origins, database, SSH, Caddy, auth, webhook, provider, integration, and rotation entries.
+- [ ] S3 - Confirm deploy controls. Verify production approval rules, HTTPS hostnames, process supervision, health checks, rollback commands, and clean production-build reruns.
+- [ ] S4 - Provide real backend runtime evidence. Confirm `/backend/session/check`, `/backend/profile`, app proxies, direct URL denials, degraded states, and real backend data paths from the deployed shell.
+- [ ] S5 - Provide billing/provider evidence if checkout is in scope. Verify pricing, checkout, success/order lookup, entitlement updates, webhook signatures, idempotency, replay handling, failures, cancellations, restoration, and suspended/unpaid states.
+- [ ] S6 - Provide observability/support/rollback signoff. Confirm structured logging, redaction, alerts, support lookup for user/org/workspace/entitlement/onboarding/activation state, and rollback rehearsal.
+- [ ] S7 - Run manual first-user smoke on the public HTTPS host. Record tester identity, environment, build SHA, route map, app set, browser/device, screenshots, request IDs, logs, backend state, auth flow, onboarding, entitlement, app entry, refresh/deep-link/back-forward, signout/signin resume, and negative direct-url cases.
+- [ ] S8 - Complete security and accessibility review. Verify token-bearing pages, no-store behavior, analytics/log/referrer token safety, password-manager behavior, mobile layout, focus handling, status messages, and baseline auth-page accessibility.

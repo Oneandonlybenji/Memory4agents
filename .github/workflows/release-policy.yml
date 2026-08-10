@@ -1,0 +1,74 @@
+name: Release Policy
+
+# Gate for promotion PRs: any change to a release manifest (env/releases/**) must pass
+# structural validation, promotion policy (pinned sha256 digests in gated envs, real
+# releaseSha for prod), and build-provenance attestation of the pinned images. This is
+# the supply-chain + policy gate on the manifest-as-driver GitOps flow.
+#
+# Make this a REQUIRED status check in branch protection for the manifest path so a
+# promotion PR cannot merge until it passes.
+#
+# See .agents/reports/CICD_BLUEGREEN_TRAIN_STRATEGY.md (§12 GitOps Phase 2).
+
+on:
+  pull_request:
+    paths:
+      - "launch/env/releases/**"
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: release-policy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: Release Manifest Policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IMAGE_REGISTRY: ${{ vars.IMAGE_REGISTRY || format('ghcr.io/{0}', github.repository_owner) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate + policy (all environments)
+        run: |
+          dir=services/App-Shell/platform-ops/scripts/deploy
+          for env in production staging development; do
+            [[ -f "launch/env/releases/${env}.json" ]] || continue
+            bash "$dir/release-manifest.sh" "$env" validate
+            bash "$dir/release-policy.sh" "$env"
+          done
+
+      - name: Verify pinned image attestations (gated envs)
+        run: |
+          dir=services/App-Shell/platform-ops/scripts/deploy
+          for env in production staging; do
+            [[ -f "launch/env/releases/${env}.json" ]] || continue
+            bash "$dir/verify-image.sh" --env "$env" --repo "$GITHUB_REPOSITORY"
+          done
+
+      - name: Error-budget freeze gate (production)
+        # SRE error-budget policy: block the promotion when production's SLO error budget
+        # is exhausted. Enable once Cloudflare analytics is wired (set repo var
+        # ERROR_BUDGET_ENABLED=true); off by default so it doesn't block before then.
+        if: vars.ERROR_BUDGET_ENABLED == 'true'
+        env:
+          SLO_STRATEGY: cloudflare-analytics
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          bash services/App-Shell/platform-ops/scripts/deploy/error-budget.sh --env production --config /dev/null
+
+      - name: Policy summary
+        if: always()
+        run: |
+          {
+            echo "### Release policy"
+            echo "- Validated manifest structure + promotion policy (pinned digests, releaseSha)."
+            echo "- Verified build-provenance attestation of the pinned production/staging images."
+          } >> "$GITHUB_STEP_SUMMARY"

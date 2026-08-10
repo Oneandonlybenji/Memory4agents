@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodexQaVerifierOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../../services/App-Shell/memory/common-agent-output.schema.json" },
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "qa-verifier" },
+        "checks_run": { "type": "array", "items": { "type": "string" } },
+        "checks_passed": { "type": "array", "items": { "type": "string" } },
+        "checks_failed": { "type": "array", "items": { "type": "string" } },
+        "unverified_claims": { "type": "array", "items": { "type": "string" } },
+        "residual_risk": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["agent_name", "checks_run", "residual_risk"]
+    }
+  ],
+  "additionalProperties": true
+}

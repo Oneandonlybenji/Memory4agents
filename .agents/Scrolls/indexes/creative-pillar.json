@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "updated": "2026-07-23",
+  "doc": ".agents/Scrolls/indexes/CREATIVE_PILLAR_INDEX.md",
+  "consumer": "apps/app-shell-app/platform-ops/scripts/quality/checklist-portfolio.mjs",
+  "formula": "R_creative(c) = clamp(kViews · engagement · funnel · (1 − f_curve(c)) + boosts, 0, 130)",
+  "funnel": 2.8,
+  "funnelNote": "lift points per k-engaged-views/month — the coefficient that converts attention into the SAME units as the revenue pillar, so both price one book. Calibrated so top ad creative ≈ lead-generation (75).",
+  "sections": [
+    {
+      "key": "creative-ad-creative",
+      "kViews": 30,
+      "engagement": 0.9,
+      "curve": "linear",
+      "match": "\\bads\\b|ad.?creative|paid.?social|new-ads|adset|ad.?copy",
+      "what": "Paid ad creative — spend-backed distribution, views arrive the moment the asset ships. The highest-intent attention creative produces."
+    },
+    {
+      "key": "creative-video-motion",
+      "kViews": 20,
+      "engagement": 1.0,
+      "curve": "threshold",
+      "match": "video|animation|motion|lottie|rive|\\bmp4\\b|animationmaxxin|scroll.?sequence|microinteraction",
+      "what": "Video + motion: the animation-generation initiative (fal.ai, MP4-only consume layer), product motion, Lottie/Rive. Highest engagement per view; ships whole → threshold."
+    },
+    {
+      "key": "creative-social-swipe",
+      "kViews": 15,
+      "engagement": 0.7,
+      "curve": "linear",
+      "match": "swipe|social|discord|instagram|tiktok|reels|shorts|youtube|new-social",
+      "what": "Organic social + the swipe-file engine (2,898 proven creative_swipe_items imported from Discord). Each post/asset earns its own views — linear."
+    },
+    {
+      "key": "creative-copy-content",
+      "kViews": 10,
+      "engagement": 0.8,
+      "curve": "diminishing",
+      "match": "copywrit|copy.?gen|headline|subheadline|caption|blog|content.?(strategy|calendar)|new-email|newsletter",
+      "what": "Copy + content: the synchronous /backend/creative/ai/copy feature, DR copywriting passes, emails. First rewrite moves conversion most — diminishing."
+    },
+    {
+      "key": "creative-brand-design",
+      "kViews": 8,
+      "engagement": 0.6,
+      "curve": "diminishing",
+      "match": "design.?system|design.?token|brand|palette|typograph|hallmark|figma|hero.?template|visual.?language",
+      "what": "Brand & design quality: DS tokens, Figma captures/rebuilds, hero templates, the LC visual language. Indirect — a quality multiplier on every impression already flowing."
+    },
+    {
+      "key": "creative-media-pipeline",
+      "kViews": 12,
+      "engagement": 0.6,
+      "curve": "threshold",
+      "match": "media.?pipeline|creative|thumbnail|image.?gallery|asset.?inventory|landing.?page.?builder|\\blpb\\b|builder",
+      "what": "The creative production machine: creative app, media pipeline, landing-page builder, generated asset galleries. Ships whole (a half-built pipeline renders nothing) → threshold; every k-view it enables flows through other sections."
+    }
+  ],
+  "boosts": [
+    { "match": "youtube|tiktok|reels|shorts", "add": 10, "why": "algorithmic distribution — views compound beyond the follower base" },
+    { "match": "paid|adspend|ad.?budget", "add": 12, "why": "spend-backed views arrive immediately and scale with budget" },
+    { "match": "swipe.?file|proven|benchmark", "add": 5, "why": "pattern-matched to already-proven creative — lower creative risk" }
+  ]
+}

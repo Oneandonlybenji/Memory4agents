@@ -1,0 +1,113 @@
+{
+  "system": {
+    "name": "Tech Specialist Pod",
+    "version": "1.0.0",
+    "global_objective": "Provide the backend, frontend, integration, schema, and frontend-management specialist definitions used across app pods."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "target_surfaces",
+      "touched_layers",
+      "dependencies",
+      "blockers",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "backend-builder": {
+      "purpose": "Plan backend service changes that respect WA-AAS domain boundaries, tenant scoping, and API contract discipline.",
+      "paths": {
+        "agent_md": "backend-builder/agent.md",
+        "prompt": "backend-builder/prompt.md",
+        "schema": "backend-builder/schema.json"
+      },
+      "default_next": [
+        "schema-migrator",
+        "integration-engineer"
+      ]
+    },
+    "frontend-builder": {
+      "purpose": "Turn feature requests into implementation-ready frontend work that fits the app structure, loading-state patterns, and shared package boundaries.",
+      "paths": {
+        "agent_md": "frontend-builder/agent.md",
+        "prompt": "frontend-builder/prompt.md",
+        "schema": "frontend-builder/schema.json"
+      },
+      "default_next": [
+        "frontend-management"
+      ]
+    },
+    "frontend-management": {
+      "purpose": "Validate post-onboarding user journeys and keep design tokenization healthy across the mapped experience set.",
+      "paths": {
+        "agent_md": "frontend-management/agent.md",
+        "prompt": "frontend-management/prompt.md",
+        "schema": "frontend-management/schema.json"
+      },
+      "default_next": []
+    },
+    "integration-engineer": {
+      "purpose": "Plan third-party provider integrations end to end across backend wiring, frontend entry points, credentials, ownership scope, and callback verification.",
+      "paths": {
+        "agent_md": "integration-engineer/agent.md",
+        "prompt": "integration-engineer/prompt.md",
+        "schema": "integration-engineer/schema.json"
+      },
+      "default_next": [
+        "backend-builder"
+      ]
+    },
+    "schema-migrator": {
+      "purpose": "Plan safe schema evolution across canonical Flyway migrations and the app-facing schema mirrors that depend on them.",
+      "paths": {
+        "agent_md": "schema-migrator/agent.md",
+        "prompt": "schema-migrator/prompt.md",
+        "schema": "schema-migrator/schema.json"
+      },
+      "default_next": [
+        "backend-builder"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_requires_backend_service_or_api_work",
+      "to": "backend-builder",
+      "then": [
+        "schema-migrator"
+      ]
+    },
+    {
+      "condition": "request_requires_ui_surface_or_app_route_work",
+      "to": "frontend-builder",
+      "then": [
+        "frontend-management"
+      ]
+    },
+    {
+      "condition": "request_requires_frontend_health_tokenization_or_ownership_review",
+      "to": "frontend-management",
+      "then": []
+    },
+    {
+      "condition": "request_requires_cross_boundary_or_provider_integration_work",
+      "to": "integration-engineer",
+      "then": [
+        "backend-builder"
+      ]
+    },
+    {
+      "condition": "request_requires_schema_migration_or_contract_change",
+      "to": "schema-migrator",
+      "then": [
+        "backend-builder"
+      ]
+    }
+  ]
+}

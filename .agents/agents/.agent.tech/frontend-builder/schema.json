@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FrontendBuilderAgentOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "frontend-builder" },
+        "implementation_scope": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ui_delivery_plan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["surface", "work_type", "summary"],
+            "properties": {
+              "surface": { "type": "string", "minLength": 1 },
+              "work_type": {
+                "type": "string",
+                "enum": ["page", "route", "panel", "component", "api_client", "hook", "mapper", "shared_package"]
+              },
+              "summary": { "type": "string", "minLength": 1 },
+              "dependencies": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "status": {
+                "type": "string",
+                "enum": ["todo", "in_progress", "blocked", "done"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "data_dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "shared_package_impacts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "validation_checks": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": [
+        "agent_name",
+        "implementation_scope",
+        "ui_delivery_plan",
+        "validation_checks"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}
+

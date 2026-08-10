@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "updated": "2026-07-23",
+  "doc": ".agents/Scrolls/indexes/SELECTION_PILLAR_INDEX.md",
+  "consumer": "apps/app-shell-app/platform-ops/scripts/quality/checklist-portfolio.mjs",
+  "formula": "next pick = argmax U = μ − λ·σ·(1 + ρcat·categoryShare + ρsec·sectionShare), under budget + mandate constraints",
+  "lambda": 2,
+  "lambdaNote": "risk aversion — how many lift-points one unit of σ costs. ~1 = exploration regime (chase μ, eat variance), 2 = balanced, 3+ = safety regime (triage-first, proven patterns).",
+  "rho": {
+    "sameCategory": 0.6,
+    "sameSection": 0.4,
+    "cross": 0.1,
+    "note": "the covariance analogue: same-category checklists share staleness/domain risk (one stale report lane invalidates its siblings); same return-section share funnel risk (if the funnel prior is wrong, every asset priced by it is wrong together); cross is background repo-wide correlation (shared toolchain, shared drift)."
+  },
+  "budget": 1000000,
+  "frontier": [250000, 500000, 1000000, 2500000, 5000000],
+  "constraints": {
+    "maxAssetShare": 0.25,
+    "maxCategoryShare": 0.4,
+    "minUtility": 0,
+    "note": "the mandate: no single checklist eats >25% of a wave (whale risk), no category >40% (hard diversification floor beneath the soft ρ penalty), stop when the best remaining pick has U ≤ minUtility (idle tokens beat negative-utility burns)."
+  },
+  "pins": {
+    "include": null,
+    "exclude": null,
+    "note": "optional regexes against checklist path. include = force-select first regardless of U (an investor's conviction pick — e.g. 'prod.?cutover'); exclude = never select (work you're saving for a human)."
+  },
+  "compareNaive": true,
+  "compareNaiveNote": "also runs a naive Sharpe-ranked selection (no ρ, no constraints) at the same budget and reports both — the delta is what diversification bought."
+}

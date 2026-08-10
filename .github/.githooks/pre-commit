@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+#
+# WA-AAS committed pre-commit hook.
+# Enabled per-clone via `bun run hooks:install` (sets git config core.hooksPath .githooks).
+# Runs fast, staged-aware repo-hygiene guards and blocks the commit if any fails.
+#
+# Bypass (rarely, deliberately): `git commit --no-verify`.
+
+set -uo pipefail
+
+# Resolve repo root so the hook works regardless of the invoking cwd.
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || {
+  echo "pre-commit: not inside a git work tree — skipping." >&2
+  exit 0
+}
+cd "$ROOT" || exit 1
+
+# --- toolchain detection -----------------------------------------------------
+have() { command -v "$1" >/dev/null 2>&1; }
+
+if ! have node; then
+  cat >&2 <<'EOF'
+pre-commit: `node` was not found on PATH, so repo-hygiene guards could not run.
+  Install Node 20.9+ (and Bun 1.3.14+) and re-try, or commit with --no-verify
+  to bypass deliberately. See .githooks/README.md.
+EOF
+  exit 1
+fi
+
+# --- run guards --------------------------------------------------------------
+# Each guard is staged-aware (operates on `git diff --cached`) and exits non-zero
+# on a violation. We run all of them, collect failures, then exit non-zero if any
+# failed — so a developer sees every problem in one pass, not one at a time.
+fail=0
+
+run_guard() {
+  local label="$1"
+  shift
+  echo "pre-commit: ${label}…"
+  if ! "$@"; then
+    echo "pre-commit: ✗ ${label} failed." >&2
+    fail=1
+  fi
+}
+
+# Staged-mode (no --tracked): only inspect what is about to be committed.
+run_guard "large-files"          node scripts/quality/check-large-files.mjs
+run_guard "no-foreign-artifacts" node scripts/quality/check-no-foreign-artifacts.mjs
+
+# check-secret-hygiene.mjs only supports a tracked scan, so run it via the
+# canonical `security:secrets` script. It scans tracked text files only and is
+# fast. Prefer bun (the repo's package manager); fall back to node directly so a
+# missing bun never silently skips the secret scan.
+if have bun; then
+  run_guard "secret-hygiene" bun run security:secrets
+else
+  echo "pre-commit: \`bun\` not found — running secret scan via node directly." >&2
+  run_guard "secret-hygiene" node scripts/quality/check-secret-hygiene.mjs
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "" >&2
+  echo "pre-commit: commit blocked by failing guard(s) above." >&2
+  echo "  Fix the reported files, or bypass deliberately with: git commit --no-verify" >&2
+  exit 1
+fi
+
+echo "pre-commit: ✓ all guards passed."
+exit 0

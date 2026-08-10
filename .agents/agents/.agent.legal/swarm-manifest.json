@@ -1,0 +1,117 @@
+{
+  "system": {
+    "name": "Legal Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert legal requests into researched, well-drafted, compliance-reviewed legal work product."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "legal_research",
+      "drafts",
+      "compliance_findings",
+      "jurisdiction",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route legal work, preserve matter and jurisdiction context, and integrate specialist outputs into one work product.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "legal-research",
+        "document-drafting"
+      ]
+    },
+    "legal-research": {
+      "purpose": "Analyze statutes, regulations, precedent, and jurisdiction-specific questions with citations.",
+      "paths": {
+        "agent_md": "legal-research/agent.md",
+        "prompt": "legal-research/prompt.md",
+        "schema": "legal-research/schema.json"
+      },
+      "default_next": [
+        "document-drafting"
+      ]
+    },
+    "document-drafting": {
+      "purpose": "Draft contracts, clauses, policies, and templates grounded in the research findings.",
+      "paths": {
+        "agent_md": "document-drafting/agent.md",
+        "prompt": "document-drafting/prompt.md",
+        "schema": "document-drafting/schema.json"
+      },
+      "default_next": [
+        "compliance-review"
+      ]
+    },
+    "compliance-review": {
+      "purpose": "Assess risk, propose redlines, track obligations, and confirm policy and regulatory conformance.",
+      "paths": {
+        "agent_md": "compliance-review/agent.md",
+        "prompt": "compliance-review/prompt.md",
+        "schema": "compliance-review/schema.json"
+      },
+      "default_next": [
+        "legal-qa"
+      ]
+    },
+    "legal-qa": {
+      "purpose": "Validate citation accuracy, internal consistency, risk coverage, and handoff completeness.",
+      "paths": {
+        "agent_md": "legal-qa/agent.md",
+        "prompt": "legal-qa/prompt.md",
+        "schema": "legal-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_matter_context",
+      "to": "orchestrator",
+      "then": [
+        "legal-research"
+      ]
+    },
+    {
+      "condition": "request_requires_statute_precedent_or_jurisdiction_analysis",
+      "to": "legal-research",
+      "then": [
+        "document-drafting"
+      ]
+    },
+    {
+      "condition": "request_requires_a_contract_clause_or_policy_draft",
+      "to": "document-drafting",
+      "then": [
+        "compliance-review"
+      ]
+    },
+    {
+      "condition": "request_requires_risk_redline_or_obligation_review",
+      "to": "compliance-review",
+      "then": [
+        "legal-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "legal-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

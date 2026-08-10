@@ -1,0 +1,10 @@
+{
+  "records": [
+    {
+      "id": "sample-1",
+      "label": "Sample workflow item",
+      "status": "ready",
+      "detail": "Replace this with seeded data that proves the first useful action."
+    }
+  ]
+}

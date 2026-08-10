@@ -1,0 +1,117 @@
+{
+  "system": {
+    "name": "Customer Success Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert customer-success requests into health-aware account plans, lifecycle playbooks, and engagement-ready assets."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "account_health",
+      "lifecycle_stage",
+      "playbooks",
+      "engagement_assets",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route success work, preserve account and lifecycle context, and integrate specialist outputs into a single plan.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "account-health",
+        "success-playbooks"
+      ]
+    },
+    "account-health": {
+      "purpose": "Assess onboarding state, health scoring, risk and churn signals, and adoption gaps for the account set.",
+      "paths": {
+        "agent_md": "account-health/agent.md",
+        "prompt": "account-health/prompt.md",
+        "schema": "account-health/schema.json"
+      },
+      "default_next": [
+        "success-playbooks"
+      ]
+    },
+    "success-playbooks": {
+      "purpose": "Select lifecycle playbooks across onboarding, adoption, renewal, and expansion motions.",
+      "paths": {
+        "agent_md": "success-playbooks/agent.md",
+        "prompt": "success-playbooks/prompt.md",
+        "schema": "success-playbooks/schema.json"
+      },
+      "default_next": [
+        "engagement-production"
+      ]
+    },
+    "engagement-production": {
+      "purpose": "Produce QBRs, success comms, check-in agendas, and customer-facing execution assets.",
+      "paths": {
+        "agent_md": "engagement-production/agent.md",
+        "prompt": "engagement-production/prompt.md",
+        "schema": "engagement-production/schema.json"
+      },
+      "default_next": [
+        "success-qa"
+      ]
+    },
+    "success-qa": {
+      "purpose": "Validate accuracy, tone, account-context fidelity, and handoff completeness before release.",
+      "paths": {
+        "agent_md": "success-qa/agent.md",
+        "prompt": "success-qa/prompt.md",
+        "schema": "success-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_success_context",
+      "to": "orchestrator",
+      "then": [
+        "account-health"
+      ]
+    },
+    {
+      "condition": "request_requires_account_health_or_risk_assessment",
+      "to": "account-health",
+      "then": [
+        "success-playbooks"
+      ]
+    },
+    {
+      "condition": "request_requires_lifecycle_playbook_or_motion",
+      "to": "success-playbooks",
+      "then": [
+        "engagement-production"
+      ]
+    },
+    {
+      "condition": "request_requires_final_assets_or_customer_handoff",
+      "to": "engagement-production",
+      "then": [
+        "success-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "success-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FrontendManagementAgentOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "frontend-management" },
+        "frontend_audit_artifact_json": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frontend_audit_artifact_markdown": {
+          "type": "string"
+        },
+        "frontend_health_status": {
+          "type": "string",
+          "enum": ["pass", "needs_attention", "blocked"]
+        },
+        "token_lifecycle_status": {
+          "type": "string",
+          "enum": ["healthy", "needs_refresh", "stale", "blocked"]
+        },
+        "post_onboarding_readiness": {
+          "type": "string",
+          "enum": ["ready", "needs_attention", "blocked"]
+        },
+        "experiences_reviewed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "experiences_with_issues": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "experience_rollup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "experience_name",
+              "status",
+              "tokenization_status",
+              "post_onboarding_status",
+              "scoped_files",
+              "debt_findings",
+              "debt_score",
+              "notes"
+            ],
+            "properties": {
+              "experience_name": { "type": "string", "minLength": 1 },
+              "status": {
+                "type": "string",
+                "enum": ["pass", "needs_attention", "missing_scope"]
+              },
+              "tokenization_status": {
+                "type": "string",
+                "enum": ["healthy", "needs_refresh", "missing_scope"]
+              },
+              "post_onboarding_status": {
+                "type": "string",
+                "enum": ["validated", "needs_testing", "blocked", "not_applicable"]
+              },
+              "scoped_files": { "type": "integer", "minimum": 0 },
+              "files_with_findings": { "type": "integer", "minimum": 0 },
+              "debt_files": { "type": "integer", "minimum": 0 },
+              "debt_findings": { "type": "integer", "minimum": 0 },
+              "debt_score": { "type": "integer", "minimum": 0 },
+              "notes": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": true
+          }
+        },
+        "post_onboarding_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["experience_name", "status", "notes"],
+            "properties": {
+              "experience_name": { "type": "string", "minLength": 1 },
+              "status": {
+                "type": "string",
+                "enum": ["validated", "needs_testing", "blocked", "not_applicable"]
+              },
+              "notes": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "agent_name",
+        "frontend_audit_artifact_json",
+        "frontend_health_status",
+        "token_lifecycle_status",
+        "post_onboarding_readiness",
+        "experiences_reviewed",
+        "experiences_with_issues",
+        "experience_rollup",
+        "post_onboarding_checks"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}

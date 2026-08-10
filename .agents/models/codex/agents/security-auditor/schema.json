@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodexSecurityAuditorOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../../services/App-Shell/memory/common-agent-output.schema.json" },
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "security-auditor" },
+        "findings_by_severity": { "type": "array", "items": { "type": "string" } },
+        "enforcement_paths": { "type": "array", "items": { "type": "string" } },
+        "validation_steps": { "type": "array", "items": { "type": "string" } },
+        "unverified_claims": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["agent_name", "findings_by_severity", "validation_steps"]
+    }
+  ],
+  "additionalProperties": true
+}

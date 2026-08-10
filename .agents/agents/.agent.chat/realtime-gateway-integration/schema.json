@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ChatRealtimeGatewayIntegrationOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "realtime-gateway-integration" },
+        "channel_wiring": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["channel", "direction", "event"],
+            "properties": {
+              "channel": { "type": "string" },
+              "direction": {
+                "type": "string",
+                "enum": ["inbound", "outbound", "bidirectional"]
+              },
+              "event": { "type": "string" },
+              "delivery_guarantee": {
+                "type": "string",
+                "enum": ["at_most_once", "at_least_once", "exactly_once"]
+              },
+              "retry_policy": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "backpressure_strategy": { "type": "string" },
+        "contract_gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

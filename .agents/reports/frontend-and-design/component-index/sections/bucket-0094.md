@@ -1,0 +1,44 @@
+<!-- bucket 0094 -->
+
+#### sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui
+
+- **Badge** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/badge.tsx` — shadcn/ui badge label component _(mirror/variant copy)_
+- **Breadcrumb** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/breadcrumb.tsx` — shadcn/ui breadcrumb navigation trail _(mirror/variant copy)_
+- **Button** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/button.tsx` — shadcn/ui button with variants _(mirror/variant copy)_
+- **Calendar** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/calendar.tsx` — shadcn/ui date picker calendar _(mirror/variant copy)_
+- **Card** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/card.tsx` — shadcn/ui card container primitives _(mirror/variant copy)_
+- **Carousel** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/carousel.tsx` — shadcn/ui embla-based carousel slider _(mirror/variant copy)_
+- **Chart** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/chart.tsx` — shadcn/ui recharts chart wrapper _(mirror/variant copy)_
+- **Checkbox** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/checkbox.tsx` — shadcn/ui radix checkbox control _(mirror/variant copy)_
+- **Collapsible** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/collapsible.tsx` — shadcn/ui radix collapsible section _(mirror/variant copy)_
+- **Command** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/command.tsx` — shadcn/ui cmdk command palette _(mirror/variant copy)_
+- **ContextMenu** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/context-menu.tsx` — shadcn/ui radix right-click menu _(mirror/variant copy)_
+- **Dialog** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/dialog.tsx` — shadcn/ui radix modal dialog _(mirror/variant copy)_
+- **Drawer** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/drawer.tsx` — shadcn/ui vaul-based drawer sheet _(mirror/variant copy)_
+- **DropdownMenu** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/dropdown-menu.tsx` — shadcn/ui radix dropdown menu _(mirror/variant copy)_
+- **Form** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/form.tsx` — shadcn/ui react-hook-form field wrappers _(mirror/variant copy)_
+- **HoverCard** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/hover-card.tsx` — shadcn/ui radix hover-triggered popover _(mirror/variant copy)_
+- **InputOTP** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/input-otp.tsx` — shadcn/ui one-time-passcode input _(mirror/variant copy)_
+- **Input** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/input.tsx` — shadcn/ui text input field _(mirror/variant copy)_
+- **Label** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/label.tsx` — shadcn/ui radix form label _(mirror/variant copy)_
+- **Menubar** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/menubar.tsx` — shadcn/ui radix app menu bar _(mirror/variant copy)_
+- **NavigationMenu** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/navigation-menu.tsx` — shadcn/ui radix top nav menu _(mirror/variant copy)_
+- **Pagination** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/pagination.tsx` — shadcn/ui pagination controls _(mirror/variant copy)_
+- **Popover** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/popover.tsx` — shadcn/ui radix popover _(mirror/variant copy)_
+- **Progress** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/progress.tsx` — shadcn/ui radix progress bar _(mirror/variant copy)_
+- **RadioGroup** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/radio-group.tsx` — shadcn/ui radix radio group _(mirror/variant copy)_
+- **Resizable** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/resizable.tsx` — shadcn/ui resizable panel group _(mirror/variant copy)_
+- **ScrollArea** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/scroll-area.tsx` — shadcn/ui radix custom scrollbar area _(mirror/variant copy)_
+- **Select** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/select.tsx` — shadcn/ui radix select dropdown _(mirror/variant copy)_
+- **Separator** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/separator.tsx` — shadcn/ui radix divider line _(mirror/variant copy)_
+- **Sheet** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/sheet.tsx` — shadcn/ui radix slide-out side panel _(mirror/variant copy)_
+- **Sidebar** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/sidebar.tsx` — shadcn/ui full app sidebar system _(mirror/variant copy)_
+- **Skeleton** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/skeleton.tsx` — shadcn/ui loading placeholder block _(mirror/variant copy)_
+- **Slider** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/slider.tsx` — shadcn/ui radix range slider _(mirror/variant copy)_
+- **Sonner** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/sonner.tsx` — shadcn/ui sonner toast notifications wrapper _(mirror/variant copy)_
+- **Switch** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/switch.tsx` — shadcn/ui radix toggle switch _(mirror/variant copy)_
+- **Table** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/table.tsx` — shadcn/ui table primitives _(mirror/variant copy)_
+- **Tabs** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/tabs.tsx` — shadcn/ui radix tabs _(mirror/variant copy)_
+- **Textarea** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/textarea.tsx` — shadcn/ui multiline text input _(mirror/variant copy)_
+- **ToggleGroup** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/toggle-group.tsx` — shadcn/ui radix toggle button group _(mirror/variant copy)_
+- **Toggle** `sites/_starter-template/templates/raw-vite/leadcarvan/digital-product/src/app/components/ui/toggle.tsx` — shadcn/ui radix single toggle button _(mirror/variant copy)_

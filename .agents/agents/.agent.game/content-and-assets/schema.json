@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ContentAndAssetsOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "content-and-assets" },
+        "content_assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["asset_type", "name", "source"],
+            "properties": {
+              "asset_type": { "type": "string" },
+              "name": { "type": "string" },
+              "source": { "type": "string" },
+              "data_binding": { "type": "string" },
+              "theme": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "integration_checks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

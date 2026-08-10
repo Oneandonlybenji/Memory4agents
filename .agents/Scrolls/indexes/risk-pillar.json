@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updated": "2026-07-23",
+  "doc": ".agents/Scrolls/indexes/RISK_PILLAR_INDEX.md",
+  "consumer": "apps/app-shell-app/platform-ops/scripts/quality/checklist-portfolio.mjs",
+  "formula": "σ = base + untriagedScaffold + staleness(age) + heavyFractionWeight·heavyFrac + blockedSignals − provenPattern, capped to [floor, cap]",
+  "base": 0.3,
+  "untriagedScaffold": 0.3,
+  "staleness": [
+    { "days": 30, "add": 0.1, "why": "a month of repo drift — findings may no longer be true" },
+    { "days": 90, "add": 0.2, "why": "a quarter stale — assume the ground moved; triage before trusting anything" }
+  ],
+  "heavyFractionWeight": 0.2,
+  "blockedSignals": {
+    "match": "human.?gated|credential|api.?key|dns|manual step|apple.?pay.?(domain|registration)|prod.?cutover|go.?live|approval|enterprise.?only",
+    "add": 0.15,
+    "why": "items needing a human/external unblock (DNS edits are human-gated, no Cloudflare API cred on disk, Apple Pay needs Square domain registration) — tokens can stall with zero lift realized"
+  },
+  "provenPattern": {
+    "match": "swipe.?file|proven|benchmark|template|starter",
+    "subtract": 0.05,
+    "why": "pattern-matched to something that already worked here — lower execution variance"
+  },
+  "floor": 0.1,
+  "cap": 0.9
+}

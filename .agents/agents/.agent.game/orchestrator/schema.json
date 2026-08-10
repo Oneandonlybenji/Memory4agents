@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GameOrchestratorOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "orchestrator" },
+        "task_graph": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["task_id", "agent", "status"],
+            "properties": {
+              "task_id": { "type": "string" },
+              "agent": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": ["todo", "in_progress", "blocked", "done"]
+              },
+              "depends_on": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "notes": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "next_actions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

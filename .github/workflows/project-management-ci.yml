@@ -1,0 +1,92 @@
+name: Project Management CI
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/project-management-ci.yml"
+      - "apps/project-management-app/**"
+      - "services/chat/chat-gateway/**"
+      - "libraries/platform/app-shell/**"
+      - "libraries/platform/ui/**"
+      - "libraries/content/projects/**"
+      - "scripts/**"
+      - "package.json"
+      - "bun.lock"
+      - "turbo.json"
+      - "tsconfig.json"
+      - "tsconfig.frontend.base.json"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/project-management-ci.yml"
+      - "apps/project-management-app/**"
+      - "services/chat/chat-gateway/**"
+      - "libraries/platform/app-shell/**"
+      - "libraries/platform/ui/**"
+      - "libraries/content/projects/**"
+      - "scripts/**"
+      - "package.json"
+      - "bun.lock"
+      - "turbo.json"
+      - "tsconfig.json"
+      - "tsconfig.frontend.base.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-management-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUN_VERSION: "1.3.14"
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
+jobs:
+  project-management:
+    name: Lint, Typecheck, Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun workspace
+        uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+            .turbo/cache
+            apps/*/.next/cache
+            services/App-Shell/model-management/webApp/.next/cache
+          cache-key: ${{ runner.os }}-project-management-bun-turbo-next-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json', 'turbo.json', 'apps/project-management-app/**/package.json', 'services/chat/chat-gateway/**/package.json', 'libraries/**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-project-management-bun-turbo-next-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-project-management-bun-turbo-next-
+
+      - name: Setup Java
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Script surface checks
+        run: bun run repo:run quality:scripts:check
+
+      - name: Lint project-management
+        run: bun run --cwd apps/project-management-app/src/app lint
+
+      - name: Typecheck project-management
+        run: bun run repo:run check-types:projects
+
+      - name: Typecheck chat-gateway
+        run: bun run --cwd services/chat/chat-gateway check-types
+
+      - name: Build project-management
+        run: bun run repo:run build:projects

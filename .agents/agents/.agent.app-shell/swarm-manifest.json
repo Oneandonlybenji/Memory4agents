@@ -1,0 +1,118 @@
+{
+  "system": {
+    "name": "App Shell Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert shell and platform requests into routed, registered, themed shell surfaces with identity, navigation, and observability intact."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "shell_routes",
+      "app_registry_entries",
+      "identity_context",
+      "navigation_model",
+      "theming_tokens",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route shell and platform work, preserve registry and identity context, and integrate specialist outputs into one shell change.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "shell-routing-registry",
+        "identity-and-access"
+      ]
+    },
+    "shell-routing-registry": {
+      "purpose": "Own shell bootstrap, route mounting, and the app-registry source-of-truth so surfaces resolve and appear.",
+      "paths": {
+        "agent_md": "shell-routing-registry/agent.md",
+        "prompt": "shell-routing-registry/prompt.md",
+        "schema": "shell-routing-registry/schema.json"
+      },
+      "default_next": [
+        "identity-and-access"
+      ]
+    },
+    "identity-and-access": {
+      "purpose": "Wire auth, identity, session, and permission gating for shell-visible surfaces.",
+      "paths": {
+        "agent_md": "identity-and-access/agent.md",
+        "prompt": "identity-and-access/prompt.md",
+        "schema": "identity-and-access/schema.json"
+      },
+      "default_next": [
+        "navigation-and-theming"
+      ]
+    },
+    "navigation-and-theming": {
+      "purpose": "Own the navigation model, launchpad, layout, and design-system theming of the shell.",
+      "paths": {
+        "agent_md": "navigation-and-theming/agent.md",
+        "prompt": "navigation-and-theming/prompt.md",
+        "schema": "navigation-and-theming/schema.json"
+      },
+      "default_next": [
+        "shell-qa"
+      ]
+    },
+    "shell-qa": {
+      "purpose": "Validate routing, registry integrity, auth gating, theming, and boundary rules before release.",
+      "paths": {
+        "agent_md": "shell-qa/agent.md",
+        "prompt": "shell-qa/prompt.md",
+        "schema": "shell-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_shell_context",
+      "to": "orchestrator",
+      "then": [
+        "shell-routing-registry"
+      ]
+    },
+    {
+      "condition": "request_requires_route_mounting_or_registry_changes",
+      "to": "shell-routing-registry",
+      "then": [
+        "identity-and-access"
+      ]
+    },
+    {
+      "condition": "request_requires_auth_identity_or_permission_gating",
+      "to": "identity-and-access",
+      "then": [
+        "navigation-and-theming"
+      ]
+    },
+    {
+      "condition": "request_requires_navigation_layout_or_theming",
+      "to": "navigation-and-theming",
+      "then": [
+        "shell-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "shell-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

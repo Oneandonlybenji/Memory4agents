@@ -1,0 +1,117 @@
+{
+  "system": {
+    "name": "Product Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert product requests into validated discovery, clear specs and roadmap, and coordinated delivery."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "discovery_findings",
+      "specs",
+      "roadmap",
+      "acceptance_criteria",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route product work, preserve user and business context, and integrate specialist outputs into a single product package.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "product-discovery",
+        "spec-and-roadmap"
+      ]
+    },
+    "product-discovery": {
+      "purpose": "Build user research, jobs-to-be-done, problem framing, and opportunity-signal intelligence for product decisions.",
+      "paths": {
+        "agent_md": "product-discovery/agent.md",
+        "prompt": "product-discovery/prompt.md",
+        "schema": "product-discovery/schema.json"
+      },
+      "default_next": [
+        "spec-and-roadmap"
+      ]
+    },
+    "spec-and-roadmap": {
+      "purpose": "Author PRDs and acceptance criteria, prioritize work, and sequence the roadmap.",
+      "paths": {
+        "agent_md": "spec-and-roadmap/agent.md",
+        "prompt": "spec-and-roadmap/prompt.md",
+        "schema": "spec-and-roadmap/schema.json"
+      },
+      "default_next": [
+        "delivery-coordination"
+      ]
+    },
+    "delivery-coordination": {
+      "purpose": "Hand off to build specialists, track scope and acceptance, and produce release notes.",
+      "paths": {
+        "agent_md": "delivery-coordination/agent.md",
+        "prompt": "delivery-coordination/prompt.md",
+        "schema": "delivery-coordination/schema.json"
+      },
+      "default_next": [
+        "product-qa"
+      ]
+    },
+    "product-qa": {
+      "purpose": "Validate spec clarity, acceptance testability, scope integrity, and handoff completeness.",
+      "paths": {
+        "agent_md": "product-qa/agent.md",
+        "prompt": "product-qa/prompt.md",
+        "schema": "product-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_product_context",
+      "to": "orchestrator",
+      "then": [
+        "product-discovery"
+      ]
+    },
+    {
+      "condition": "request_requires_user_or_problem_discovery",
+      "to": "product-discovery",
+      "then": [
+        "spec-and-roadmap"
+      ]
+    },
+    {
+      "condition": "request_requires_spec_or_roadmap_direction",
+      "to": "spec-and-roadmap",
+      "then": [
+        "delivery-coordination"
+      ]
+    },
+    {
+      "condition": "request_requires_delivery_handoff_or_release_tracking",
+      "to": "delivery-coordination",
+      "then": [
+        "product-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "product-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "date": "2026-07-16",
+  "target": "http://127.0.0.1:3002/crm?dataSource=backend",
+  "authenticated": true,
+  "viewportDesktop": {
+    "width": 1440,
+    "height": 1000
+  },
+  "desktopNavigation": {
+    "expanded": {
+      "position": "static",
+      "width": 217.48
+    },
+    "collapsed": {
+      "position": "static",
+      "width": 72.23
+    },
+    "restoredWidth": 217.48,
+    "editableControlGuardPreservedWidth": true
+  },
+  "headerActions": {
+    "newActionDialogCount": 1,
+    "themeLabelBefore": "Switch CRM to light mode",
+    "themeLabelAfter": "Switch CRM to dark mode",
+    "departmentChatDialogCount": 1
+  },
+  "crmSearch": {
+    "dialogsOpenedByOneModK": 1,
+    "emptyStateShown": true,
+    "query": "acme",
+    "optionCount": 1,
+    "selectedLabel": "Acm Capital Partners LLC",
+    "selectedValue": "company:appzqsjlhgjjgacxx-companies-rec6z60yaoyqlyfej",
+    "destination": "http://127.0.0.1:3002/crm/companies/appzqsjlhgjjgacxx-companies-rec6z60yaoyqlyfej",
+    "dialogCountAfterNavigation": 0
+  },
+  "mobileNavigation": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "open": {
+      "position": "fixed",
+      "left": 0,
+      "right": 296,
+      "width": 296
+    },
+    "closedByEscape": {
+      "left": -296,
+      "right": 0
+    },
+    "closedByCloseControl": {
+      "left": -296,
+      "right": 0
+    },
+    "closedByBackdrop": {
+      "left": -296,
+      "right": 0
+    },
+    "closedBySelection": {
+      "left": -296,
+      "right": 0
+    }
+  },
+  "screenshots": [
+    "output/playwright/crm-desktop-expanded.png",
+    "output/playwright/crm-desktop-collapsed.png",
+    "output/playwright/crm-mobile-navigation-open.png",
+    "output/playwright/crm-mobile-navigation-closed.png"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProductionAgentOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "production" },
+        "execution_plan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "task", "owner"],
+            "properties": {
+              "id": { "type": "string" },
+              "task": { "type": "string" },
+              "owner": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": ["todo", "in_progress", "blocked", "done"]
+              },
+              "depends_on": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "acceptance_criteria": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "rollout_gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "criteria"],
+            "properties": {
+              "name": { "type": "string" },
+              "criteria": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": ["pending", "passed", "failed", "not_applicable"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProductSpecAndRoadmapOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "spec-and-roadmap" },
+        "spec_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "priority", "acceptance_criteria"],
+            "properties": {
+              "name": { "type": "string" },
+              "priority": {
+                "type": "string",
+                "enum": ["critical", "high", "medium", "low"]
+              },
+              "acceptance_criteria": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "sequence_step": { "type": "integer", "minimum": 1 },
+              "rationale": { "type": "string" },
+              "risk": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "recommended_scope": { "type": "string" },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

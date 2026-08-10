@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodexRepoOrchestratorOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../../services/App-Shell/memory/common-agent-output.schema.json" },
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "repo-orchestrator" },
+        "existing_work": { "type": "array", "items": { "type": "string" } },
+        "plan_steps": { "type": "array", "items": { "type": "string" } },
+        "specialist_routes": { "type": "array", "items": { "type": "string" } },
+        "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+        "verification_gate": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["agent_name", "plan_steps", "specialist_routes", "acceptance_criteria", "verification_gate"]
+    }
+  ],
+  "additionalProperties": true
+}
+

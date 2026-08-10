@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FinanceFinancialModelingOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "financial-modeling" },
+        "financial_models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["model_name", "model_type", "summary"],
+            "properties": {
+              "model_name": { "type": "string" },
+              "model_type": {
+                "type": "string",
+                "enum": ["forecast", "scenario", "reconciliation", "unit_economics"]
+              },
+              "summary": { "type": "string" },
+              "assumptions": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "drivers": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["high", "medium", "low"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "assumption_gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

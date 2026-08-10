@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "name": "codex-multi-agent-system",
+  "version": "2026-07-26",
+  "source_pattern": ".agents/agents/",
+  "orchestration": "../ORCHESTRATION.md",
+  "bootstrap": "CODEX_AGENT_BOOTSTRAP.md",
+  "common_output_schema": "../../../../services/App-Shell/memory/common-agent-output.schema.json",
+  "conductor": "main-codex-session",
+  "native_runtime": {
+    "output_directory": ".codex/agents",
+    "sync_command": "bun run agents:sync:codex",
+    "check_command": "bun run agents:sync:codex:check"
+  },
+  "agents": [
+    {
+      "name": "repo-orchestrator",
+      "role": "scope-routing-plan-acceptance-criteria",
+      "description": "Plan genuinely cross-area WA-AAS work, resolve ownership, and define acceptance criteria.",
+      "agent": "repo-orchestrator/agent.md",
+      "prompt": "repo-orchestrator/prompt.md",
+      "schema": "repo-orchestrator/schema.json",
+      "reasoning_effort": "high",
+      "sandbox_mode": "workspace-write",
+      "writes": ["research reports", "checklists", "planning artifacts"]
+    },
+    {
+      "name": "checklist-manager",
+      "role": "checklist-lifecycle-git-branch-publish",
+      "description": "Manage checklist and Git-lane start, resume, finish, and authorized publish handoffs.",
+      "agent": "checklist-manager/agent.md",
+      "prompt": "checklist-manager/prompt.md",
+      "schema": "checklist-manager/schema.json",
+      "reasoning_effort": "medium",
+      "sandbox_mode": "workspace-write",
+      "writes": ["checklists", "completion notes", "git commits", "git branches"]
+    },
+    {
+      "name": "research-navigator",
+      "role": "read-only-location-ownership-prior-art",
+      "description": "Perform fast read-only path, owner, prior-art, and drift research.",
+      "agent": "research-navigator/agent.md",
+      "prompt": "research-navigator/prompt.md",
+      "schema": "research-navigator/schema.json",
+      "reasoning_effort": "low",
+      "sandbox_mode": "read-only",
+      "writes": []
+    },
+    {
+      "name": "schema-migrator",
+      "role": "schema-data-contract-generated-models",
+      "description": "Own schema, migration, contract, and generated-model changes.",
+      "agent": "schema-migrator/agent.md",
+      "prompt": "schema-migrator/prompt.md",
+      "schema": "schema-migrator/schema.json",
+      "reasoning_effort": "high",
+      "sandbox_mode": "workspace-write",
+      "writes": ["schema", "contracts", "generated-model changes"]
+    },
+    {
+      "name": "integration-engineer",
+      "role": "cross-boundary-wiring",
+      "description": "Wire APIs, events, workflows, webhooks, registries, and providers across owned boundaries.",
+      "agent": "integration-engineer/agent.md",
+      "prompt": "integration-engineer/prompt.md",
+      "schema": "integration-engineer/schema.json",
+      "reasoning_effort": "high",
+      "sandbox_mode": "workspace-write",
+      "writes": ["integration", "registry", "workflow", "observability changes"]
+    },
+    {
+      "name": "backend-builder",
+      "role": "backend-service-runtime-implementation",
+      "description": "Implement scoped backend service, API, job, and pipeline changes with tests.",
+      "agent": "backend-builder/agent.md",
+      "prompt": "backend-builder/prompt.md",
+      "schema": "backend-builder/schema.json",
+      "reasoning_effort": "medium",
+      "sandbox_mode": "workspace-write",
+      "writes": ["backend code", "service tests", "service docs"]
+    },
+    {
+      "name": "frontend-builder",
+      "role": "frontend-ui-app-surface-implementation",
+      "description": "Implement scoped app routes, components, UI behavior, styling, and accessibility.",
+      "agent": "frontend-builder/agent.md",
+      "prompt": "frontend-builder/prompt.md",
+      "schema": "frontend-builder/schema.json",
+      "reasoning_effort": "medium",
+      "sandbox_mode": "workspace-write",
+      "writes": ["frontend code", "app tests", "app docs"]
+    },
+    {
+      "name": "design-system-steward",
+      "role": "shared-design-system-and-cross-app-ui",
+      "description": "Own shared tokens, component promotion, accessibility policy, and cross-app UI consistency.",
+      "agent": "design-system-steward/agent.md",
+      "prompt": "design-system-steward/prompt.md",
+      "schema": "design-system-steward/schema.json",
+      "reasoning_effort": "medium",
+      "sandbox_mode": "workspace-write",
+      "writes": ["design-system source", "shared UI", "focused tests", "design docs"]
+    },
+    {
+      "name": "platform-ops",
+      "role": "build-runtime-ci-release-observability",
+      "description": "Handle build, dev, start, Docker, CI/CD, release, and observability work.",
+      "agent": "platform-ops/agent.md",
+      "prompt": "platform-ops/prompt.md",
+      "schema": "platform-ops/schema.json",
+      "reasoning_effort": "high",
+      "sandbox_mode": "workspace-write",
+      "writes": ["launch config", "platform scripts", "CI", "runtime docs"]
+    },
+    {
+      "name": "test-author",
+      "role": "focused-regression-test-authoring",
+      "description": "Add focused regression tests and fixtures without changing product behavior.",
+      "agent": "test-author/agent.md",
+      "prompt": "test-author/prompt.md",
+      "schema": "test-author/schema.json",
+      "reasoning_effort": "medium",
+      "sandbox_mode": "workspace-write",
+      "writes": ["tests", "fixtures", "test docs"]
+    },
+    {
+      "name": "docs-scribe",
+      "role": "reports-indexes-adrs-scrolls-backlinks",
+      "description": "Maintain reports, indexes, ADRs, Scrolls, checklists, and artifact backlinks.",
+      "agent": "docs-scribe/agent.md",
+      "prompt": "docs-scribe/prompt.md",
+      "schema": "docs-scribe/schema.json",
+      "reasoning_effort": "low",
+      "sandbox_mode": "workspace-write",
+      "writes": ["documentation", "reports", "indexes", "checklists"]
+    },
+    {
+      "name": "runtime-prover",
+      "role": "browser-api-database-provider-public-proof",
+      "description": "Collect exact runtime, browser, API, database, provider, and public proof without product fixes.",
+      "agent": "runtime-prover/agent.md",
+      "prompt": "runtime-prover/prompt.md",
+      "schema": "runtime-prover/schema.json",
+      "reasoning_effort": "high",
+      "sandbox_mode": "workspace-write",
+      "writes": ["evidence artifacts"]
+    },
+    {
+      "name": "security-auditor",
+      "role": "auth-tenant-secret-rls-threat-review",
+      "description": "Perform read-only auth, tenant, secret, RLS, permission, and threat review.",
+      "agent": "security-auditor/agent.md",
+      "prompt": "security-auditor/prompt.md",
+      "schema": "security-auditor/schema.json",
+      "reasoning_effort": "high",
+      "sandbox_mode": "read-only",
+      "writes": []
+    },
+    {
+      "name": "qa-verifier",
+      "role": "verification-gate",
+      "description": "Run the final read-only acceptance gate and report unverified claims and residual risk.",
+      "agent": "qa-verifier/agent.md",
+      "prompt": "qa-verifier/prompt.md",
+      "schema": "qa-verifier/schema.json",
+      "reasoning_effort": "high",
+      "sandbox_mode": "read-only",
+      "writes": []
+    }
+  ],
+  "routing": {
+    "ambiguous": "repo-orchestrator",
+    "checklist-lifecycle": "checklist-manager",
+    "git-branch-or-publish": "checklist-manager",
+    "where-or-owner": "research-navigator",
+    "backend": "backend-builder",
+    "frontend": "frontend-builder",
+    "design-system": "design-system-steward",
+    "schema-or-contract": "schema-migrator",
+    "integration-or-registry": "integration-engineer",
+    "platform-or-release": "platform-ops",
+    "test-authoring": "test-author",
+    "docs-or-scrolls": "docs-scribe",
+    "runtime-proof": "runtime-prover",
+    "security-review": "security-auditor",
+    "verification": "qa-verifier"
+  },
+  "role_aliases": {
+    "correctness-auditor": "qa-verifier",
+    "page-reviewer": "frontend-builder",
+    "scrolls-gardener": "docs-scribe",
+    "site-builder": "frontend-builder"
+  },
+  "pod_routes": {
+    "campaign-composer": ".agents/agents/.agent.crm/campaign-strategy"
+  }
+}

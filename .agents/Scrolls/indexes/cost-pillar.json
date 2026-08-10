@@ -1,0 +1,86 @@
+{
+  "version": 2,
+  "updated": "2026-07-23",
+  "doc": ".agents/Scrolls/indexes/COST_PILLAR_INDEX.md",
+  "consumer": "apps/app-shell-app/platform-ops/scripts/quality/checklist-portfolio.mjs",
+  "formula": "T = calibrationFactor · contextMultiplier · Σ item_est(class); μ = R / (T / 100k)",
+  "itemClasses": [
+    {
+      "key": "trivial",
+      "match": "\\bmark\\b|archive|delete|remove (the )?file|rename|strike|record the decision",
+      "tokens": 1000,
+      "hours": 0.05,
+      "loc": 0,
+      "why": "bookkeeping — flip a box, move a file, write one line; no verify loop at all"
+    },
+    {
+      "key": "light",
+      "match": "verify|confirm|re-?read|review|check |decide|triage|diff |inspect|record |run `|update .*(report|index)|retire|list |browse",
+      "tokens": 4000,
+      "hours": 0.2,
+      "loc": 0,
+      "why": "read/decide/verify loops — no code ships; matches the repo's Light tier (<30k per task, several items per task)"
+    },
+    {
+      "key": "epic",
+      "match": "overhaul|rewrite|redesign|from scratch|end.?to.?end|migrate (the|all|every)|across (all|every)|full .*(build|rebuild)|consolidat",
+      "tokens": 90000,
+      "hours": 4,
+      "loc": 200,
+      "why": "whole-system verbs — one item hiding a Moderate-tier task (30–150k); the fat tail the 3-class model under-priced"
+    },
+    {
+      "key": "heavy",
+      "match": "build|implement|creat|add |migrat|refactor|wire|integrat|fix |ship |deploy|extract|automat|generat|author|convert|instrument|harden",
+      "tokens": 35000,
+      "hours": 1.5,
+      "loc": 60,
+      "why": "code that ships + its verify loop — matches the repo's Moderate tier amortized per item"
+    },
+    {
+      "key": "medium",
+      "default": true,
+      "tokens": 12000,
+      "hours": 0.6,
+      "loc": 15,
+      "why": "everything else: small edits, config, doc updates with a check"
+    }
+  ],
+  "multipliers": [
+    {
+      "key": "backend-kotlin",
+      "match": "kotlin|\\bksp\\b|chat-gateway|micronaut|backend.?(build|rebuild)|services/chat",
+      "factor": 1.8,
+      "why": "cold KSP backend builds run ~16 min and need -Xmx16g — every verify loop pays it"
+    },
+    {
+      "key": "container-deploy",
+      "match": "docker|container|rebuild-restart|compose|tunnel|k8s|kubernetes|cloudflared",
+      "factor": 1.5,
+      "why": "container rebuild + .next cache-clear cycles; frontend container builds OOM without NODE_OPTIONS overrides"
+    },
+    {
+      "key": "schema-migration",
+      "match": "migration|flyway|schema|\\bsql\\b|generated.?(model|contract)",
+      "factor": 1.4,
+      "why": "migration guards (no editing applied migrations) + Kotlin/TS generated-model sync add ceremony per change"
+    },
+    {
+      "key": "hollow-verify-apps",
+      "match": "legal-app|product-app|customer-success-app|finance-app|tech-app",
+      "factor": 1.2,
+      "why": "per-app check-types is hollow (compiles nothing) — honest verification needs a real next build"
+    },
+    {
+      "key": "docs-only",
+      "match": "index-reports|readme|docs?-reorg|report.?lane|\\.report\\.md",
+      "factor": 0.6,
+      "why": "no build/verify loop — write, regenerate the index, done"
+    }
+  ],
+  "calibration": {
+    "ledger": ".agents/Scrolls/indexes/cost-pillar-actuals.json",
+    "minSamples": 3,
+    "how": "After burning a checklist, append {checklist, estimatedTokens (from the portfolio JSON at burn time), actualTokens (session telemetry), actualHours, outcome} to the ledger. Once minSamples entries exist, the portfolio applies calibrationFactor = median(actual/estimated) to every estimate and reports it."
+  }
+}

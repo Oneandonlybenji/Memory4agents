@@ -1,0 +1,7 @@
+interface:
+  display_name: "Strategy Reroll"
+  short_description: "Re-roll strategies from searchable source sections"
+  default_prompt: "Use $strategy-reroll to select, re-roll, and attach strategy artifacts."
+
+policy:
+  allow_implicit_invocation: true

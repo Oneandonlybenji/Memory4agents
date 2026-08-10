@@ -1,0 +1,117 @@
+{
+  "system": {
+    "name": "Sales Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert sales requests into research-backed, campaign-ready, quality-checked outbound and pipeline assets."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "target_accounts",
+      "target_personas",
+      "offer",
+      "channel_preferences",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route sales work, preserve context, and integrate specialist outputs into a single package.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "account-research",
+        "campaign-strategy"
+      ]
+    },
+    "account-research": {
+      "purpose": "Build account, contact, ICP, and trigger-event intelligence for outbound motion selection.",
+      "paths": {
+        "agent_md": "account-research/agent.md",
+        "prompt": "account-research/prompt.md",
+        "schema": "account-research/schema.json"
+      },
+      "default_next": [
+        "campaign-strategy"
+      ]
+    },
+    "campaign-strategy": {
+      "purpose": "Prioritize accounts, choose motion, and define channel, sequence, and offer strategy.",
+      "paths": {
+        "agent_md": "campaign-strategy/agent.md",
+        "prompt": "campaign-strategy/prompt.md",
+        "schema": "campaign-strategy/schema.json"
+      },
+      "default_next": [
+        "outreach-production"
+      ]
+    },
+    "outreach-production": {
+      "purpose": "Produce message variants, call briefs, follow-up steps, and CRM-ready execution assets.",
+      "paths": {
+        "agent_md": "outreach-production/agent.md",
+        "prompt": "outreach-production/prompt.md",
+        "schema": "outreach-production/schema.json"
+      },
+      "default_next": [
+        "pipeline-qa"
+      ]
+    },
+    "pipeline-qa": {
+      "purpose": "Validate message quality, personalization fidelity, compliance, and handoff completeness.",
+      "paths": {
+        "agent_md": "pipeline-qa/agent.md",
+        "prompt": "pipeline-qa/prompt.md",
+        "schema": "pipeline-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_sales_context",
+      "to": "orchestrator",
+      "then": [
+        "account-research"
+      ]
+    },
+    {
+      "condition": "request_requires_account_or_contact_intelligence",
+      "to": "account-research",
+      "then": [
+        "campaign-strategy"
+      ]
+    },
+    {
+      "condition": "request_requires_sequence_or_message_direction",
+      "to": "campaign-strategy",
+      "then": [
+        "outreach-production"
+      ]
+    },
+    {
+      "condition": "request_requires_final_assets_or_crm_handoff",
+      "to": "outreach-production",
+      "then": [
+        "pipeline-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "pipeline-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

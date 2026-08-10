@@ -1,0 +1,1539 @@
+{
+  "checkedAt": "2026-07-18T23:01:39.748Z",
+  "manifestPath": ".agents/knowledge-base/Scrolls/indexes/sql-file-port-app-phase2-current-mapping.json",
+  "scan": {
+    "roots": [
+      "apps",
+      "services",
+      "libraries"
+    ],
+    "currentFileCount": 472,
+    "manifestRows": 472,
+    "currentFilesMissingFromManifest": [],
+    "manifestFilesMissingFromCurrentScan": []
+  },
+  "filename": {
+    "counts": {
+      "prefixed": 193,
+      "aliasOnly": 274,
+      "bootstrapOnly": 4,
+      "reviewResourceReferences": 5
+    },
+    "failures": []
+  },
+  "exceptions": {
+    "aliasOnlyFiles": [
+      {
+        "path": "apps/app-shell-app/platform-ops/scripts/db/creative-compatibility-retirement.sql",
+        "proposedAlias": "8080_platform-ops_creative-compatibility-retirement.sql",
+        "reason": "Operator SQL is invoked by documented path; preserve the filename and review query safety before execution."
+      },
+      {
+        "path": "apps/desktop/src/database/migrations/0000_initial.sql",
+        "proposedAlias": null,
+        "reason": "Desktop SQLite migration history is local-only and has no web port-app filename contract."
+      },
+      {
+        "path": "apps/project-management-app/src/app/drizzle/0000_warm_clint_barton.sql",
+        "proposedAlias": "3003_projects_0000_warm_clint_barton.sql",
+        "reason": "Drizzle migration history file; do not rename if it may have been applied."
+      },
+      {
+        "path": "apps/project-management-app/src/app/drizzle/0001_foamy_piledriver.sql",
+        "proposedAlias": "3003_projects_0001_foamy_piledriver.sql",
+        "reason": "Drizzle migration history file; do not rename if it may have been applied."
+      },
+      {
+        "path": "apps/project-management-app/src/app/drizzle/0002_worthless_norman_osborn.sql",
+        "proposedAlias": "3003_projects_0002_worthless_norman_osborn.sql",
+        "reason": "Drizzle migration history file; do not rename if it may have been applied."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V107__add_lead_caravan_inquiries.sql",
+        "proposedAlias": "8080_backend_V107__add_lead_caravan_inquiries.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V145__add_lead_caravan_inquiry_qualification.sql",
+        "proposedAlias": "8080_backend_V145__add_lead_caravan_inquiry_qualification.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V147__add_lead_caravan_payments.sql",
+        "proposedAlias": "8080_backend_V147__add_lead_caravan_payments.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V172__seed_lead_caravan_tenant.sql",
+        "proposedAlias": "8080_backend_V172__seed_lead_caravan_tenant.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V181__add_lead_caravan_booking_niche_fields.sql",
+        "proposedAlias": "8080_backend_V181__add_lead_caravan_booking_niche_fields.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V182__seed_lead_caravan_solar_niche.sql",
+        "proposedAlias": "8080_backend_V182__seed_lead_caravan_solar_niche.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V184__allow_lead_caravan_digital_payment_kind.sql",
+        "proposedAlias": "8080_backend_V184__allow_lead_caravan_digital_payment_kind.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V187__promote_benjilee_crm_permissions_admin.sql",
+        "proposedAlias": "8080_backend_V187__promote_benjilee_crm_permissions_admin.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V219__add_lead_caravan_bookings.sql",
+        "proposedAlias": "8080_backend_V219__add_lead_caravan_bookings.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V220__add_booking_tenant_dimension.sql",
+        "proposedAlias": "8080_backend_V220__add_booking_tenant_dimension.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V246__add_lead_caravan_refunds.sql",
+        "proposedAlias": "8080_backend_V246__add_lead_caravan_refunds.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V247__generalize_lead_caravan_payment_providers.sql",
+        "proposedAlias": "8080_backend_V247__generalize_lead_caravan_payment_providers.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V267__add_lead_caravan_job_applications.sql",
+        "proposedAlias": "8080_backend_V267__add_lead_caravan_job_applications.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/crm/V272__add_booking_schedule_config.sql",
+        "proposedAlias": "8080_backend_V272__add_booking_schedule_config.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V100__add_customer_success_lifecycle_tables.sql",
+        "proposedAlias": "8080_backend_V100__add_customer_success_lifecycle_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V207__add_customer_success_escalations.sql",
+        "proposedAlias": "8080_backend_V207__add_customer_success_escalations.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V208__add_customer_success_qbrs.sql",
+        "proposedAlias": "8080_backend_V208__add_customer_success_qbrs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V209__add_customer_success_portal_workspace_fields.sql",
+        "proposedAlias": "8080_backend_V209__add_customer_success_portal_workspace_fields.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V210__add_customer_success_ownership_events.sql",
+        "proposedAlias": "8080_backend_V210__add_customer_success_ownership_events.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V211__add_customer_success_lifecycle_reason_fields.sql",
+        "proposedAlias": "8080_backend_V211__add_customer_success_lifecycle_reason_fields.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V212__add_customer_success_renewal_stage_events.sql",
+        "proposedAlias": "8080_backend_V212__add_customer_success_renewal_stage_events.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V213__add_customer_success_feedback.sql",
+        "proposedAlias": "8080_backend_V213__add_customer_success_feedback.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V214__add_customer_success_portal_publish_events.sql",
+        "proposedAlias": "8080_backend_V214__add_customer_success_portal_publish_events.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V215__add_customer_success_qbr_action_items.sql",
+        "proposedAlias": "8080_backend_V215__add_customer_success_qbr_action_items.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V216__add_customer_success_onboarding_templates.sql",
+        "proposedAlias": "8080_backend_V216__add_customer_success_onboarding_templates.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V217__add_customer_success_audit_events.sql",
+        "proposedAlias": "8080_backend_V217__add_customer_success_audit_events.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/customer-success/V242__add_customer_success_search_fts_indexes.sql",
+        "proposedAlias": "8080_backend_V242__add_customer_success_search_fts_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V101__add_finance_snapshot_lineage.sql",
+        "proposedAlias": "8080_backend_V101__add_finance_snapshot_lineage.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V115__add_finance_personal_tax_tables.sql",
+        "proposedAlias": "8080_backend_V115__add_finance_personal_tax_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V116__create_finance_card_program_tables.sql",
+        "proposedAlias": "8080_backend_V116__create_finance_card_program_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V117__add_finance_tax_payments.sql",
+        "proposedAlias": "8080_backend_V117__add_finance_tax_payments.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V118__add_finance_tax_audit_events.sql",
+        "proposedAlias": "8080_backend_V118__add_finance_tax_audit_events.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V119__add_finance_card_authorization_events.sql",
+        "proposedAlias": "8080_backend_V119__add_finance_card_authorization_events.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V120__repair_finance_card_transaction_reconciliation_columns.sql",
+        "proposedAlias": "8080_backend_V120__repair_finance_card_transaction_reconciliation_columns.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V128__add_finance_card_fk_indexes.sql",
+        "proposedAlias": "8080_backend_V128__add_finance_card_fk_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V188__add_finance_accounting_core.sql",
+        "proposedAlias": "8080_backend_V188__add_finance_accounting_core.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V192__add_finance_bank_reconciliation.sql",
+        "proposedAlias": "8080_backend_V192__add_finance_bank_reconciliation.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V193__add_finance_close_core.sql",
+        "proposedAlias": "8080_backend_V193__add_finance_close_core.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V194__add_finance_adjustment_workflows.sql",
+        "proposedAlias": "8080_backend_V194__add_finance_adjustment_workflows.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V199__add_finance_multi_entity_intercompany.sql",
+        "proposedAlias": "8080_backend_V199__add_finance_multi_entity_intercompany.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V200__add_finance_financial_statements.sql",
+        "proposedAlias": "8080_backend_V200__add_finance_financial_statements.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V201__add_finance_budget_versions.sql",
+        "proposedAlias": "8080_backend_V201__add_finance_budget_versions.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V206__add_finance_forecast_assumptions.sql",
+        "proposedAlias": "8080_backend_V206__add_finance_forecast_assumptions.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V235__add_finance_merchant_domain.sql",
+        "proposedAlias": "8080_backend_V235__add_finance_merchant_domain.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V236__add_finance_payfac_money_movement.sql",
+        "proposedAlias": "8080_backend_V236__add_finance_payfac_money_movement.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V240__add_finance_search_fts_indexes.sql",
+        "proposedAlias": "8080_backend_V240__add_finance_search_fts_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V244__add_finance_merchant_risk_alerts.sql",
+        "proposedAlias": "8080_backend_V244__add_finance_merchant_risk_alerts.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V248__add_finance_transaction_provider.sql",
+        "proposedAlias": "8080_backend_V248__add_finance_transaction_provider.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V250__add_finance_planning_scenarios_and_variance.sql",
+        "proposedAlias": "8080_backend_V250__add_finance_planning_scenarios_and_variance.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/finance/V251__add_finance_settlement_reconciliation.sql",
+        "proposedAlias": "8080_backend_V251__add_finance_settlement_reconciliation.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V102__add_company_settings_feature_flags_json.sql",
+        "proposedAlias": "8080_backend_V102__add_company_settings_feature_flags_json.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V103__add_profile_onboarding_progress.sql",
+        "proposedAlias": "8080_backend_V103__add_profile_onboarding_progress.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V106__add_auth_public_throttle_buckets.sql",
+        "proposedAlias": "8080_backend_V106__add_auth_public_throttle_buckets.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V130__exempt_identity_tables_from_rls.sql",
+        "proposedAlias": "8080_backend_V130__exempt_identity_tables_from_rls.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V161__add_phone_verification.sql",
+        "proposedAlias": "8080_backend_V161__add_phone_verification.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V183__add_front_end_template_examples.sql",
+        "proposedAlias": "8080_backend_V183__add_front_end_template_examples.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V221__seed_bookwithbenji_tenant.sql",
+        "proposedAlias": "8080_backend_V221__seed_bookwithbenji_tenant.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V234__add_email_change_tokens.sql",
+        "proposedAlias": "8080_backend_V234__add_email_change_tokens.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V245__add_user_settings_feature_flags_json.sql",
+        "proposedAlias": "8080_backend_V245__add_user_settings_feature_flags_json.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V249__add_site_payment_provider_settings.sql",
+        "proposedAlias": "8080_backend_V249__add_site_payment_provider_settings.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V252__create_lead_caravan_site_content.sql",
+        "proposedAlias": "8080_backend_V252__create_lead_caravan_site_content.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V95__harden_app_shell_user_runtime_indexes.sql",
+        "proposedAlias": "8080_backend_V95__harden_app_shell_user_runtime_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/platform/V99__add_client_dns_and_email_domains.sql",
+        "proposedAlias": "8080_backend_V99__add_client_dns_and_email_domains.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/product/V113__create_product_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V113__create_product_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/product/V136__create_product_seasonal_offers_table.sql",
+        "proposedAlias": "8080_backend_V136__create_product_seasonal_offers_table.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/product/V180__add_product_erp_supply_chain_tables.sql",
+        "proposedAlias": "8080_backend_V180__add_product_erp_supply_chain_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/product/V241__add_product_search_fts_indexes.sql",
+        "proposedAlias": "8080_backend_V241__add_product_search_fts_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/shared/V146__enable_rls_for_tech_and_product_tables.sql",
+        "proposedAlias": "8080_backend_V146__enable_rls_for_tech_and_product_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/tech/V114__create_tech_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V114__create_tech_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/migration/tech/V126__create_tech_server_registry.sql",
+        "proposedAlias": "8080_backend_V126__create_tech_server_registry.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/App-Shell/scripts/repo/search-platform-fts-proof.sql",
+        "proposedAlias": "8080_platform-ops_search-platform-fts-proof.sql",
+        "reason": "Disposable database proof SQL is invoked by repository tooling; preserve its documented path and run it only against an isolated target."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V104__allow_multi_channel_contact_chats.sql",
+        "proposedAlias": "8080_backend_V104__allow_multi_channel_contact_chats.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V10__add_chat_attachment_objects.sql",
+        "proposedAlias": "8080_backend_V10__add_chat_attachment_objects.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V11__add_chat_message_delivery_state.sql",
+        "proposedAlias": "8080_backend_V11__add_chat_message_delivery_state.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V122__add_chat_conversation_control_actions.sql",
+        "proposedAlias": "8080_backend_V122__add_chat_conversation_control_actions.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V123__extend_chat_conversation_control_runtime_proof.sql",
+        "proposedAlias": "8080_backend_V123__extend_chat_conversation_control_runtime_proof.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V12__add_internal_direct_chats.sql",
+        "proposedAlias": "8080_backend_V12__add_internal_direct_chats.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V13__add_chat_integration_management.sql",
+        "proposedAlias": "8080_backend_V13__add_chat_integration_management.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V148__create_messaging_asset_bridge_links.sql",
+        "proposedAlias": "8080_backend_V148__create_messaging_asset_bridge_links.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V149__harden_inbox_os_message_authority.sql",
+        "proposedAlias": "8080_backend_V149__harden_inbox_os_message_authority.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V14__link_chat_message_attachments_to_objects.sql",
+        "proposedAlias": "8080_backend_V14__link_chat_message_attachments_to_objects.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V19__add_chat_integration_credentials.sql",
+        "proposedAlias": "8080_backend_V19__add_chat_integration_credentials.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V34__scope_chat_integration_credentials.sql",
+        "proposedAlias": "8080_backend_V34__scope_chat_integration_credentials.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V47__harden_sync_run_scope_and_chat_search.sql",
+        "proposedAlias": "8080_backend_V47__harden_sync_run_scope_and_chat_search.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V4__create_ably_chat_tables.sql",
+        "proposedAlias": "8080_backend_V4__create_ably_chat_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V5__add_twilio_chat_integration.sql",
+        "proposedAlias": "8080_backend_V5__add_twilio_chat_integration.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V69__create_chat_app_inbox_os_schema.sql",
+        "proposedAlias": "8080_backend_V69__create_chat_app_inbox_os_schema.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V76__add_chat_attachment_public_token_lifecycle.sql",
+        "proposedAlias": "8080_backend_V76__add_chat_attachment_public_token_lifecycle.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V77__hash_chat_attachment_public_tokens.sql",
+        "proposedAlias": "8080_backend_V77__hash_chat_attachment_public_tokens.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V7__add_chat_conversation_state.sql",
+        "proposedAlias": "8080_backend_V7__add_chat_conversation_state.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V85__scope_chat_rooms_to_workspaces.sql",
+        "proposedAlias": "8080_backend_V85__scope_chat_rooms_to_workspaces.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V86__add_chat_notifications.sql",
+        "proposedAlias": "8080_backend_V86__add_chat_notifications.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V87__add_chat_push_subscriptions.sql",
+        "proposedAlias": "8080_backend_V87__add_chat_push_subscriptions.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V88__add_chat_notification_delivery_attempts.sql",
+        "proposedAlias": "8080_backend_V88__add_chat_notification_delivery_attempts.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V89__add_chat_message_comments.sql",
+        "proposedAlias": "8080_backend_V89__add_chat_message_comments.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V97__add_chat_rbac_and_manager_overrides.sql",
+        "proposedAlias": "8080_backend_V97__add_chat_rbac_and_manager_overrides.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/chat/V9__add_chat_message_attachments.sql",
+        "proposedAlias": "8080_backend_V9__add_chat_message_attachments.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V108__add_creative_landing_page_projects.sql",
+        "proposedAlias": "8080_backend_V108__add_creative_landing_page_projects.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V163__create_creative_video_editor_tables.sql",
+        "proposedAlias": "8080_backend_V163__create_creative_video_editor_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V164__create_creative_ai_generation_jobs.sql",
+        "proposedAlias": "8080_backend_V164__create_creative_ai_generation_jobs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V165__create_creative_ai_workflows.sql",
+        "proposedAlias": "8080_backend_V165__create_creative_ai_workflows.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V166__extend_creative_ai_generation_operations.sql",
+        "proposedAlias": "8080_backend_V166__extend_creative_ai_generation_operations.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V167__harden_creative_ai_workflows_rls.sql",
+        "proposedAlias": "8080_backend_V167__harden_creative_ai_workflows_rls.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V224__create_creative_live_platforms.sql",
+        "proposedAlias": "8080_backend_V224__create_creative_live_platforms.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V225__create_creative_live_accounts.sql",
+        "proposedAlias": "8080_backend_V225__create_creative_live_accounts.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V226__create_creative_live_events.sql",
+        "proposedAlias": "8080_backend_V226__create_creative_live_events.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V227__create_creative_live_destinations.sql",
+        "proposedAlias": "8080_backend_V227__create_creative_live_destinations.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V228__create_creative_live_stream_jobs.sql",
+        "proposedAlias": "8080_backend_V228__create_creative_live_stream_jobs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V229__create_creative_live_chat_messages.sql",
+        "proposedAlias": "8080_backend_V229__create_creative_live_chat_messages.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V230__create_creative_live_metrics_snapshots.sql",
+        "proposedAlias": "8080_backend_V230__create_creative_live_metrics_snapshots.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V233__create_visitor_fingerprint_demo_snapshots.sql",
+        "proposedAlias": "8080_backend_V233__create_visitor_fingerprint_demo_snapshots.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V42__create_creative_schema.sql",
+        "proposedAlias": "8080_backend_V42__create_creative_schema.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V56__expand_creative_content_templates.sql",
+        "proposedAlias": "8080_backend_V56__expand_creative_content_templates.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V62__add_creative_write_workflow_tables.sql",
+        "proposedAlias": "8080_backend_V62__add_creative_write_workflow_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/creative/V98__add_creative_landing_page_projects.sql",
+        "proposedAlias": "8080_backend_V98__add_creative_landing_page_projects.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V133__add_crm_notes_and_tasks.sql",
+        "proposedAlias": "8080_backend_V133__add_crm_notes_and_tasks.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V134__add_crm_offer_checkout_routing.sql",
+        "proposedAlias": "8080_backend_V134__add_crm_offer_checkout_routing.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V135__add_email_sent_activity_type.sql",
+        "proposedAlias": "8080_backend_V135__add_email_sent_activity_type.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V158__add_crm_sending_domains.sql",
+        "proposedAlias": "8080_backend_V158__add_crm_sending_domains.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V159__create_email_sending_tables.sql",
+        "proposedAlias": "8080_backend_V159__create_email_sending_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V160__add_email_event_provider_identity.sql",
+        "proposedAlias": "8080_backend_V160__add_email_event_provider_identity.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V171__add_crm_pipeline_forecasting.sql",
+        "proposedAlias": "8080_backend_V171__add_crm_pipeline_forecasting.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V191__add_crm_sales_leaderboards.sql",
+        "proposedAlias": "8080_backend_V191__add_crm_sales_leaderboards.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V204__extend_crm_sales_leaderboard_visibility.sql",
+        "proposedAlias": "8080_backend_V204__extend_crm_sales_leaderboard_visibility.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V218__add_meeting_booked_activity_type.sql",
+        "proposedAlias": "8080_backend_V218__add_meeting_booked_activity_type.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V222__add_crm_document_signing_deliveries.sql",
+        "proposedAlias": "8080_backend_V222__add_crm_document_signing_deliveries.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V223__add_crm_document_signing_completions.sql",
+        "proposedAlias": "8080_backend_V223__add_crm_document_signing_completions.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V231__add_crm_customer_invoices.sql",
+        "proposedAlias": "8080_backend_V231__add_crm_customer_invoices.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V232__add_crm_ui_backed_fields.sql",
+        "proposedAlias": "8080_backend_V232__add_crm_ui_backed_fields.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V237__add_crm_search_fts_indexes.sql",
+        "proposedAlias": "8080_backend_V237__add_crm_search_fts_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V258__seed_crm_competitor_research_enrichment_provider.sql",
+        "proposedAlias": "8080_backend_V258__seed_crm_competitor_research_enrichment_provider.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V266__harden_crm_saved_view_ownership.sql",
+        "proposedAlias": "8080_backend_V266__harden_crm_saved_view_ownership.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V33__create_crm_schema.sql",
+        "proposedAlias": "8080_backend_V33__create_crm_schema.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V49__add_company_settings_points_of_contact.sql",
+        "proposedAlias": "8080_backend_V49__add_company_settings_points_of_contact.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V51__add_crm_document_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V51__add_crm_document_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V52__add_mailgun_event_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V52__add_mailgun_event_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V53__add_crm_contact_enrichment_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V53__add_crm_contact_enrichment_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V54__add_crm_property_enrichment_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V54__add_crm_property_enrichment_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V55__add_crm_company_enrichment_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V55__add_crm_company_enrichment_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V57__add_crm_form_submissions_and_company_custom_fields.sql",
+        "proposedAlias": "8080_backend_V57__add_crm_form_submissions_and_company_custom_fields.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V59__add_crm_webhook_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V59__add_crm_webhook_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V66__add_lander_pixel_tracking.sql",
+        "proposedAlias": "8080_backend_V66__add_lander_pixel_tracking.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V67__harden_lander_pixel_privacy.sql",
+        "proposedAlias": "8080_backend_V67__harden_lander_pixel_privacy.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V68__add_lander_pixel_identity_stitching.sql",
+        "proposedAlias": "8080_backend_V68__add_lander_pixel_identity_stitching.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V70__refresh_crm_airtable_metadata_from_app_schema_pack.sql",
+        "proposedAlias": "8080_backend_V70__refresh_crm_airtable_metadata_from_app_schema_pack.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V92__add_crm_automation_versions_and_runs.sql",
+        "proposedAlias": "8080_backend_V92__add_crm_automation_versions_and_runs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/crm/V94__add_company_niche_fields.sql",
+        "proposedAlias": "8080_backend_V94__add_company_niche_fields.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/experience/V253__create_experience_graph_definitions.sql",
+        "proposedAlias": "8080_backend_V253__create_experience_graph_definitions.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/experience/V254__create_experience_telemetry.sql",
+        "proposedAlias": "8080_backend_V254__create_experience_telemetry.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/experience/V255__create_experience_decisioning_reward.sql",
+        "proposedAlias": "8080_backend_V255__create_experience_decisioning_reward.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/experience/V256__create_experience_identity_consent.sql",
+        "proposedAlias": "8080_backend_V256__create_experience_identity_consent.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/experience/V257__create_site_tenant_map.sql",
+        "proposedAlias": "8080_backend_V257__create_site_tenant_map.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/finance/V30__create_finance_schema.sql",
+        "proposedAlias": "8080_backend_V30__create_finance_schema.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/finance/V38__add_finance_workflows.sql",
+        "proposedAlias": "8080_backend_V38__add_finance_workflows.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V152__create_game_economy_tables.sql",
+        "proposedAlias": "8080_backend_V152__create_game_economy_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V153__enable_rls_for_game_economy_tables.sql",
+        "proposedAlias": "8080_backend_V153__enable_rls_for_game_economy_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V154__create_game_session_persistence_tables.sql",
+        "proposedAlias": "8080_backend_V154__create_game_session_persistence_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V155__enable_rls_for_game_session_persistence_tables.sql",
+        "proposedAlias": "8080_backend_V155__enable_rls_for_game_session_persistence_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V156__create_game_asset_catalog_tables.sql",
+        "proposedAlias": "8080_backend_V156__create_game_asset_catalog_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V157__enable_rls_for_game_asset_catalog_tables.sql",
+        "proposedAlias": "8080_backend_V157__enable_rls_for_game_asset_catalog_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V162__add_game_system_org_and_manifest_function.sql",
+        "proposedAlias": "8080_backend_V162__add_game_system_org_and_manifest_function.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V270__create_game_titles_table.sql",
+        "proposedAlias": "8080_backend_V270__create_game_titles_table.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/game/V271__enable_rls_for_game_titles_table.sql",
+        "proposedAlias": "8080_backend_V271__enable_rls_for_game_titles_table.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V112__create_legal_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V112__create_legal_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V190__add_legal_operating_backbone.sql",
+        "proposedAlias": "8080_backend_V190__add_legal_operating_backbone.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V195__add_legal_contract_handoff_state.sql",
+        "proposedAlias": "8080_backend_V195__add_legal_contract_handoff_state.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V196__deepen_legal_compliance_ip_litigation.sql",
+        "proposedAlias": "8080_backend_V196__deepen_legal_compliance_ip_litigation.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V197__add_legal_access_policy_fields.sql",
+        "proposedAlias": "8080_backend_V197__add_legal_access_policy_fields.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V198__add_legal_litigation_child_records.sql",
+        "proposedAlias": "8080_backend_V198__add_legal_litigation_child_records.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V203__add_legal_operations_records.sql",
+        "proposedAlias": "8080_backend_V203__add_legal_operations_records.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V205__add_legal_contract_edit_collections.sql",
+        "proposedAlias": "8080_backend_V205__add_legal_contract_edit_collections.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/legal/V243__add_legal_search_fts_indexes.sql",
+        "proposedAlias": "8080_backend_V243__add_legal_search_fts_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V109__add_auth_public_throttle_buckets.sql",
+        "proposedAlias": "8080_backend_V109__add_auth_public_throttle_buckets.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V129__add_recurring_billing_subscriptions.sql",
+        "proposedAlias": "8080_backend_V129__add_recurring_billing_subscriptions.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V15__allow_square_orders.sql",
+        "proposedAlias": "8080_backend_V15__allow_square_orders.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V16__allow_authorizenet_orders.sql",
+        "proposedAlias": "8080_backend_V16__allow_authorizenet_orders.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V173__add_agency_account_hierarchy.sql",
+        "proposedAlias": "8080_backend_V173__add_agency_account_hierarchy.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V174__exempt_agency_tables_from_rls.sql",
+        "proposedAlias": "8080_backend_V174__exempt_agency_tables_from_rls.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V177__add_agency_invites.sql",
+        "proposedAlias": "8080_backend_V177__add_agency_invites.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V17__allow_sezzle_orders.sql",
+        "proposedAlias": "8080_backend_V17__allow_sezzle_orders.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V18__allow_paddle_orders.sql",
+        "proposedAlias": "8080_backend_V18__allow_paddle_orders.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V1__initial_auth_schema.sql",
+        "proposedAlias": "8080_backend_V1__initial_auth_schema.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V20__extend_profile_for_settings.sql",
+        "proposedAlias": "8080_backend_V20__extend_profile_for_settings.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V21__add_user_preferences.sql",
+        "proposedAlias": "8080_backend_V21__add_user_preferences.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V22__add_company_settings.sql",
+        "proposedAlias": "8080_backend_V22__add_company_settings.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V239__add_stripe_connect_merchant_orders.sql",
+        "proposedAlias": "8080_backend_V239__add_stripe_connect_merchant_orders.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V23__add_organization_workspace_access.sql",
+        "proposedAlias": "8080_backend_V23__add_organization_workspace_access.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V24__scope_company_settings_to_organizations.sql",
+        "proposedAlias": "8080_backend_V24__scope_company_settings_to_organizations.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V25__add_organization_admin_and_invites.sql",
+        "proposedAlias": "8080_backend_V25__add_organization_admin_and_invites.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V264__align_canonical_rbac_membership_grants.sql",
+        "proposedAlias": "8080_backend_V264__align_canonical_rbac_membership_grants.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V27__add_session_security_metadata.sql",
+        "proposedAlias": "8080_backend_V27__add_session_security_metadata.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V28__add_login_challenges.sql",
+        "proposedAlias": "8080_backend_V28__add_login_challenges.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V29__add_organization_billing_settings.sql",
+        "proposedAlias": "8080_backend_V29__add_organization_billing_settings.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V2__create_orders_table.sql",
+        "proposedAlias": "8080_backend_V2__create_orders_table.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V31__add_organization_billing_invoices.sql",
+        "proposedAlias": "8080_backend_V31__add_organization_billing_invoices.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V32__add_billing_provider_enrichment.sql",
+        "proposedAlias": "8080_backend_V32__add_billing_provider_enrichment.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V35__add_profile_onboarding_status.sql",
+        "proposedAlias": "8080_backend_V35__add_profile_onboarding_status.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V36__add_profile_onboarding_workspace.sql",
+        "proposedAlias": "8080_backend_V36__add_profile_onboarding_workspace.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V37__add_profile_onboarding_activity_log.sql",
+        "proposedAlias": "8080_backend_V37__add_profile_onboarding_activity_log.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V41__harden_auth_login_attempts.sql",
+        "proposedAlias": "8080_backend_V41__harden_auth_login_attempts.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V45__create_password_reset_tokens.sql",
+        "proposedAlias": "8080_backend_V45__create_password_reset_tokens.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V46__tokenize_organization_invites.sql",
+        "proposedAlias": "8080_backend_V46__tokenize_organization_invites.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V48__add_organization_admin_compliance_programs.sql",
+        "proposedAlias": "8080_backend_V48__add_organization_admin_compliance_programs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V50__add_company_settings_operating_mode.sql",
+        "proposedAlias": "8080_backend_V50__add_company_settings_operating_mode.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V60__add_google_calendar_oauth_state_context.sql",
+        "proposedAlias": "8080_backend_V60__add_google_calendar_oauth_state_context.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V64__add_company_settings_release_and_cohort.sql",
+        "proposedAlias": "8080_backend_V64__add_company_settings_release_and_cohort.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V65__add_session_device_location_metadata.sql",
+        "proposedAlias": "8080_backend_V65__add_session_device_location_metadata.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V83__add_user_mfa_settings.sql",
+        "proposedAlias": "8080_backend_V83__add_user_mfa_settings.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V90__backfill_user_access_memberships.sql",
+        "proposedAlias": "8080_backend_V90__backfill_user_access_memberships.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V91__apply_approved_rbac_policy_changes.sql",
+        "proposedAlias": "8080_backend_V91__apply_approved_rbac_policy_changes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/platform/V93__add_front_end_preview_drafts.sql",
+        "proposedAlias": "8080_backend_V93__add_front_end_preview_drafts.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V105__add_personal_airtable_tasks_compatibility.sql",
+        "proposedAlias": "8080_backend_V105__add_personal_airtable_tasks_compatibility.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V110__add_project_scrolls_approval_reviews.sql",
+        "proposedAlias": "8080_backend_V110__add_project_scrolls_approval_reviews.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V131__create_project_management_agent_runs.sql",
+        "proposedAlias": "8080_backend_V131__create_project_management_agent_runs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V132__create_project_workflow_builder.sql",
+        "proposedAlias": "8080_backend_V132__create_project_workflow_builder.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V137__create_project_management_rbac.sql",
+        "proposedAlias": "8080_backend_V137__create_project_management_rbac.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V138__add_project_management_custom_fields.sql",
+        "proposedAlias": "8080_backend_V138__add_project_management_custom_fields.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V139__add_project_management_sprints.sql",
+        "proposedAlias": "8080_backend_V139__add_project_management_sprints.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V140__add_project_management_attachments_and_hierarchy.sql",
+        "proposedAlias": "8080_backend_V140__add_project_management_attachments_and_hierarchy.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V141__enable_rls_for_project_and_outreach_tables.sql",
+        "proposedAlias": "8080_backend_V141__enable_rls_for_project_and_outreach_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V168__create_project_collaboration_tables.sql",
+        "proposedAlias": "8080_backend_V168__create_project_collaboration_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V170__add_project_management_notifications.sql",
+        "proposedAlias": "8080_backend_V170__add_project_management_notifications.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V175__add_project_management_recurring_tasks_and_templates.sql",
+        "proposedAlias": "8080_backend_V175__add_project_management_recurring_tasks_and_templates.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V176__add_project_management_saved_views.sql",
+        "proposedAlias": "8080_backend_V176__add_project_management_saved_views.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V178__add_project_attachment_removed_notification_event.sql",
+        "proposedAlias": "8080_backend_V178__add_project_attachment_removed_notification_event.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V185__add_project_management_attachment_asset_metadata.sql",
+        "proposedAlias": "8080_backend_V185__add_project_management_attachment_asset_metadata.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V186__harden_project_management_recurring_template_rls.sql",
+        "proposedAlias": "8080_backend_V186__harden_project_management_recurring_template_rls.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V238__add_project_management_search_fts_indexes.sql",
+        "proposedAlias": "8080_backend_V238__add_project_management_search_fts_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V268__add_pm_reporting_and_hiring_intake.sql",
+        "proposedAlias": "8080_backend_V268__add_pm_reporting_and_hiring_intake.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V26__add_projects_state.sql",
+        "proposedAlias": "8080_backend_V26__add_projects_state.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V273__add_project_management_project_members.sql",
+        "proposedAlias": "8080_backend_V273__add_project_management_project_members.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V43__scope_projects_state_by_workspace.sql",
+        "proposedAlias": "8080_backend_V43__scope_projects_state_by_workspace.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V44__backfill_projects_state_workspace_scope.sql",
+        "proposedAlias": "8080_backend_V44__backfill_projects_state_workspace_scope.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/project-management/V96__create_project_management_entities.sql",
+        "proposedAlias": "8080_backend_V96__create_project_management_entities.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V111__add_asset_storage_records.sql",
+        "proposedAlias": "8080_backend_V111__add_asset_storage_records.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V121__add_rls_policy_baseline.sql",
+        "proposedAlias": "8080_backend_V121__add_rls_policy_baseline.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V124__add_outreach_action_queue_runtime.sql",
+        "proposedAlias": "8080_backend_V124__add_outreach_action_queue_runtime.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V125__add_crm_creative_fk_indexes.sql",
+        "proposedAlias": "8080_backend_V125__add_crm_creative_fk_indexes.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V127__add_workflow_command_outbox_relayed_at.sql",
+        "proposedAlias": "8080_backend_V127__add_workflow_command_outbox_relayed_at.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V151__add_high_value_table_comments.sql",
+        "proposedAlias": "8080_backend_V151__add_high_value_table_comments.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V259__harden_current_tenant_table_rls.sql",
+        "proposedAlias": "8080_backend_V259__harden_current_tenant_table_rls.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V260__index_priority_foreign_key_paths.sql",
+        "proposedAlias": "8080_backend_V260__index_priority_foreign_key_paths.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V261__protect_priority_audit_trails.sql",
+        "proposedAlias": "8080_backend_V261__protect_priority_audit_trails.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V262__protect_remaining_insert_only_audit_trails.sql",
+        "proposedAlias": "8080_backend_V262__protect_remaining_insert_only_audit_trails.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V263__protect_creative_and_inbox_audit_trails.sql",
+        "proposedAlias": "8080_backend_V263__protect_creative_and_inbox_audit_trails.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V265__index_memory_event_retention.sql",
+        "proposedAlias": "8080_backend_V265__index_memory_event_retention.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V39__add_workflow_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V39__add_workflow_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V3__create_airtable_cache_table.sql",
+        "proposedAlias": "8080_backend_V3__create_airtable_cache_table.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V40__create_airtable_full_schema.sql",
+        "proposedAlias": "8080_backend_V40__create_airtable_full_schema.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V61__add_platform_event_log.sql",
+        "proposedAlias": "8080_backend_V61__add_platform_event_log.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V63__add_memory_runtime_tables.sql",
+        "proposedAlias": "8080_backend_V63__add_memory_runtime_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V6__create_google_calendar_connections.sql",
+        "proposedAlias": "8080_backend_V6__create_google_calendar_connections.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V71__promote_reserved_admin_users.sql",
+        "proposedAlias": "8080_backend_V71__promote_reserved_admin_users.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V72__add_platform_event_log_security_dashboard_index.sql",
+        "proposedAlias": "8080_backend_V72__add_platform_event_log_security_dashboard_index.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V73__add_company_custom_domains.sql",
+        "proposedAlias": "8080_backend_V73__add_company_custom_domains.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V74__add_google_calendar_source_context.sql",
+        "proposedAlias": "8080_backend_V74__add_google_calendar_source_context.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V75__add_scheduled_job_runs.sql",
+        "proposedAlias": "8080_backend_V75__add_scheduled_job_runs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V78__add_service_runs.sql",
+        "proposedAlias": "8080_backend_V78__add_service_runs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V79__add_service_artifacts.sql",
+        "proposedAlias": "8080_backend_V79__add_service_artifacts.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V80__add_service_artifact_external_storage.sql",
+        "proposedAlias": "8080_backend_V80__add_service_artifact_external_storage.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V81__add_integration_provider_freshness_cursors.sql",
+        "proposedAlias": "8080_backend_V81__add_integration_provider_freshness_cursors.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V82__add_ops_dead_letter_summary_snapshots.sql",
+        "proposedAlias": "8080_backend_V82__add_ops_dead_letter_summary_snapshots.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V84__share_google_calendar_org_team_connections.sql",
+        "proposedAlias": "8080_backend_V84__share_google_calendar_org_team_connections.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/shared/V8__expand_airtable_cache_for_renamed_tables.sql",
+        "proposedAlias": "8080_backend_V8__expand_airtable_cache_for_renamed_tables.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/telephony/V142__create_telephony_sip_edge_beta.sql",
+        "proposedAlias": "8080_backend_V142__create_telephony_sip_edge_beta.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/telephony/V143__add_telephony_call_activity_types.sql",
+        "proposedAlias": "8080_backend_V143__add_telephony_call_activity_types.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/telephony/V144__extend_telephony_production_readiness.sql",
+        "proposedAlias": "8080_backend_V144__extend_telephony_production_readiness.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/telephony/V150__enable_rls_for_telephony_destination_blocklist.sql",
+        "proposedAlias": "8080_backend_V150__enable_rls_for_telephony_destination_blocklist.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      },
+      {
+        "path": "services/chat/chat-gateway/src/main/resources/db/migration/telephony/V58__add_twilio_call_logs.sql",
+        "proposedAlias": "8080_backend_V58__add_twilio_call_logs.sql",
+        "reason": "Applied Flyway migration filenames are migration history; keep file path stable and use catalog aliases."
+      }
+    ],
+    "bootstrapOnlyFiles": [
+      {
+        "path": "apps/app-shell-app/db/postgres/init/3000_shell_001_cloudflare_dns.sql",
+        "reason": "Compose-mounted docker-entrypoint init SQL; rename only with compose/docs/script updates."
+      },
+      {
+        "path": "apps/finance-app/db/airtable-raw-postgres/3004_finance_000_create_database.sql",
+        "reason": "Database creation SQL is bootstrap-only and must stay excluded from ordinary schema-pack concatenation."
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/finance/airtable-raw/3004_finance_000_create_database.sql",
+        "reason": "Database creation SQL is bootstrap-only and must stay excluded from ordinary schema-pack concatenation."
+      },
+      {
+        "path": "services/finance/db/personal-db/db/postgres-schema/5433_personal-db_000_create_database.sql",
+        "reason": "Database creation SQL is bootstrap-only and must stay excluded from ordinary schema-pack concatenation."
+      }
+    ],
+    "reviewResourceReferenceFiles": [
+      {
+        "path": "apps/product-app/scripts/golden-scenario-inventory.sql",
+        "reason": "Golden-scenario SQL is a script-loaded fixture; verify loader references before renaming."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/seed/finance-card-program-seed.sql",
+        "reason": "Backend resource seed SQL may be loaded by classpath/resource name; verify references before renaming."
+      },
+      {
+        "path": "services/App-Shell/app-shell/src/main/resources/db/app-shell/seed/tech-runtime-seed.sql",
+        "reason": "Backend resource seed SQL may be loaded by classpath/resource name; verify references before renaming."
+      },
+      {
+        "path": "services/App-Shell/model-management/generated-airtable/intake/appbase123-tblcontacts123-viwgrid123/sql/000_airtable_source.sql",
+        "reason": "Generated Airtable intake SQL is keyed by external source identity; regenerate through model-management tooling instead of hand-renaming."
+      },
+      {
+        "path": "services/App-Shell/model-management/generated-airtable/intake/appbase123-tblcontacts123-viwgrid123/sql/010_airtable_schema.sql",
+        "reason": "Generated Airtable intake SQL is keyed by external source identity; regenerate through model-management tooling instead of hand-renaming."
+      }
+    ]
+  },
+  "packOrder": {
+    "packs": [
+      {
+        "path": "apps/app-shell-app/schema_shell/postgres/3000_shell_999_platform-schema-pack.sql",
+        "markerCount": 6
+      },
+      {
+        "path": "apps/app-shell-app/src/sandbox/schema_sandbox/postgres/3000_sandbox_999_sandbox-schema-pack.sql",
+        "markerCount": 2
+      },
+      {
+        "path": "apps/chat-app/db/chat-messaging/3001_chat_inbox-os-schema-pack.sql",
+        "markerCount": 14
+      },
+      {
+        "path": "apps/chat-app/db/postgres-schema/3001_chat_999_chat-app-schema-pack.sql",
+        "markerCount": 15
+      },
+      {
+        "path": "apps/chat-app/db/postgres-schema/3001_chat_inbox-os-schema-pack.sql",
+        "markerCount": 12
+      },
+      {
+        "path": "apps/creative-app/db/postgres-schema/3005_creative_999_creative-schema-pack.sql",
+        "markerCount": 5
+      },
+      {
+        "path": "apps/crm-app/db/postgres-schema/3002_crm_999_crm-schema-pack.sql",
+        "markerCount": 10
+      },
+      {
+        "path": "apps/customer-success-app/schema_customer-success/postgres/3007_success_999_customer-success-schema-pack.sql",
+        "markerCount": 2
+      },
+      {
+        "path": "apps/finance-app/db/airtable-raw-postgres/3004_finance_999_finance-airtable-raw-pack.sql",
+        "markerCount": 3
+      },
+      {
+        "path": "apps/finance-app/db/postgres-schema/3004_finance_999_finance-schema-pack.sql",
+        "markerCount": 16
+      },
+      {
+        "path": "apps/legal-app/schema_legal/postgres/3008_legal_999_legal-schema-pack.sql",
+        "markerCount": 3
+      },
+      {
+        "path": "apps/product-app/schema_product/postgres/3006_product_999_product-schema-pack.sql",
+        "markerCount": 3
+      },
+      {
+        "path": "apps/project-management-app/db/postgres-schema/3003_projects_999_project-management-schema-pack.sql",
+        "markerCount": 11
+      },
+      {
+        "path": "apps/tech-app/db/schema_tech/postgres/3009_tech_999_tech-schema-pack.sql",
+        "markerCount": 2
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/chat/postgres/3001_chat_999_chat-app-schema-pack.sql",
+        "markerCount": 15
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/chat/postgres/3001_chat_inbox-os-schema-pack.sql",
+        "markerCount": 12
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/creative/postgres/3005_creative_999_creative-schema-pack.sql",
+        "markerCount": 5
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/crm/postgres/3002_crm_999_crm-schema-pack.sql",
+        "markerCount": 10
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/finance/airtable-raw/3004_finance_999_finance-airtable-raw-pack.sql",
+        "markerCount": 3
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/finance/postgres/3004_finance_999_finance-schema-pack.sql",
+        "markerCount": 16
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/platform/postgres/3000_shell_999_platform-schema-pack.sql",
+        "markerCount": 6
+      },
+      {
+        "path": "libraries/artifacts/schema-packs/projects/postgres-transition/3003_projects_999_project-management-schema-pack.sql",
+        "markerCount": 11
+      },
+      {
+        "path": "services/finance/db/personal-db/db/postgres-schema/5433_personal-db_999_personal-schema-pack.sql",
+        "markerCount": 3
+      }
+    ],
+    "markerCount": 185,
+    "skippedMarkerCount": 0,
+    "failures": []
+  },
+  "failures": [],
+  "ok": true
+}

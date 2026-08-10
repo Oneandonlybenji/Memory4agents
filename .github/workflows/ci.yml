@@ -1,0 +1,614 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - development
+    # Release-manifest-only commits (the train's "[record]" + reconcile rollbacks)
+    # carry no buildable change, so they skip CI — and therefore the release train.
+    paths-ignore:
+      - "launch/env/releases/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUN_VERSION: "1.3.14"
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
+jobs:
+  pr-validate:
+    name: Changed Lint, Typecheck, Build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun workspace
+        uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+            .turbo/cache
+            apps/*/.next/cache
+            services/App-Shell/model-management/webApp/.next/cache
+          cache-key: ${{ runner.os }}-bun-turbo-next-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json', 'turbo.json', 'apps/**/package.json', 'services/**/package.json', 'libraries/**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-turbo-next-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-bun-turbo-next-
+
+      - name: Setup Java
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Git hygiene after install
+        run: bun run repo:run quality:git:clean
+
+      - name: Script surface checks
+        run: bun run repo:run quality:scripts:check
+
+      - name: Database migration source guard
+        run: bun run repo:run db:migrations:source-check
+
+      - name: Data-model authority and storage guard
+        run: bun run data-model:pr-check
+
+      - name: SQL filename and ownership drift guards
+        run: |
+          bun run repo:run db:sql:naming-guard
+          bun run repo:run db:sql:ownership-guard
+
+      - name: Applied migration edit guard
+        run: bun run db:migrations:applied-edit-check -- --base "${{ github.event.pull_request.base.sha }}"
+
+      - name: GitHub Actions workflow lint
+        run: bun run repo:run quality:github-actions
+
+      - name: GitHub Actions required-check manifest
+        run: bun run repo:run quality:github-actions:required-checks
+
+      - name: GitHub Actions script-command drift
+        run: bun run repo:run quality:github-actions:scripts
+
+      - name: Source-text test ratchet
+        run: bun run repo:run quality:source-text-tests
+
+      - name: Env generated contracts are current
+        run: bun run repo:run env:generate:check
+
+      - name: Form artifacts are current
+        run: bun run forms:check
+
+      - name: Env contract validation
+        run: bun run repo:run env:check
+
+      - name: Env contract tests
+        run: bun run test:env
+
+      - name: Secret hygiene
+        run: bun run security:secrets
+
+      - name: Repository structure
+        run: |
+          bun run repo:run check:repo-structure
+          bun run check:app-loaders
+
+      - name: Boundary policy gates
+        run: |
+          bun run quality:boundaries
+          bun run quality:postgres-only-app-data
+          bun run quality:repo-metadata
+          node scripts/quality/check-app-service-boundaries.mjs --fail-on-violations
+          bun run repo:run quality:backend-boundaries
+          bun run repo:run quality:shell
+
+      - name: Anti-bloat guards
+        run: |
+          bun run repo:run check:large-files
+          bun run check:no-foreign-artifacts
+          bun run check:handrolled-buttons
+
+      - name: Design token debt gate
+        run: bun run repo:run quality:design-tokens
+
+      - name: Design system contracts
+        run: |
+          bun run design-system:intake
+          bun run --cwd design_system/three-system --no-install check:catalog
+          bun --no-install --cwd design_system/base run check:css-layout
+          bun --no-install --cwd design_system/base run check:intake
+          bun --no-install --cwd libraries/platform/ui run check-types
+          bun --no-install --cwd libraries/platform/ui run test
+
+      - name: Mirrored component drift gate
+        run: bun run check:ui-drift
+
+      - name: App component checklist gate
+        run: bun --no-install --cwd design_system/tokens/JSON generate:app-component-checklists -- --check
+      - name: App style-contract gate
+        run: bun run quality:app-style-contracts
+
+      - name: Vendored design token drift gate
+        run: |
+          bun --no-install --cwd design_system/base run check:css-layout
+          bun --no-install --cwd design_system/base run motion:sites:check
+          bun run tools:tokens:check
+          bun --no-install --cwd design_system/base run tokens:sites:check
+
+      - name: Changed build checks
+        run: bun run repo:run changed:build --base "${{ github.event.pull_request.base.sha }}"
+
+      - name: Changed unit tests
+        run: bun run changed:test -- --base "${{ github.event.pull_request.base.sha }}"
+
+      - name: Standalone package tests
+        run: bun run test:standalone
+
+      - name: Forms schema coverage threshold
+        run: bun run test:coverage:forms-schema
+
+      - name: Full lint
+        run: bun run lint
+
+      - name: Format check
+        run: bun run format:check
+
+      - name: Full typecheck
+        run: bun run check-types
+
+      - name: Backend contract tests
+        run: bun run test:backend:contract
+
+      - name: Git hygiene after build checks
+        run: bun run repo:run quality:git:clean
+
+      - name: PR validation summary
+        run: |
+          {
+            echo "### PR validation"
+            echo "- Workflow lint: \`bun run repo:run quality:github-actions\`"
+            echo "- Changed build base: \`${{ github.event.pull_request.base.sha }}\`"
+            echo "- Build task: \`bun run repo:run changed:build --base ${{ github.event.pull_request.base.sha }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  pr-smoke:
+    name: PR Smoke Tests
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun workspace
+        uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+            .turbo/cache
+            apps/*/.next/cache
+            services/App-Shell/model-management/webApp/.next/cache
+          cache-key: ${{ runner.os }}-bun-turbo-next-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json', 'turbo.json', 'apps/**/package.json', 'services/**/package.json', 'libraries/**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-turbo-next-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-bun-turbo-next-
+
+      - name: Git hygiene after install
+        run: bun run repo:run quality:git:clean
+
+      - name: Script surface checks
+        run: bun run repo:run quality:scripts:check
+
+      - name: Database migration source guard
+        run: bun run repo:run db:migrations:source-check
+
+      - name: SQL filename and ownership drift guards
+        run: |
+          bun run repo:run db:sql:naming-guard
+          bun run repo:run db:sql:ownership-guard
+
+      - name: GitHub Actions workflow lint
+        run: bun run repo:run quality:github-actions
+
+      - name: GitHub Actions required-check manifest
+        run: bun run repo:run quality:github-actions:required-checks
+
+      - name: GitHub Actions script-command drift
+        run: bun run repo:run quality:github-actions:scripts
+
+      - name: Frontend route smoke
+        run: bun run repo:run quality:routes:smoke
+
+      - name: Install Playwright Chromium
+        run: bun run repo:run test:e2e:install
+
+      - name: Playwright offline smoke
+        run: bun run repo:run test:e2e:offline -- --reporter=line
+
+      - name: Git hygiene after smoke
+        run: bun run repo:run quality:git:clean
+
+      - name: PR smoke summary
+        run: |
+          {
+            echo "### PR smoke"
+            echo "- Workflow lint: \`bun run repo:run quality:github-actions\`"
+            echo "- Route smoke: \`bun run repo:run quality:routes:smoke\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  main-validate:
+    name: Main Lint, Typecheck, Build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      attestations: write
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun workspace
+        uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+            .turbo/cache
+            apps/*/.next/cache
+            services/App-Shell/model-management/webApp/.next/cache
+          cache-key: ${{ runner.os }}-bun-turbo-next-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json', 'turbo.json', 'apps/**/package.json', 'services/**/package.json', 'libraries/**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-turbo-next-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-bun-turbo-next-
+
+      - name: Setup Java
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Git hygiene after install
+        run: bun run repo:run quality:git:clean
+
+      - name: Script surface checks
+        run: bun run repo:run quality:scripts:check
+
+      - name: Database migration source guard
+        run: bun run repo:run db:migrations:source-check
+
+      - name: SQL filename and ownership drift guards
+        run: |
+          bun run repo:run db:sql:naming-guard
+          bun run repo:run db:sql:ownership-guard
+
+      - name: Applied migration edit guard
+        run: bun run db:migrations:applied-edit-check -- --base "HEAD~1"
+
+      - name: GitHub Actions workflow lint
+        run: bun run repo:run quality:github-actions
+
+      - name: GitHub Actions required-check manifest
+        run: bun run repo:run quality:github-actions:required-checks
+
+      - name: GitHub Actions script-command drift
+        run: bun run repo:run quality:github-actions:scripts
+
+      - name: Repository structure
+        run: |
+          bun run repo:run check:repo-structure
+          bun run check:app-loaders
+
+      - name: Boundary policy gates
+        run: |
+          bun run quality:boundaries
+          bun run quality:postgres-only-app-data
+          bun run quality:repo-metadata
+          node scripts/quality/check-app-service-boundaries.mjs --fail-on-violations
+          bun run repo:run quality:backend-boundaries
+          bun run repo:run quality:shell
+
+      - name: Env generated contracts are current
+        run: bun run repo:run env:generate:check
+
+      - name: Form artifacts are current
+        run: bun run forms:check
+
+      - name: Env contract validation
+        run: bun run repo:run env:check
+
+      - name: Env contract tests
+        run: bun run test:env
+
+      - name: Secret hygiene
+        run: bun run security:secrets
+
+      - name: Anti-bloat guards
+        run: |
+          bun run repo:run check:large-files
+          bun run check:no-foreign-artifacts
+          bun run check:handrolled-buttons
+
+      - name: Design system contracts
+        run: |
+          bun run design-system:intake
+          bun run --cwd design_system/three-system --no-install check:catalog
+          bun --no-install --cwd design_system/base run check:css-layout
+          bun --no-install --cwd design_system/base run check:intake
+          bun --no-install --cwd libraries/platform/ui run check-types
+          bun --no-install --cwd libraries/platform/ui run test
+
+      - name: App component checklist gate
+        run: bun --no-install --cwd design_system/tokens/JSON generate:app-component-checklists -- --check
+      - name: App style-contract gate
+        run: bun run quality:app-style-contracts
+
+      - name: Vendored design token drift gate
+        run: |
+          bun --no-install --cwd design_system/base run check:css-layout
+          bun --no-install --cwd design_system/base run motion:sites:check
+          bun run tools:tokens:check
+          bun --no-install --cwd design_system/base run tokens:sites:check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Format check
+        run: bun run format:check
+
+      - name: Typecheck
+        run: bun run check-types
+
+      - name: Unit tests
+        run: bun run test
+
+      - name: Standalone package tests
+        run: bun run test:standalone
+
+      - name: Forms schema coverage threshold
+        run: bun run test:coverage:forms-schema
+
+      - name: Smoke tests
+        run: bun run repo:run quality:routes:smoke
+
+      - name: Release build
+        run: bun run build -- --env release --scope profile:production
+
+      - name: Backend contract tests
+        run: bun run test:backend:contract
+
+      - name: Git hygiene after build
+        run: bun run repo:run quality:git:clean
+
+      - name: Package release bundle
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        run: |
+          tar \
+            --exclude=.git \
+            --exclude=node_modules \
+            --exclude=.turbo \
+            --exclude=.next/cache \
+            -czf /tmp/wa-aas-release-bundle.tar.gz .
+
+      - name: Write release provenance
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        run: |
+          node <<'NODE'
+          const { spawnSync } = require("node:child_process");
+          const { writeFileSync } = require("node:fs");
+
+          function version(command, args) {
+            const result = spawnSync(command, args, { encoding: "utf8" });
+            return (result.stdout || result.stderr || "").trim().split(/\r?\n/)[0] || "unavailable";
+          }
+
+          const provenance = {
+            artifact: "wa-aas-release-bundle",
+            sourceSha: process.env.GITHUB_SHA,
+            sourceRef: process.env.GITHUB_REF,
+            sourceRefName: process.env.GITHUB_REF_NAME,
+            workflow: process.env.GITHUB_WORKFLOW,
+            workflowRunId: process.env.GITHUB_RUN_ID,
+            workflowRunAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            eventName: process.env.GITHUB_EVENT_NAME,
+            actor: process.env.GITHUB_ACTOR,
+            buildCommand: "bun run build -- --env release --scope profile:production",
+            buildEnvironment: "release",
+            buildProfile: "profile:production",
+            generatedAt: new Date().toISOString(),
+            toolVersions: {
+              bun: version("bun", ["--version"]),
+              node: version("node", ["--version"]),
+              java: version("java", ["-version"]),
+            },
+          };
+
+          writeFileSync("/tmp/wa-aas-release-provenance.json", `${JSON.stringify(provenance, null, 2)}\n`);
+          NODE
+
+      - name: Generate release SBOM
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        run: bun run security:sbom --out=/tmp/wa-aas-release-sbom.spdx.json
+
+      - name: Install Cosign
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        uses: sigstore/cosign-installer@v3.9.2
+
+      - name: Sign release SBOM
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        env:
+          COSIGN_EXPERIMENTAL: "true"
+        run: |
+          cosign sign-blob --yes \
+            --bundle /tmp/wa-aas-release-sbom.spdx.json.bundle \
+            --output-signature /tmp/wa-aas-release-sbom.spdx.json.sig \
+            /tmp/wa-aas-release-sbom.spdx.json
+
+      - name: Upload release bundle
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: wa-aas-release-bundle
+          path: |
+            /tmp/wa-aas-release-bundle.tar.gz
+            /tmp/wa-aas-release-provenance.json
+            /tmp/wa-aas-release-sbom.spdx.json
+            /tmp/wa-aas-release-sbom.spdx.json.bundle
+            /tmp/wa-aas-release-sbom.spdx.json.sig
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+      - name: Attest release bundle
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-path: /tmp/wa-aas-release-bundle.tar.gz
+
+      - name: Attest release SBOM
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-path: /tmp/wa-aas-release-sbom.spdx.json
+
+      - name: Release summary
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+        run: |
+          {
+            echo "### Release artifact"
+            echo "- Artifact: \`wa-aas-release-bundle\`"
+            echo "- Workflow run id: \`${GITHUB_RUN_ID}\`"
+            echo "- Source ref: \`${GITHUB_REF}\`"
+            echo "- Source SHA: \`${GITHUB_SHA}\`"
+            echo "- Build command: \`bun run build -- --env release --scope profile:production\`"
+            echo "- Attestation subject: \`/tmp/wa-aas-release-bundle.tar.gz\`"
+            echo "- Signed SBOM: \`/tmp/wa-aas-release-sbom.spdx.json\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Repo index / mirror staleness gates (snapshot-hardening B4). Runs on both PRs
+  # and pushes so a stale committed index/mirror can't reach main undetected.
+  # Only gates that (a) pass on a clean tree AND (b) compare against git-TRACKED
+  # artifacts (present in a fresh checkout) are blocking. Report-only and
+  # gitignored-compare-target gates are documented inline, not faked as enforcing.
+  repo-indexes:
+    name: Repo Indexes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun workspace
+        uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+            .turbo/cache
+          cache-key: ${{ runner.os }}-bun-turbo-next-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json', 'turbo.json', 'apps/**/package.json', 'services/**/package.json', 'libraries/**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-turbo-next-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-bun-turbo-next-
+
+      # NOTE on schema-pack mirror integrity: NOT wired here. It is already
+      # enforced (PR-gated) by `data-model:pr-check` → check-schema-pack-drift.mjs
+      # in the pr-validate job, which regenerates each pack from source and
+      # byte-compares the committed primary AND its libraries/artifacts mirror —
+      # a strictly stronger check than a committed-vs-committed byte diff. The one
+      # mirror it previously missed (projects/postgres-transition) was added to
+      # that check's `projects` target in the same change.
+
+      # Enforcing gate: leadcarvan's committed icon-index.generated.ts must match
+      # its source. No CI job builds sites/**, so a stale index could otherwise
+      # reach main. The compare target is git-tracked; fast; blocking.
+      - name: Standalone site asset index (leadcarvan)
+        run: bun run --cwd sites/leadcarvan assets:check
+
+      # Enforcing gate (added 2026-08-03): the committed token index must match
+      # public/tokens.css. Same shape and rationale as assets:check above — the
+      # /backgrounds, /charts and /fonts reference pages render from this file,
+      # so a stale index means those pages document a token layer the site no
+      # longer has. Compare target is git-tracked; fast; blocking.
+      - name: Standalone site token index (leadcarvan)
+        run: bun run --cwd sites/leadcarvan tokens:check
+
+      # Enforcing gate (added 2026-08-02): leadcarvan's own test suite. sites/**
+      # is NOT in the root `workspaces` glob, so `bun run test` (turbo) and
+      # `test:changed` never reach it — until this step, all 19 `src/*.test.ts`
+      # files were manual-only and nothing executed them. That matters most for
+      # the design-reference parity tests (src/reference-parity.test.ts), whose
+      # entire job is to fail when a reference page drifts from the CSS it
+      # documents; unexecuted, they assert nothing.
+      #
+      # Source-only (no build, no dist/): the suite reads src/** and public/**
+      # and the two drift guards that need a real build self-skip when dist/ is
+      # absent or empty, which is what a fresh checkout looks like. Runs in ~2s.
+      #
+      # CAVEAT — coverage is currently partial by construction: a large part of
+      # sites/leadcarvan/src is not committed yet (untracked on the working
+      # branch), so a fresh checkout sees only the tracked subset and this gate
+      # only covers those. It grows to full strength as that work lands; it does
+      # not silently pass on files it cannot see, because absent files are also
+      # absent from the sets the guards compare.
+      - name: Standalone site tests (leadcarvan)
+        run: bun run --cwd sites/leadcarvan test
+
+      # Advisory (report-only today): `index:check` without --strict never exits
+      # non-zero — it rates .agents/ index link integrity and prints a report. It
+      # is wired for visibility; the enforcing `--strict` variant is intentionally
+      # NOT wired because it would fail in a fresh checkout (the .agents/reports
+      # and .agents/Scrolls lanes it links into are gitignored and absent in CI).
+      - name: Agents index accuracy (report)
+        run: bun run index:check
+
+      # Advisory (report-only today): `strategy:verify` without --strict is a
+      # structural/parse gate (hard-fails only on malformed strategy docs). The
+      # enforcing `strategy:verify:strict` is NOT wired: it currently exits 1 on
+      # 11 red checklists on the tree, so wiring it blocking would red the job.
+      - name: Strategy index verify (report)
+        run: bun run strategy:verify
+
+      # Non-blocking: `events:index:check` compares against a gitignored CSV
+      # (.agents/reports/data-exports/pixel-and-event-instrumentation-index-*.csv)
+      # that is absent from a fresh CI checkout, so it always reports drift here
+      # until that CSV is committed/force-tracked. It also currently flags 1
+      # uncataloged send on the tree. Kept visible via continue-on-error; promote
+      # to blocking once its compare target is committed and the tree is clean.
+      - name: Platform event inventory (advisory)
+        run: bun run events:index:check
+        continue-on-error: true
+
+      # GAP — NOT wired: `route:index:check` (bun run route:index:check) is left
+      # out of pre-merge CI on purpose. It (1) rebuilds changed standalone sites
+      # (astro/bun builds, multi-minute) and (2) diffs its regenerated indexes
+      # against committed outputs that live under gitignored lanes
+      # (.agents/reports/data-exports/**, .agents/Scrolls/indexes/**), which are
+      # absent in a fresh checkout — so it would both be too heavy for pre-merge
+      # and always report false drift. It belongs in a nightly workflow that first
+      # regenerates those artifacts (or after they are force-tracked). Tracked as
+      # a follow-up; see the snapshot-hardening B4 report.

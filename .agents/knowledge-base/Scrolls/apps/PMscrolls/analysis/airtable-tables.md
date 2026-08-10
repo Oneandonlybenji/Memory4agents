@@ -1,0 +1,1805 @@
+# Projects Airtable Tables And Fields
+
+Live Airtable metadata fetched for base `appzqSJLhgJjgAcxX`
+Pulled on 2026-04-11
+
+## Inbox
+
+- Table ID: `tbl92o8fakqsqkQbs`
+- Field count: 57
+- Fields:
+  - Name
+  - View Standard Fields
+  - Enhanced Status
+  - Status
+  - View Date Fields
+  - Last Activity Date
+  - Conversation Start Date
+  - Conversation End Date
+  - Conversation Review Date
+  - Next Review Date
+  - KPI Score (Total)
+  - View KPI Fields
+  - Total Contacts Linked
+  - Active Contacts Linked
+  - Total Posts Linked
+  - Total Locations Linked
+  - Total Units Linked
+  - Total Agreements Linked
+  - Total Deals Linked
+  - View Formula Fields
+  - Days Since Last Activity
+  - Days Active
+  - Formula: Is Active & Needs Review
+  - Formula: Days Until Review
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversion - Log A
+  - Conversation - Log B
+  - Communication Matrix
+  - Acivity - Log
+  - Conversion - Log
+  - Events
+  - Research
+  - Linked Unit(s)
+  - Linked Property(s)
+  - Linked Client(s)
+  - Linked Company(s)
+  - Linked Location(s)
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Communication Matrix
+
+- Table ID: `tbldVNnAsxBmQdJVz`
+- Field count: 55
+- Fields:
+  - Com Matrix ID
+  - View Standard Fields
+  - Communication Type
+  - Messaging
+  - Respose Type
+  - Use Case
+  - Communication Status 
+  - Communication Log
+  - Channell
+  - Intent
+  - Trigger
+  - Persona
+  - Default Copy
+  - Alt Copy 1
+  - Alt Copy 2
+  - Alt Copy 3
+  - CTA Type
+  - Approved
+  - Performance Tag
+  - Message Signature Key
+  - Is Approved?
+  - Record URL
+  - View Date Fields
+  - Last Updated
+  - View KPI Fields
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Deals 2
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversation - Log
+  - Research
+  - From field: Communication Matrix
+  - Conversion - Log
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Contacts
+
+- Table ID: `tbl0bFF7QTB67HxAu`
+- Field count: 172
+- Fields:
+  - Contact ID
+  - View Standard Fields
+  - View Info Fields
+  - Contact Assigned to 
+  - Owner
+  - Display Name
+  - Stale Flag
+  - Contact Health
+  - Days Until Next Task
+  - Days Since Last Touch
+  - Next Action Text
+  - Lead Score Band
+  - Date of Birth
+  - Lead Score
+  - Invocies & Estimates
+  - Payment Links
+  - Meetings
+  - Tagss
+  - Agreement Signature
+  - Show Status Fields
+  - First Name 
+  - Last Name
+  - Contact Type
+  - Contact Types
+  - Outreach Stage
+  - Enrichment Status
+  - Do Not Contact
+  - Sales Stage
+  - Lifecycle Status
+  - Timezone
+  - Country
+  - Application 
+  - Street Address
+  - City 
+  - State 
+  - Postal Code
+  - Position
+  - Show Accounts Fields
+  - Preferred Contact Method
+  - Created Accounts On Channels
+  - Active Accounts On Channels
+  - Posting Accounts On Channels
+  - Connected Accounts On Channels
+  - Linkdin - Sales Nav
+  - Location - For Enrichment
+  - AI internet search
+  - Intellius Report
+  - All Email Adresses
+  - All Phone Numbers
+  - Main Phone 
+  - Phone
+  - Email
+  - X
+  - X - DMS Open
+  - LinkedIn
+  - Facebook 
+  - Whatsapp
+  - Reddit
+  - Telegram
+  - Instagram 
+  - Tik Tok
+  - Youtube
+  - Website
+  - Show Chat Fields
+  - Primary Channel
+  - Outreach Attempts
+  - Delegation - Date + Time
+  - First Oureach Time 
+  - Speed to Lead 
+  - Final Speed to Lead
+  - Communication Channel
+  - Speed to Lead Range
+  - GHL- Contact Link
+  - X - Chat Link
+  - Linkedin - Chat Link
+  - Whatsapp - Chat Link
+  - Telegram - Chat Link
+  - Instagram - Chat Link
+  - Messenger - Chat Link
+  - Tik Tok - Chat Link
+  - Reddit - Chat Link
+  - Show Lead Fields
+  - tags
+  - Applicaiton - Link 
+  - Hidden Bot FIeld 
+  - Question #1 ()
+  - Question #2 ()
+  - Question #3 ()
+  - Question #4 ()
+  - Question #5 ()
+  - Question #6 ()
+  - Question #7 ()
+  - Question #8 ()
+  - Qualfied Status
+  - Average Electric Bill
+  - How Is Your Credit Score?
+  - Do you own your home? (Trailers & mobile homes are NOT eligible at this time)
+  - Show Tracking Fields
+  - Refferer
+  - Record URL
+  - Campagins 
+  - Traffic Type 
+  - Timestamp
+  - Lead Source 
+  - Conversion Type
+  - Conversion Date
+  - created .
+  - Last Modified
+  - First Touch Date
+  - Application Date
+  - Traige Date
+  - Reply Date
+  - Consult Date
+  - Agreement Sent
+  - Agreement - Signed
+  - Last Purchase Date
+  - Invocie Paid Date
+  - Cancel Notice
+  - Cancellation Date
+  - First Touch URL
+  - Contact Source
+  - UTM Source
+  - UTM Campaign
+  - UTM Medium
+  - UTM Term 
+  - UTM Content
+  - AT Contact ID
+  - gclid
+  - Session ID
+  - GHL ID
+  - fbclid
+  - Funnel ID
+  - Landing Page
+  - Lead ID
+  - Step ID
+  - Communication Log
+  - attributes_json
+  - journey_stage
+  - Role
+  - View Date Fields
+  - View KPI Fields
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Accounts
+  - Agreements
+  - Clients
+  - Clients 2
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversations
+  - Communication Matrix
+  - Activity - Log
+  - Events
+  - Conversion - Log
+  - Research
+  - Contacts
+  - From field: Contacts
+  - Channels
+  - Channels copy
+  - Display Name copy
+  - Posts copy
+  - View Count Fields
+
+## Pipeline
+
+- Table ID: `tblXIROJtXiTiVjuH`
+- Field count: 59
+- Fields:
+  - Deal Name
+  - View Standard Fields
+  - Deal Type
+  - Stage
+  - Forecast Category
+  - Primary Contact
+  - Amount
+  - Comapny  1
+  - Comapny 2
+  - Descion Maker at Company 2
+  - Gatekeeper Contact at Company 2
+  - Reffer Contact
+  - View Date Fields
+  - Stage Entered At
+  - Entered Pipeline At
+  - Expected Close Date
+  - View KPI Fields
+  - View Formula Fields
+  - SLA Flag
+  - Weighted Pipeline $
+  - SLA Days Allowed
+  - Win Probability %
+  - Next Task Due
+  - Stage Age Days
+  - Deal Age Days
+  - Deal Health
+  - Next Task Overdue?
+  - Is Closed?
+  - View Agentic Fields
+  - View ID Fields
+  - Record URL
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Offers 2
+  - Niche
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Clients 2
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversations
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion  - Log
+  - Research
+  - Deals
+  - From field: Deals
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Sources
+
+- Table ID: `tblpYZtm7B3nkjlua`
+- Field count: 89
+- Fields:
+  - Source Name
+  - View Standard Fields
+  - Status
+  - Source Action
+  - Niche Status
+  - Lead Source Type
+  - Source Status
+  - Status Detail
+  - Link to Source
+  - Latest Deal Stage
+  - Active Offer Names
+  - View Date Fields
+  - Date Added
+  - Date Created
+  - Date Last Updated
+  - Most Recent Post Date
+  - View KPI Fields
+  - Product
+  - Lead Mag
+  - Service
+  - Physcial Service
+  - Digital Service
+  - Software
+  - Total Posts Linked
+  - Group - External Posts
+  - Group - Internal Posts
+  - Job Posts - Scraped 
+  - Job Posts - Active
+  - Job Posts - In Contact
+  - Job Posts - Inactive
+  - Total Contacts Linked
+  - Contacts - Linked
+  - Contacts - Enriching
+  - Contacts - In Contact
+  - Contacts - Lead
+  - Contacts - DQ
+  - Com Matrix
+  - Active Convo
+  - Resolved Convo
+  - Triage - Schdueldd
+  - Triage - Qualfied
+  - Triage - Showed
+  - Consult - Showed
+  - Consult - Schduled
+  - Total Offers Linked
+  - Sent Offer
+  - Signed Offer
+  - Rev Band 1
+  - Rev Band 2
+  - Rev Band 3
+  - Invoice - Paid
+  - Invoice - Sent
+  - Under Written
+  - Sent For Underwriting
+  - Inspection Schduled
+  - Docs - Sent
+  - Docs - Signed
+  - Total Linked Deals
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversations - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion - Log
+  - Research
+  - Sources 2
+  - Source - Niche
+  - From field: Sources 2
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## <- Channels (Merge with Sources)
+
+- Table ID: `tbltjH9XKmUVQnFDF`
+- Field count: 38
+- Fields:
+  - Name
+  - View Standard Fields
+  - Channel Type
+  - Status
+  - Metrics
+  - Description
+  - View Date Fields
+  - View KPI Fields
+  - View Formula Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Clients
+  - Deals
+  - Conversion - Log
+  - Niche
+  - Custom Events
+  - Activity -  Log
+  - Sources
+  - Posts
+  - Offers
+  - Locations
+  - Contacts - Team
+  - Contacts - Leads
+  - Accounts
+  - Communication Matrix
+  - Conversation - Log
+  - Agreements
+  - Properties
+  - Companies
+  - Units
+  - Research
+  - Channels
+  - From field: Channels
+  - Posts copy
+  - View Count Fields
+  - View Agentic Fields
+  - View Info Fields
+
+## Posts
+
+- Table ID: `tbliqI87bFSUdrBO0`
+- Field count: 64
+- Fields:
+  - Name
+  - View Standard Fields
+  - Post Type 
+  - Post Status
+  - Content Status
+  - Job Title 
+  - Link
+  - Open to Remote
+  - Full Time / Part Time
+  - Salary Range
+  - Post Date
+  - Group Post
+  - Location
+  - About the Job
+  - Content 
+  - Group Post Attachment 
+  - Post Gather Date
+  - Content Create Date
+  - Schedule Post Date
+  - Posted Date
+  - Reporting Date
+  - Job Status
+  - List Status
+  - Link to Messaging 
+  - From field: Posts
+  - Status
+  - Platform
+  - Post Type
+  - Published At
+  - Asset Links
+  - Post Label
+  - Record URL
+  - View Date Fields
+  - View Date Fields copy 6
+  - View KPI Fields
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversation - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion - Log
+  - Research
+  - Posts 2
+  - From field: Posts 2
+  - Channels
+  - View Count Fields
+  - View Info Fields
+
+## <-, Jobs (Merge with Posts)
+
+- Table ID: `tblNBHyJMfPdFWbUT`
+- Field count: 55
+- Fields:
+  - Name
+  - View Standard Fields
+  - Job Type
+  - Job Status
+  - Job Title 
+  - Link
+  - Open to Remote
+  - Full Time / Part Time
+  - Salary Range
+  - Post Date
+  - About the Job
+  - Location
+  - Content 
+  - Group Post Attachment 
+  - Post Gather Date
+  - Content Create Date
+  - Schedule Post Date
+  - Posted Date
+  - Reporting Date
+  - List Status
+  - Link to Messaging 
+  - From field: Posts
+  - Post Type
+  - Published At
+  - View Date Fields
+  - View Count Fields
+  - View KPI Fields
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversation - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion - Log
+  - Research
+  - Posts 2
+  - From field: Posts 2
+  - Channels
+  - View Info Fields
+
+## Offers
+
+- Table ID: `tbl26TNPasX3BOSku`
+- Field count: 79
+- Fields:
+  - Offer Name
+  - Reporting
+  - View Standard Fields
+  - Niche 2
+  - Service Type
+  - Service Payment Method
+  - Performance Type
+  - Details
+  - Price
+  - Comp Amount
+  - Distro
+  - Conversion
+  - Delivery Type
+  - Fullfilment
+  - Delivery Approach
+  - Support
+  - Offer Status
+  - Owner/Assignee
+  - Offer URL
+  - primary_outcome
+  - constraints_json
+  - Deals
+  - Template Stage
+  - View Date Fields
+  - Expiration Date
+  - Created Date
+  - Last Modified Date
+  - Offer Created By
+  - Offer Last Modified By
+  - View KPI Fields
+  - Performance Metrics
+  - Offer Performance Score (AI)
+  - Offer KPI 1
+  - Offer KPI 2
+  - Offer KPI 3
+  - Total Deals
+  - Total Clients
+  - Total Posts
+  - Total Agreements
+  - View Formula Fields
+  - Offer Status (AI Categorized)
+  - Offer Duration (days)
+  - Days Until Expiration
+  - Offer Expired?
+  - Offer Created Month
+  - View Agentic Fields
+  - View ID Fields
+  - Brand ID 
+  - Offer ID
+  - Channels
+  - View Linked Fields
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Locations
+  - Communication Matrix
+  - Activity -  Log
+  - Conversation - Log
+  - Research 2
+  - Events
+  - Conversion - Log
+  - Companies
+  - Properties
+  - Units
+  - From field: Offers
+  - Offers
+  - Linked Properties
+  - Linked Units
+  - Linked Clients
+  - Linked Agreements
+  - Linked Deals
+  - Channels 2
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+  - Status
+
+## Agreements
+
+- Table ID: `tbl0I6eIf7LCuKwv5`
+- Field count: 70
+- Fields:
+  - Deal Name
+  - View Standard Fields
+  - Doc Type
+  - Status 
+  - Link
+  - Onboarding Doc
+  - Partnership Agreement
+  - Service Agreement
+  - Termination Clause 
+  - Jurisdiction 
+  - Amendments 
+  - Folder
+  - View Date Fields
+  - Send Date
+  - Revision Date
+  - Expiry Date
+  - Date Signed
+  - Approval Date
+  - Onboarding Date
+  - View KPI Fields
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - Brands
+  - Directory
+  - Projects
+  - Software
+  - Job Description
+  - Job Offer
+  - SOP
+  - Offer
+  - Assets
+  - Product
+  - Payment Links
+  - Invocies & Estimates
+  - Services
+  - Communication Log
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Offers 2
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Accounts 2
+  - Agreements
+  - Clients
+  - Clients 2
+  - Clients 3
+  - Companies
+  - Companies 2
+  - Locations
+  - Properties
+  - Units
+  - Conversations
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion - Log
+  - Research
+  - From field: Agreements
+  - Communication Matrix 2
+  - Reporting 2
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Companies
+
+- Table ID: `tblaZuF5FvQa5V0l6`
+- Field count: 98
+- Fields:
+  - Name
+  - View Standard Fields
+  - Attachments
+  - Company  Debrief - 
+  - Firm Type
+  - Leads (CRM)
+  - Meetings
+  - Payment Links
+  - Invocies & Estimates
+  - About the Company 
+  - Company Stage
+  - Niche 
+  - Employee Count 
+  - Linkdin Followers
+  - Overview 
+  - Website
+  - Verified page
+  - Founded
+  - HQ
+  - Specialties
+  - Specialties 2
+  - Past 12 months Revenue: 
+  - Goal 12 month Revenue; 
+  - Income streams: 
+  - Pricing / Packaging -
+  - Deliverables for Packages :
+  - Tech Stack: 
+  - Team members: 
+  - Roles:
+  - Responsibilities: 
+  - Compensation: 
+  - Team structure: 
+  - How many deliverables units :
+  - Current team capacity for deliverables :
+  - Demand Debrief -
+  - Where have you gotten clients before?
+  - What was the sales process like ?
+  - How many outbound messages are you doing per week?
+  - How many clicks are you getting per week?
+  - What call to actions are you using in your messaging ?
+  - What calendars are you using in your backend ?
+  - How many booked calls are you getting per week?
+  - How many deals are closing per week?
+  - What exists in your onboarding process to reduce churn?
+  - What types of things to automate the messaging to move clients through it?
+  - Do you have scripts/ reporting/ key players  for your internal sales team?  
+  - Do you have to record processes /key players you are looking for your fulfillment team ?  
+  - Site - 
+  - Site URL 
+  - Services
+  - Notes
+  - Year Founded
+  - Area Of Investment
+  - Assets Under Management
+  - Client Minimum
+  - Investment Region
+  - Website s
+  - Full Address
+  - Communication Log
+  - Days Since Last Touch
+  - Company Health
+  - Record URL 
+  - View Date Fields
+  - View KPI Fields
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Accounts 2
+  - Agreements
+  - Agreementss
+  - Clients
+  - Locations
+  - Conversions
+  - Properties
+  - Units
+  - Conversations
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversation - Log
+  - Research
+  - From field: Companies (Nested)
+  - Companies
+  - Companies (Nested)
+  - From field: Companies
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Properties
+
+- Table ID: `tblanu4DcORiRZW0x`
+- Field count: 59
+- Fields:
+  - Street Address
+  - View Standard Fields
+  - Property Type
+  - Property Status
+  - Location
+  - Owner Account
+  - Manager Company
+  - Purchase Price
+  - Acquisition Date
+  - Notes
+  - Units #
+  - Occupied Units #
+  - Occupancy %
+  - Occupancy Label
+  - Record URL
+  - View Date Fields
+  - View KPI Fields
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Offers 2
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Units
+  - Conversations - Log
+  - Conversation - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion - Log
+  - Research
+  - Properties
+  - From field: Properties
+  - Channels
+  - City
+  - State
+  - Zip
+  - Mail Street Address
+  - Mail City
+  - Mail State
+  - Mail Zip
+  - Mail Address - Same
+  - Target Location
+  - Mailing Address
+  - From field: Mailing Address
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Units
+
+- Table ID: `tbl5Zy4CInxBg4T2V`
+- Field count: 57
+- Fields:
+  - Unit Name
+  - View Standard Fields
+  - Rent
+  - Unit Status
+  - Unit Type
+  - Unit Enhanced Status
+  - Unit Status Detail
+  - Tenant Contact
+  - Record URL
+  - View Date Fields
+  - Last Modified
+  - Created
+  - Lease Start
+  - Lease End
+  - Vacant Since
+  - View KPI Fields
+  - Total Locations Linked
+  - Total Contacts Linked
+  - Total Posts Linked
+  - Total Agreements Linked
+  - Total Deals Linked
+  - View Formula Fields
+  - Unit Health
+  - Days Until Lease End
+  - Lease Status
+  - Days Vacant
+  - Last Activity Date (from Locations)
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Offers 2
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversations
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversation - Log
+  - Research
+  - From field: Units
+  - Conversion - Log
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Research
+
+- Table ID: `tblrmutar6YFZXVsN`
+- Field count: 84
+- Fields:
+  - Target Name
+  - Events (from Niche)
+  - View Standard Fields
+  - Enhanced Status
+  - Target Type
+  - Research Status
+  - Notes
+  - Swipe File
+  - Concepts
+  - Products
+  - Creative To Link
+  - Linked Creative Count
+  - Collected Creative
+  - Creative to Production
+  - Creative Performance
+  - Account Link
+  - Account Pull Date
+  - AD Library Link
+  - Results
+  - Content Start Pulling
+  - Pull Finish Date
+  - Creative Launch
+  - Label
+  - Name copy
+  - Role
+  - Revenue
+  - Industry
+  - Background
+  - Why They Need
+  - Goals & Challenges
+  - Problems
+  - Services
+  - Comp - Clients
+  - Comp - Why
+  - Passion 
+  - Profit 
+  - Pathways
+  - Counter Surveillance Target
+  - Compitor Research
+  - Counter Surveillance
+  - View Date Fields
+  - Research Start Date
+  - Research Last Modified
+  - Research Completion Date
+  - View KPI Fields
+  - Total Niche Linked
+  - Total Events Linked
+  - Total Reporting Linked
+  - View Formula Fields
+  - Formula: Days Since Modified
+  - Formula: Is Active & Needs Review
+  - Formula: Days to Completion
+  - Formula: Research In Progress
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Niche  -2
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversation - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Events 2
+  - Conversion - Log
+  - Research
+  - From field: Research
+  - Reporting 2
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Niche
+
+- Table ID: `tblMyYb6oCNyTHUA8`
+- Field count: 49
+- Fields:
+  - Name
+  - View Standard Fields
+  - Niche Status 
+  - View Date Fields
+  - Created Date
+  - Last Modified Date
+  - Status Updated Date
+  - View KPI Fields
+  - Revenue
+  - Spend
+  - COGS
+  - CPA
+  - ACV
+  - Cost Per Lead
+  - Cost  Per Appointment
+  - Cost  Per Offer Accepeted
+  - Cost Per Closed Deal
+  - Cash Conversion Rate
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversation - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion - Log
+  - Research
+  - Niche
+  - From field: Niche
+  - Niche Link
+  - From field: Niche Link
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Events
+
+- Table ID: `tblQAh57FTPWBs1bF`
+- Field count: 67
+- Fields:
+  - Event ID
+  - View Standard Fields
+  - Events Status
+  - Event Type
+  - Fired when (event trigger condition)
+  - Fired when (video example)
+  - Event Properties & (Values)(describes the event)
+  - User Traits & (Values) (details about the user)
+  - Target Section
+  - Event Lifecycles
+  - Priority
+  - Score Type
+  - Score Rule 
+  - Score Amount
+  - Brands
+  - Offer
+  - Products
+  - Timestamp
+  - identity_id
+  - event_type
+  - Path 
+  - UTM Source
+  - utm_medium
+  - variant_id
+  - utm_campaign
+  - utm_content
+  - experience_bundle_id
+  - token_profile_id
+  - template_family_id
+  - properties_json
+  - session_id
+  - referrer
+  - user_agent
+  - View Date Fields
+  -  View KPI Fields
+  - View KPI Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Research
+  - Niche
+  - Niche 2
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversation - Log
+  - Communication Matrix
+  - Activity Log
+  - Conversion - Log
+  - Research 2
+  - Events
+  - From field: Events
+  - View Formula Fields
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Clients
+
+- Table ID: `tblbjMcsBpe48HacJ`
+- Field count: 91
+- Fields:
+  - Client Name
+  - View Standard Fields
+  - Enhanced Status
+  - Status
+  - Client Type
+  - Industry
+  - Segment
+  - Open Deals #
+  - Pipeline $
+  - Agreement Signed?
+  - Weighted Pipeline $
+  - Last Activity At
+  - Next Task Due
+  - Days Since Last Touch
+  - Days Until Next Task
+  - Account Health
+  - Account Summary
+  - Record URL
+  - Card On File 
+  - Team Members
+  - Client - POC
+  - View Date Fields
+  - Client Created Date
+  - Next Review Date
+  - Last Interaction Date
+  - Client Last Modified
+  - View KPI Fields
+  - Relationship KPI
+  - Client Satisfaction Score
+  - Total Contacts Linked
+  - Total Agreements Signed
+  - Total Deals Linked
+  - View Formula Fields
+  - Last Modified Formula
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - From field: Clients
+  - Clients
+  - Reporting
+  - Deals
+  - Linked Deals
+  - Conversions - Log
+  - Niche
+  - Activity -  Log
+  - Channels
+  - Sources
+  - Posts
+  - Offers
+  - Locations
+  - Contacts
+  - Linked Contacts
+  - Accounts
+  - Communication Matrix
+  - Conversation - Log
+  - Conversation - Log 2
+  - Agreements
+  - Agreements (Linked)
+  - Linked Agreements
+  - Companies
+  - Properties
+  - Units
+  - Research
+  - Client Count
+  - Linked Deal Count
+  - Agreement Count
+  - Report Count
+  - Conversion Count
+  - Niche Count
+  - Activity Count
+  - Source Count
+  - Channel Count
+  - Post Count
+  - Offer Count
+  - Location Count
+  - Contact Count
+  - Account Count
+  - Communication Matrix Count
+  - Conversation Count
+  - Properties Count
+  - Unit Count
+  - Research Count
+  - Companies Count
+  - Conversation Count copy
+  - Linked Countacts Count
+  - Deal Count
+  - Agreements Linked Count
+  - Linked Agreements Count
+  - View Count Fields
+  - Posts copy
+  - View Info Fields
+
+## Locations
+
+- Table ID: `tblxhqyQs21WSD7Gr`
+- Field count: 110
+- Fields:
+  - Locations Name
+  - Companies Linked to Location
+  - Property Status
+  - Property Type
+  - Enhanced Status
+  - View Standard Fields
+  - Location Type
+  - Location Label
+  - Record URL
+  - Occupancy %
+  - Status
+  - Docs
+  - GHL Account
+  - My Staff User Set
+  - GHL Account Name
+  - GHL Link
+  - API Key
+  - Active GHL (Yes/No)
+  - Complient 
+  - TXT Vendor
+  - Location Phone
+  - Location Email
+  - Location Health
+  - # Forwarding To
+  - Location Full Address
+  - GHL Sub Account Cleaned
+  - Updated Pipelines
+  - Custom Fields (Imported)
+  - Tags Imported (Yes/No)
+  - Pipelines (Imported)
+  - Workflows (Imported)
+  - Custom Values Updated (Yes/No)
+  - Inital Snapshot Loaded
+  - Location Code
+  - Location Address
+  - Location City
+  - Location State
+  - Location Zip Code
+  - Location ID 
+  - View Date Fields
+  - Last GHL Sub Account Cleaned Date
+  - Last Modified
+  - Created
+  - Account Start Date
+  - Snapshot Load Date
+  - Removed Date.
+  - Onboarding Completed Date
+  - Deactivation Date
+  - Onboarding Start Date
+  - Acquisition Date
+  - Last Activity Date
+  - Last Activity Date (from Clients)
+  - View KPI Fields
+  - Total Contacts Linked
+  - Total Clients Linked
+  - Total Deals Linked
+  - Total Posts Linked
+  - Total Agreements Linked
+  - Total Properties Linked
+  - View Formula Fields
+  - Last Modified Formula
+  - Days Since Last Activity
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversations - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversation - Log
+  - Research
+  - From field: Locations
+  - Channels
+  - Status copy
+  - Properties Linked
+  - Properties Linked to List
+  - Properties Linked to Location
+  - Posts copy
+  - View Count Fields
+  - State Link
+  - State Link 2
+  - Town Link 
+  - From field: Town Link 
+  - Total Properties
+  - Total Countys
+  - Total States
+  - Total Towns
+  - View Info Fields
+  - city
+  - state/province
+  - population
+  - country
+  - CITY->State
+  - STATE -> City
+  - State -> Coutry
+  - State <- Country
+
+## Activity -  Log
+
+- Table ID: `tbltYNXmH8FzT3dGd`
+- Field count: 49
+- Fields:
+  - session_id
+  - View Standard Fields
+  - Status
+  - Enhanced Status
+  - identity_id
+  - View Date Fields
+  - Created Date
+  - Last Modified Date
+  - Activity Date
+  - session_start
+  - session_end
+  - View KPI Fields
+  - duration_sec
+  - page_views
+  - cta_clicks
+  - conversions
+  - revenue
+  - View Formula Fields
+  - Formula: Duration Minutes
+  - Formula: Revenue Per Conversion
+  - Formula: Is Active & Needs Review
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Units
+  - Properties
+  - Conversations  - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion - Log
+  - Research
+  - From field: Activity -  Log
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Conversion - Log
+
+- Table ID: `tblvOss60bx1YaW0G`
+- Field count: 54
+- Fields:
+  - conversion_id
+  - Enhanced Status
+  - View Standard Fields
+  - Status
+  - identity_id
+  - conversion_type
+  - value
+  - currency
+  - variant_id
+  - experience_bundle_id
+  - token_profile_id
+  - template_family_id
+  - metadata_json
+  - Sessions
+  - View Date Fields
+  - timestamp
+  - Conversion Create Date
+  - Conversion Review Date
+  - Conversion Last Modified Date
+  - View KPI Fields
+  - View Formula Fields
+  - KPI Score (Total)
+  - Days Since Conversion
+  - Days Until Review
+  - Formula: Is Active & Needs Review
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Offers
+  - Niche
+  - Deals
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Properties
+  - Units
+  - Conversation - Log
+  - Conversation - Log 2
+  - Communication Matrix
+  - Conversations
+  - Activity -  Log
+  - Events
+  - Research
+  - Conversion - Log
+  - From field: Conversion - Log
+  - Reporting
+  - Channels
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Accounts -> Move to Creative
+
+- Table ID: `tblUnZ9wxr3MvhquG`
+- Field count: 60
+- Fields:
+  - Account ID
+  - View Standard Fields
+  - Account Use
+  - Account Type
+  - Account Status
+  - Channels
+  - Software
+  - Account Name 
+  - Login
+  - Password
+  - Phone
+  - URL
+  - Pages
+  - Page Ownership 
+  - Link 
+  - Access
+  - Instagram Account Name
+  - Page Account ID
+  - Tracking Code Added
+  - Ad Account 
+  - Pixels
+  - Messaging Service
+  - Twilio Number
+  - SMTP Email
+  - Account SID
+  - Resource Type 
+  - Creatives
+  - View Date Fields
+  - View KPI Fields
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Deals 2
+  - Sources
+  - Posts
+  - Contacts
+  - Agreements
+  - Clients
+  - Companies
+  - Companies 2
+  - Locations
+  - Properties
+  - Units
+  - Conversations
+  - Communication Matrix
+  - Activity -  Log
+  - Research
+  - Events
+  - Conversion - Log
+  - Accounts
+  - From field: Accounts
+  - Channels 2
+  - Posts copy
+  - View Count Fields
+  - View Info Fields
+
+## Reporting
+
+- Table ID: `tblJVAWfmR1l3qWEH`
+- Field count: 153
+- Fields:
+  - Report ID
+  - View Standard Fields
+  - Report Template Status
+  - Report Type
+  - Report Freq
+  - Created By
+  - Name
+  - Date
+  - Role
+  - Energy
+  - Emotionally
+  - Wins 
+  - Clarity
+  - Business Objectives
+  - Time/Productivity
+  - Creativity
+  - Performance
+  - Problems / Blockers
+  - Total Daily Spend 
+  - Daily Spend Update - 
+  - Daily Budget 
+  - Weekly Budget 
+  - Monthly Budget
+  - Spend This Month 
+  - Quartly Budget
+  - Sales - Cash Collected
+  - Marketing - Revenue Generated
+  - Integration Last Run 
+  - CPA
+  - ROAS
+  - MER
+  - CPAs
+  - CAC
+  - AOV
+  - LTV
+  - Total Cash Collected
+  - Cash Conversion TimeLine 
+  - Closing Timeline 
+  - TCV
+  - Cancel Rate (Days)
+  - View Date Fields
+  - Months 
+  - Weeks
+  - View KPI Fields
+  - Sales Velocity
+  - Sales - CVR
+  - New Contacts Pulled
+  - Contacts Loaded Into Campagin
+  - Enriched Contacts
+  - New Outreachs
+  - Qualified Leads
+  - Follow Ups 
+  - Connection Rate
+  - Speed To Lead
+  - Triages - Booked
+  - Triages - Showed
+  - Showed Triage Calls
+  - Triages - Qualifed
+  - Consults - Booked
+  - Consults 
+  - Consults - Showed
+  - Sent Contracts
+  - Signed Contracts
+  - Marketing Velocity
+  - Funnel - CVR
+  - Spend 
+  - CPM
+  - CTR
+  - Hook Rate 
+  - Purchases
+  - Stop Rate
+  - Clicks
+  - CPC
+  - Link Clicks
+  - CPLC
+  - Landing Page Views
+  - Cost Per Landing Page View
+  - Optins
+  - Cost Per Optin 
+  - Leads 
+  - Cost Per Lead
+  - Booked Appointments
+  - Showed
+  - No Showed
+  - Offers Made 
+  - Closed
+  - Last Budget Update - Paid Traffic 
+  - Last Budget Update - Meta
+  - Meta - Account 
+  - Daily Spend - Meta
+  - Last 7 Days - Meta
+  - This Week - Meta
+  - Last 30 Days - Meta
+  - This Month - Meta
+  - QTD - Meta
+  - Past Quarter - Meta
+  - YTD - Meta
+  - Past Year - Meta
+  - Last Budget Update - Google  
+  - Google - Account 
+  - Daily Spend - Google
+  - Last 7 Days - Google  
+  - This Week - Google  
+  - Last 30 Days - Google  
+  - This Month - Google  
+  - QTD - Google  
+  - Past Quarter - Google  
+  - YTD - Google  
+  - Past Year - Google  
+  - Last Budget Update - Tik Tok  
+  - Tik Tok - Account 
+  - Daily Spend - Tik Tok 
+  - Last 7 Days - Tik Tok 
+  - This Week - Tik Tok 
+  - Last 30 Days - Tik Tok 
+  - This Month - Tik Tok 
+  - QTD - Tik Tok 
+  - Past Quarter - Tik Tok 
+  - YTD - Tik Tok 
+  - Past Year - Tik Tok 
+  - View Formula Fields
+  - View Agentic Fields
+  - View ID Fields
+  - Project Report ID
+  - Creative Report ID
+  - Finance Report ID
+  - View Linked Fields
+  - Reporting
+  - Offers
+  - Niche
+  - Deals
+  - Deals 2
+  - Sources
+  - Posts
+  - Contacts
+  - Accounts
+  - Agreements
+  - Clients
+  - Companies
+  - Locations
+  - Properties
+  - Units
+  - Conversations - Log
+  - Communication Matrix
+  - Activity -  Log
+  - Events
+  - Conversion - Log
+  - Research -
+  - From field: Reporting
+  - Channels 2
+  - Posts copy
+  - View Count Fields
+  - View Info Fields

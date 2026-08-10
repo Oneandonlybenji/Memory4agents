@@ -1,0 +1,29 @@
+{
+  "name": "Responsive QA Lab",
+  "route": "/tools/responsive-qa-lab",
+  "stage": "prototype",
+  "persona": "Frontend QA operator",
+  "problem": "Verify breakpoint behavior and capture responsive regressions without digging through sandbox demos.",
+  "primaryAction": "Run a breakpoint check and capture QA notes",
+  "successMetric": "Viewport state and next fix captured in under 2 minutes",
+  "marketReady": false,
+  "sourceRoute": "/responsive-demo",
+  "data": {
+    "inputs": [
+      "viewport",
+      "orientation",
+      "manual notes"
+    ],
+    "outputs": [
+      "copied viewport",
+      "saved QA note",
+      "breakpoint checklist"
+    ],
+    "sensitiveFields": []
+  },
+  "owner": {
+    "product": "Tools",
+    "engineering": "Frontend QA",
+    "design": ""
+  }
+}

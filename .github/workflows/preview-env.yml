@@ -1,0 +1,102 @@
+name: Preview Environment
+
+# Ephemeral per-PR preview environments (Phase 4). On PR open/sync, build the PR and
+# register a preview hostname (pr-<n>.<PREVIEW_DOMAIN>) in the edge-router KV tenant map
+# so the Worker proxies it to the PR's preview origin; comment the URL. On PR close,
+# tear the mapping down.
+#
+# Opt-in: set repo var PREVIEW_ENVS_ENABLED=true once a preview compute target exists.
+# The preview ORIGIN is resolved from the PREVIEW_ORIGIN_TEMPLATE var ({pr} is replaced)
+# — point it at your preview compute (a Pages/Worker preview, a preview node, etc.).
+#
+# See .agents/reports/CICD_BLUEGREEN_TRAIN_STRATEGY.md §14.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-env-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  up:
+    name: Provision Preview
+    if: vars.PREVIEW_ENVS_ENABLED == 'true' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PREVIEW_KV_NAMESPACE_ID: ${{ secrets.BLUEGREEN_KV_NAMESPACE_ID }}
+      PREVIEW_DOMAIN: ${{ vars.PREVIEW_DOMAIN || format('preview.{0}', vars.PUBLIC_APP_HOST || 'wa-aas.com') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun workspace
+        uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: "1.3.14"
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+            apps/**/node_modules
+            services/**/node_modules
+            libraries/**/node_modules
+          cache-key: ${{ runner.os }}-preview-env-bun-1.3.14-${{ hashFiles('bun.lock', 'package.json', 'turbo.json', 'apps/**/package.json', 'services/**/package.json', 'libraries/**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-preview-env-bun-1.3.14-
+            ${{ runner.os }}-preview-env-bun-
+
+      - name: Build PR (sanity)
+        run: bun run repo:run shell:build:ci
+
+      # ---- Deploy the preview compute (integration point) --------------------
+      # Replace this with your preview deploy (Pages/Worker preview, preview node, ...).
+      # It must end by exposing the preview origin URL as $PREVIEW_ORIGIN.
+      - name: Resolve preview origin
+        id: origin
+        env:
+          TEMPLATE: ${{ vars.PREVIEW_ORIGIN_TEMPLATE }}
+        run: |
+          if [[ -z "$TEMPLATE" ]]; then
+            echo "::error::Set repo var PREVIEW_ORIGIN_TEMPLATE (e.g. https://pr-{pr}.previews.internal) or replace this step with a real preview deploy."
+            exit 1
+          fi
+          origin="${TEMPLATE//\{pr\}/$PR}"
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+
+      - name: Register preview in edge KV + comment URL
+        run: |
+          dir=services/App-Shell/platform-ops/scripts/deploy
+          url="$(bash "$dir/preview-env.sh" register --pr "$PR" --origin "${{ steps.origin.outputs.origin }}" --config /dev/null | tail -1)"
+          gh pr comment "$PR" --body "🚀 Preview environment ready: ${url} (origin \`${{ steps.origin.outputs.origin }}\`). Auto-torn-down when this PR closes."
+
+  down:
+    name: Teardown Preview
+    if: vars.PREVIEW_ENVS_ENABLED == 'true' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PREVIEW_KV_NAMESPACE_ID: ${{ secrets.BLUEGREEN_KV_NAMESPACE_ID }}
+      PREVIEW_DOMAIN: ${{ vars.PREVIEW_DOMAIN || format('preview.{0}', vars.PUBLIC_APP_HOST || 'wa-aas.com') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Deregister preview from edge KV
+        run: |
+          dir=services/App-Shell/platform-ops/scripts/deploy
+          bash "$dir/preview-env.sh" deregister --pr "$PR" --config /dev/null
+          gh pr comment "$PR" --body "🧹 Preview environment torn down."

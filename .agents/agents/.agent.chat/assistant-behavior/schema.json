@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ChatAssistantBehaviorOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "assistant-behavior" },
+        "assistant_config": {
+          "type": "object",
+          "required": ["system_prompt", "model_routing"],
+          "properties": {
+            "system_prompt": { "type": "string" },
+            "model_routing": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["condition", "model"],
+                "properties": {
+                  "condition": { "type": "string" },
+                  "model": { "type": "string" },
+                  "rationale": { "type": "string" }
+                },
+                "additionalProperties": true
+              }
+            },
+            "tool_use": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "additionalProperties": true
+        },
+        "safety_guardrails": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

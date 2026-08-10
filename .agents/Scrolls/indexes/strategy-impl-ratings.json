@@ -1,0 +1,466 @@
+{
+  "generatedAt": "2026-06-17",
+  "note": "Agent-judged implementation GYR per strategy doc, with code-level evidence. band=green|yellow|red; basis=code|doc; evidence=one-line citation. Consumed by scripts/quality/strategy-verify.mjs; carried through (never computed) into STRATEGY_DOC_INDEX.md. Re-judge when code changes.",
+  "ratings": {
+    ".agents/apps/Chatscrolls/strategies/hugging-face-model-integration-strategy.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "schema.js VALID_PROVIDERS = openai/gemini/claude only; no huggingface/HUGGINGFACE_API_KEY anywhere"
+    },
+    ".agents/apps/Chatscrolls/strategies/OUTREACH_IDENTITY_ORCHESTRATION_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "schema-pack 120 has identities/channel_accounts/campaigns/sequences/queue + Kotlin OutreachOutboundQueueRepository+Guard; per-channel send/U"
+    },
+    ".agents/apps/Chatscrolls/strategies/PERSONAL_INBOX_LINKING_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "inbox_os schema (V69) + manual-sync exist in ChatService; no Gmail/MS Graph OAuth connect/callback or native sync workers found"
+    },
+    ".agents/apps/Creativescrolls/analysis/sandbox-migration-plan.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "models/templates.ts (CreativeTemplateRecord,TemplateFamily)+campaigns.ts+mock-templates.ts exist; EmailCampaigns page/model absent"
+    },
+    ".agents/apps/Creativescrolls/strategies/your-solar-info-meta-google-ads-campaign-brief.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "no projects/yoursolarinfo dir; brief's scripts/analytics.js/diagram assets absent, only a creative-app linkage stub"
+    },
+    ".agents/apps/Creativescrolls/strategies/your-solar-info-paid-creative-production-packet.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "projects/yoursolarinfo assets/diagrams referenced in packet do not exist in repo; only generated HTML snapshot stub present"
+    },
+    ".agents/apps/Creativescrolls/strategies/your-solar-info-paid-launch-qa-and-measurement-runbook.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "runbook source artifacts projects/yoursolarinfo/COMPLIANCE_REVIEW_PACKET.md and analytics.js absent; no GTM/pixel wiring in repo"
+    },
+    ".agents/apps/CRMscrolls/analysis/airtable-postgres-merge-plan.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "V33 crm schema + PostgresCrmFrontendRepository + CrmFrontendReadService Postgres-first w/ Airtable fallback wired; later waves pending"
+    },
+    ".agents/apps/CRMscrolls/analysis/documents-workflow-next-pass.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "backend now exists: CrmDocumentsService/Controller(send,signing sessions,verify,events)+V51 runtime tables; frontend mock-documents.ts remai"
+    },
+    ".agents/apps/CRMscrolls/analysis/redesign-brief.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "crm-app has CrmWorkspaceSection(home/people/pipeline/growth/content/ops)+CrmPageKit/CrmDataTable+feature folders; styling cleanup partial"
+    },
+    ".agents/apps/CRMscrolls/analysis/sales-merge-plan.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "crm-app feature folders offers/growth/documents/decks/lead-magnets present (OffersPage,NichesPage,Automations,Segments); merge largely lande"
+    },
+    ".agents/apps/CRMscrolls/analysis/sitemap-wireframes.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "navigation.ts CrmWorkspaceSection ids match 6-workspace IA; dashboard wireframe specifics not fully verified"
+    },
+    ".agents/apps/CRMscrolls/strategies/CRM_SQL_PANEL_MODEL_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "crm-entity-registry.ts + crm-data-ownership.ts exist, but proposed sqlSource/writeAuthority/migrationRole fields not added"
+    },
+    ".agents/apps/Financescrolls/strategies/FINANCE_PANEL_MODAL_MODEL_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "financeRouteReadiness + BankAccount/Expense/Card modals exist; no sqlSource/modalOwner panel-modal registry"
+    },
+    ".agents/apps/PMscrolls/analysis/airtable-tables.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "Airtable metadata mirrored: db/postgres-schema/3003_projects_110_personal_airtable_metadata.sql (base_tables/base_fields)"
+    },
+    ".agents/apps/PMscrolls/analysis/hugging-face-model-integration-recommendations.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "No /backend/projects/ai/* endpoints and no Qwen/Phi/ModernBERT/HF wiring anywhere in apps or services"
+    },
+    ".agents/apps/PMscrolls/strategies/PROJECT_MANAGEMENT_DASHBOARD_REDESIGN_STRATEGY.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "Proposed DashboardCommandHeader/DecisionStrip/WorkQueue components absent; only legacy Dashboard.tsx present"
+    },
+    ".agents/apps/PMscrolls/strategies/PROJECTS_SQL_PANEL_MODEL_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "projectsData.ts registry has all 7 fields (sqlSource/schemaStatus/modelOwner/panelOwner/routeOwner/migrationRole/writeMode) x17 rows + drizz"
+    },
+    ".agents/apps/Productscrolls/analysis/offline-mode-product-contract.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "offline-sw.js + offline/register.ts/preference.ts/routePolicy.ts with live/backend_unavailable/re_auth_required built; doc lists open gaps"
+    },
+    ".agents/apps/Sandboxscrolls/strategies/initial-stage-finish-strategy-2026-06-04.md": {
+      "band": "yellow",
+      "basis": "doc",
+      "evidence": "Finish-order doc; app/checklist exist but doc itself lists open P0 test/e2e/access-policy blockers as remaining"
+    },
+    ".agents/apps/Shellscrolls/analysis/multilogin-identity-control-plan.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "No external_browser_identities/lease table and no MultiloginClient in services/apps/env; only unrelated outreach-identity code"
+    },
+    ".agents/apps/Shellscrolls/analysis/onboarding-activation-spec.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "V35 adds staged onboarding_status enum (new/deferred/profile_completed/activated) + V37 onboarding activity log shipped"
+    },
+    ".agents/apps/Shellscrolls/analysis/profile-testing-branch.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "ProfilePage.tsx, AccountSecurityService.kt, SessionController.kt and profile/security migrations all present (paths drifted)"
+    },
+    ".agents/apps/Shellscrolls/analysis/tools/workflow-builder.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "Still coupled WorkflowBuilder.tsx; no RxJS view-models/engine/renderer-adapter/canvas scene-graph layers proposed"
+    },
+    ".agents/apps/Shellscrolls/strategies/APP_LOADING_EXPERIENCE_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "shell loading.tsx uses PublicStartupLoading; workspace-subapp-loading + route-loading-* primitives + loading.test.ts present"
+    },
+    ".agents/apps/Techscrolls/analysis/hidden-route-promotion-decisions.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "tech-app/src/app/App.tsx has promotedRoutePaths Set + nav filtering + TechPromotedRouteDataBoundary.tsx"
+    },
+    ".agents/apps/Techscrolls/analysis/sandbox-import-audit.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "App.tsx lazy-loads @sandbox/pages/tech/* wrapped by TechPromotedRouteDataBoundary, exactly as audited"
+    },
+    ".agents/knowledge-base/Scrolls/strategies/sql-file-port-app-naming-strategy.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "154 {port}_{app}_*.sql renamed (e.g. 3000_shell_010_auth_core.sql); no naming-guard script, Phase-3 governance unbuilt"
+    },
+    ".agents/models/claude/SKILLS_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "all 8 catalog skills built under .agents/models/claude/skills/; the 6 'still open' stubs remain as doc states"
+    },
+    ".agents/reports/agents-and-models/model-management-whole-repo-strategy.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Checklist 1 artifacts present (provider-data-catalog.json/.schema.json + ProviderDataCatalog.kt); CL 2-4 unbuilt, not in module-catalog"
+    },
+    ".agents/reports/agents-and-models/MULTI_AGENT_STRATEGY_REVIEW.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "10/11 commands are Agent-dispatchers; cross-cutting-change.js workflow + ORCHESTRATION.md + 7 pinned subagents exist"
+    },
+    ".agents/reports/agents-and-models/PLAN_CLAUDE_PRO.md": {
+      "band": "yellow",
+      "basis": "doc",
+      "evidence": "agent work-routing plan; lane/pin wiring exists but routed backlog (RLS/RBAC, events, webhooks) largely still open checklists"
+    },
+    ".agents/reports/agents-and-models/PLAN_CODEX_GPT55.md": {
+      "band": "yellow",
+      "basis": "doc",
+      "evidence": "implementation-lane routing plan; most tagged checklist items remain blocked-on-Claude / unbuilt per source checklists"
+    },
+    ".agents/reports/agents-and-models/PLAN_CODEX_SPARK.md": {
+      "band": "yellow",
+      "basis": "doc",
+      "evidence": "mechanical-closeout routing plan; references open checklists; closeout slices mostly pending upstream work"
+    },
+    ".agents/reports/agents-and-models/PLAN_FABLE.md": {
+      "band": "yellow",
+      "basis": "doc",
+      "evidence": "seam/contract routing plan; fable pin wiring exists but the contract/guard seams it lists are largely not yet built"
+    },
+    ".agents/reports/app-crm/CRM_PRODUCTION_READINESS_PLAN.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "P0 gate partly fixed (root tsconfig.frontend.base.json symlink + ignoreDeprecations 6.0); dead decks/lead-magnets + Niches gap remain"
+    },
+    ".agents/reports/app-product/PRODUCT_CROSS_APP_INTEGRATION_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "crmPath/projectManagementPath strings exist in contracts/product; no CrossAppHandoff/linkageId/handoff.completed in code"
+    },
+    ".agents/reports/data-security-compliance/DATABASE_UPGRADE_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "ASSET_OBJECT_STORE_* registered in env/registry.mjs; but no shared S3/R2 adapter, no W5 chat->assets pipeline"
+    },
+    ".agents/reports/data-security-compliance/RLS_IMPLEMENTATION_PLAN.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "TenantContext/TenantAwareDataSource + RlsTenantIsolationTest.kt exist; no V131 restricted-role/extend-baseline migration, no cutover"
+    },
+    ".agents/reports/data-security-compliance/SQL_RENAME_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Phase1 guard live (db:migrations:source-check in ci.yml); no per-app DB split, compose still single warm 5432, no renames"
+    },
+    ".agents/reports/frontend-and-design/APP_SHELL_APP_STRUCTURE_PLAN.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "next.config.ts transpiles @wa-aas/ui-kit (no shell_components bypass alias); no real @wa-aas/ui TS imports in src"
+    },
+    ".agents/reports/frontend-and-design/APP_SHELL_CLEANUP_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Safe-track S-items plausible but structural ST1-ST5 doc-only; mother-app de-load/script relocation not executed"
+    },
+    ".agents/reports/frontend-and-design/EMAIL_BUILDER_PARITY_PLAN.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "content-email-templates/builder + creative email-builder, V159 email tables, chat/gateway/email/*.kt (Controller/Mailgun) all present"
+    },
+    ".agents/reports/frontend-and-design/FRONTEND_STRICT_MODE_PLAN.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "tsconfig.frontend.base.json still strict:false/noImplicitAny:false; no check-types:strict scripts, no strict shadow configs"
+    },
+    ".agents/reports/frontend-and-design/SHELL_PAGES_REDISTRIBUTION_STRATEGY.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "86 .tsx still in shell_pages/ marked legacy/unwired; no Agents/CICD pages moved into product-app/tech"
+    },
+    ".agents/reports/platform-and-devops/BUILD_SYSTEM_POLYGLOT_PLAN.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "build.mjs still applies no-daemon/no-build-cache/rerun-tasks unconditionally; no build-logic convention plugin, no native seam"
+    },
+    ".agents/reports/platform-and-devops/BUN_SCRIPTS_DEV_VS_FEATURE_STRATEGY.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "no 'purpose' field in scripts/script-metadata.json; classification stayed in prose, not encoded/guarded"
+    },
+    ".agents/reports/platform-and-devops/BUN_SCRIPTS_SIMPLIFY_AND_TEST_PLAN.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "script-test-index + SCRIPT_TEST_INDEX.md exist, quality:scripts:check in CI; dup aliases (dev:local) remain, run-safe not CI-wired"
+    },
+    ".agents/reports/platform-and-devops/CICD_BLUEGREEN_TRAIN_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "All scripts (flip-active-color/reconcile/promote/slo-check/canary), workflows, launch/env/releases/*.json + edge-router exist"
+    },
+    ".agents/reports/platform-and-devops/CLOUDFLARE_BUILDOUT_PLAN.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "6 cloudflare-*.tf, tenants.ts, compose cloudflared x2, edge-router worker, turnstile components, pages/* all present"
+    },
+    ".agents/reports/platform-and-devops/CLOUDFLARE_DOMAIN_STRATEGY_REVIEW.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Reviewed artifacts exist but its fixes (for_each security across 4 zones, single tunnel writer, ADR) unimplemented"
+    },
+    ".agents/reports/platform-and-devops/COMMIT_OPTIMIZATION_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "Executed: check:large-files guard in package.json, .gitignore extended (**/reports/, site-breakdown), results section"
+    },
+    ".agents/reports/platform-and-devops/DOCKER_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "Phases 0-3 executed; launch/compose.yaml has 19 profiles: entries + 2 cloudflared services"
+    },
+    ".agents/reports/platform-and-devops/LINTING_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "Audit of live state confirmed: biome.jsonc + empty eslint stub, ci.yml lint/check-types, .githooks/pre-commit"
+    },
+    ".agents/reports/platform-and-devops/SERVER_END_TO_END_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "Phase1 landers now in launch/bun.lock; Phase2 deps added (rxjs/chroma-js/sonner); residual @ver only in sandbox trees"
+    },
+    ".agents/reports/platform-and-devops/SERVER_LAUNCHER_LOG_UX_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "classifyLogLine implemented in server-launcher/src/app/src/main/launcher-core.ts (+main.ts/runner.ts use it)"
+    },
+    ".agents/reports/platform-and-devops/SERVICE_OPTIMIZATION_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "Phase1 done: libraries/pipeline-runtime/ lib + quality:service-require-paths guard in launch/package.json; Phase2 plan-only"
+    },
+    ".agents/reports/strategy-and-assessments/P1_PLAN.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Legal migration V112__create_legal_runtime_tables.sql landed, but keystone Redis pool not done (RedisCommandClient still 1 socket/cmd)"
+    },
+    ".agents/reports/strategy-and-assessments/UNIT_TESTING_STRATEGY.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "Proposal; net-new asks unapplied: coverage gate still --min-lines 1, no coverage-baseline.json, no bunfig mirror exclude"
+    },
+    ".agents/Scrolls/indexes/PLATFORM_EVENTS_STRATEGY_INDEX.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "Live system: platform-event-catalog.json, PlatformEventController.kt/Service.kt, runtime.ts all present"
+    },
+    ".agents/Scrolls/strategies/agents-docs-reorganization-strategy.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": ".agents/Scrolls/README.md jump table exists, 3 phase checklists present, md count ~1175 (down from ~17k)"
+    },
+    ".agents/Scrolls/strategies/aichat-ollama-guide.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "aichat binary at ~/.cargo/bin/aichat with ~/.config/aichat/{config.yaml,roles}; guide is usage doc, env present"
+    },
+    ".agents/Scrolls/strategies/app-local-scrolls-migration-plan-2026-06-04.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "Doc marked SUPERSEDED; no apps/*/scrolls dirs exist (ls apps/*/scrolls empty), plan never executed"
+    },
+    ".agents/Scrolls/strategies/asset-storage-implementation-strategy.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "libraries/contracts/assets (asset-record/upload/delivery/object-keys/policy) + Kotlin AssetController/UploadService/ObjectStorage/VariantGen"
+    },
+    ".agents/Scrolls/strategies/auth-bot-control-decision-2026-06-06.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "Decision (throttle now, edge bot-control escalation); turnstile worker at launch/cloudflare/workers/turnstile-siteverify + app Turnstile.tsx"
+    },
+    ".agents/Scrolls/strategies/backend-migration-plan.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "PostgresCrmFrontendRepository.kt present, AirtableProjectsBaseFrontendService.kt gone, ToolsPage manifest/live-seeded-mock driven"
+    },
+    ".agents/Scrolls/strategies/controller-data-flow-migration-backlog.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Research/finance/projects controller migrations landed (crm research pages, statusOptions) but many mock-backed areas still open per doc"
+    },
+    ".agents/Scrolls/strategies/creative-recreation-brief.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "3 template ids resolve in content/site-templates/src/templates.ts + ContentSiteRenderer.tsx; only creative-refresh.css/thumbnails missing"
+    },
+    ".agents/Scrolls/strategies/DATA_STRATEGY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "All 10 libraries/contracts/*/data-ownership.json present + check-data-authority.mjs enforcement script exists"
+    },
+    ".agents/Scrolls/strategies/database-migration-tooling-strategy.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "package.json has db:docker:migrate, db:migrations:doctor, db:migrations:source-check, db:flyway:validate, db:migrations:smoke"
+    },
+    ".agents/Scrolls/strategies/design-system-optimization-strategy.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "createSubAppNextConfig.ts exists but token --check drift guard unconfirmed; mostly proposed phase checklists (DS_OPTIMIZATION_PHASE_*)"
+    },
+    ".agents/Scrolls/strategies/design-tokenization-migration-plan.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "audit-design-tokenization.ts exists under model-inventory; per-app phased palette migration is ongoing not complete"
+    },
+    ".agents/Scrolls/strategies/DEVELOPMENT_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Architecture realized (apps/app-shell-app, libraries/, services/) but policy doc w/ 12-item open backlog + drifted refs"
+    },
+    ".agents/Scrolls/strategies/frontend-feature-api-refactor-plan.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "features/ modules built: chat-app/features/chat-runtime, crm-app/features/crm-core, finance-app/features/finance"
+    },
+    ".agents/Scrolls/strategies/FULL_GA_AUDIT_TRAIL_POLICY.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "admin routes use browser-mutation-protection; AuthAuditService.kt + 8 events in platform/observability/full-ga-observability.ts"
+    },
+    ".agents/Scrolls/strategies/linode-postgres-provisioning.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "deploy:linode/preflight/launch scripts in pkg.json -> apps/app-shell-app/platform-ops/scripts/deploy + migrate-postgres helper"
+    },
+    ".agents/Scrolls/strategies/LOCAL_ENV_CONSOLIDATION_PLAN.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "env:run/check/doctor/probe scripts landed (scripts/environment/*) but central env/.env file does not exist"
+    },
+    ".agents/Scrolls/strategies/localai-gpu-tuning.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "Doc itself states no LocalAI runtime; only an aichat->ollama alias exists; nothing to implement"
+    },
+    ".agents/Scrolls/strategies/markdown-management-strategy.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "quality:readmes + scripts/quality/check-memory.mjs exist; rest is ownership/naming convention not enforced in code"
+    },
+    ".agents/Scrolls/strategies/package-structure-migration-plan.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Reorg happened but claimed packages/libraries|tooling|artifacts absent; libraries at root /libraries, tooling under apps/app-shell-app"
+    },
+    ".agents/Scrolls/strategies/redpanda-event-strategy.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "RedpandaPlatformEventPublisher.kt + PlatformEventController /strategy + waaas prefix + frontend platform-events emitters"
+    },
+    ".agents/Scrolls/strategies/spreadsheet-2-logic.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "services/finance/spreadsheet_2_Logic has src/logic-module.js, schemas/logic-module.schema.json, scripts/smoke-test.js"
+    },
+    ".agents/Scrolls/strategies/temporal-build-plan.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Phases1-3 built (workflows/config,common,finance/snapshot,crm/snapshot + V38/V39 + temporal-sdk) but chat intake/leadcapture absent"
+    },
+    ".agents/Scrolls/strategies/temporal-implementation-spec.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Temporal SDK 1.28.1 + config/outbox/run-refs + Finance/CRM snapshot workflows built; chat/leadcapture not"
+    },
+    ".agents/Scrolls/strategies/temporal-workflow-packs-by-workspace.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Of ~75 cataloged packs only Finance+CRM snapshot workflows realized under app-shell/workflows; rest planned"
+    },
+    ".agents/Scrolls/strategies/TOOLTIP_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "app-shell-tooltip.tsx wraps @wa-aas/ui-kit, used in shell+projects; native title= still in crm/chat apps"
+    },
+    ".agents/Scrolls/strategies/wa-aas-sales-send-yaml-strategy.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "memory/workflows/sales_outbound_campaign.yaml has entrypoint+5-agent chain+success_condition; app-registry yml lanes present"
+    },
+    ".agents/Scrolls/strategies/wa-aas-typescript-completion-strategy.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "Root + 13 per-app check-types scripts wired in package.json; 15 app tsconfigs still strict:false (migration ongoing)"
+    },
+    ".agents/Scrolls/strategies/SDK_STRATEGY.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "app-shell-sdk/static-server/control-plane-services/contracts packages exist+pkg-name imports; no clients/ dir, paths differ"
+    },
+    ".agents/Scrolls/strategies/sql-schema-improvement-strategy.md": {
+      "band": "yellow",
+      "basis": "code",
+      "evidence": "db:schema generate/sync/contracts guards exist; RLS now present (V121 baseline+policies) closing flagged gap #6"
+    },
+    ".agents/Scrolls/strategies/STATE_SPECIFIC_SEO_AEO_PLAN.md": {
+      "band": "red",
+      "basis": "code",
+      "evidence": "No projects/yoursolarinfo, build-site.mjs, or /solar/<state>/ pages exist in repo; only domain in DNS tf"
+    },
+    ".agents/Scrolls/strategies/stylesheet-token-management-strategy.md": {
+      "band": "green",
+      "basis": "code",
+      "evidence": "All 3 gates in package.json (audit:design-tokens, quality:shell-css, quality:app-style-contracts) + app-shell styles owner"
+    }
+  }
+}

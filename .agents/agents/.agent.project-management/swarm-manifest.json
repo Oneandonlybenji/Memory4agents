@@ -1,0 +1,133 @@
+{
+  "system": {
+    "name": "Project Management Swarm",
+    "version": "1.0.0",
+    "global_objective": "Turn project-management intent into research-backed, prioritized, execution-ready, quality-checked delivery plans by routing work through defined specialist agents while preserving context and enforcing quality gates."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "user_inputs",
+      "notes",
+      "payload",
+      "dependencies",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route requests, decompose work, coordinate handoffs, and integrate final outputs.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "research"
+      ]
+    },
+    "research": {
+      "purpose": "Generate evidence-based findings and uncertainty/risk signals from inputs.",
+      "paths": {
+        "agent_md": "research/agent.md",
+        "prompt": "research/prompt.md",
+        "schema": "research/schema.json"
+      },
+      "default_next": [
+        "strategy"
+      ]
+    },
+    "strategy": {
+      "purpose": "Convert findings into prioritized strategy recommendations and tradeoffs.",
+      "paths": {
+        "agent_md": "strategy/agent.md",
+        "prompt": "strategy/prompt.md",
+        "schema": "strategy/schema.json"
+      },
+      "default_next": [
+        "production"
+      ]
+    },
+    "production": {
+      "purpose": "Convert strategy into execution-ready plan with dependencies and acceptance criteria.",
+      "paths": {
+        "agent_md": "production/agent.md",
+        "prompt": "production/prompt.md",
+        "schema": "production/schema.json"
+      },
+      "default_next": [
+        "optimization"
+      ]
+    },
+    "optimization": {
+      "purpose": "Select cost-efficient models and workflows for downstream tasks while preserving required quality and guardrails.",
+      "paths": {
+        "agent_md": "research/optimization/agent.md",
+        "prompt": "research/optimization/prompt.md",
+        "schema": "research/optimization/schema.json"
+      },
+      "default_next": [
+        "qa"
+      ]
+    },
+    "qa": {
+      "purpose": "Validate completeness, correctness, and readiness before user-facing completion.",
+      "paths": {
+        "agent_md": "qa/agent.md",
+        "prompt": "qa/prompt.md",
+        "schema": "qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_project_context",
+      "to": "orchestrator",
+      "then": [
+        "research"
+      ]
+    },
+    {
+      "condition": "request_requires_evidence_or_synthesis",
+      "to": "research",
+      "then": [
+        "strategy"
+      ]
+    },
+    {
+      "condition": "request_requires_prioritization_or_tradeoffs",
+      "to": "strategy",
+      "then": [
+        "production"
+      ]
+    },
+    {
+      "condition": "request_requires_execution_plan_or_acceptance_criteria",
+      "to": "production",
+      "then": [
+        "optimization"
+      ]
+    },
+    {
+      "condition": "request_requires_cost_or_model_workflow_selection",
+      "to": "optimization",
+      "then": [
+        "qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

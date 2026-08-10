@@ -1,0 +1,33 @@
+# Argo CD Application for the local GitOps-loop proof: auto-sync + self-heal +
+# prune from the in-cluster git origin (git-server.yaml), deploying the
+# wa-aas-platform chart with the local overlay into wa-aas-gitops.
+# Ingress is disabled here so it does not collide with the helm-CLI release's
+# ingress hosts in wa-aas-local.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wa-aas-local
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # git:// (daemon) — Argo CD's resolver cannot list refs over git's dumb
+    # HTTP protocol, so the httpd port is for humans/debugging only.
+    repoURL: git://git-server.gitops.svc.cluster.local/wa-aas-gitops.git
+    targetRevision: main
+    path: wa-aas-platform
+    helm:
+      valueFiles:
+        - values-local.yaml
+      parameters:
+        - name: ingress.enabled
+          value: "false"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: wa-aas-gitops
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

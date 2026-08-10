@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CreativeBrandStrategyOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "brand-strategy" },
+        "brand_systems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "summary", "audience_focus"],
+            "properties": {
+              "name": { "type": "string" },
+              "summary": { "type": "string" },
+              "audience_focus": { "type": "string" },
+              "voice_pillars": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "theme_directions": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "guardrails": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

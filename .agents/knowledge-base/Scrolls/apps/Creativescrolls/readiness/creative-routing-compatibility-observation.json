@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "status": "not_started",
+  "observedAt": "2026-07-17T06:17:57Z",
+  "eventName": "creative.compatibility_redirect.used",
+  "firstQualifyingRelease": null,
+  "normalReleases": [],
+  "requiredObservation": {
+    "minimumDays": 30,
+    "orNormalReleases": 2,
+    "familyWindowDays": 30,
+    "singleRouteWindowDays": 14
+  },
+  "thresholds": {
+    "internalOriginHits": 0,
+    "unknownOriginHits": 0,
+    "totalHitsPerFamilyLessThan": 20,
+    "uniqueAuthenticatedUsersPerFamilyLessThan": 5,
+    "maxSingleRouteHits": 5
+  },
+  "families": [
+    "app-shell",
+    "crm-sales",
+    "creative-consolidation",
+    "sandbox"
+  ],
+  "telemetryQuery": "apps/app-shell-app/platform-ops/scripts/db/creative-compatibility-retirement.sql",
+  "releaseEvidence": {
+    "currentBranch": "security/rbac-hardening",
+    "currentCommit": "3a063256ec0dfe9e9808f32201e43fd0e2a52e28",
+    "catalogEventPresentInCurrentCommit": false,
+    "routingOwnershipFilePresentInCurrentCommit": false,
+    "existingTags": [
+      "pre-optimize-backup"
+    ],
+    "qualifyingReleaseTagsContainingRoutingOwnership": [],
+    "worktreeIndexLockPresent": true
+  },
+  "lastBlockedAudit": {
+    "checkedAt": "2026-07-17T06:17:57Z",
+    "currentCommit": "3a063256ec0dfe9e9808f32201e43fd0e2a52e28",
+    "existingTags": [
+      "pre-optimize-backup"
+    ],
+    "qualifyingReleaseFound": false,
+    "reason": "No commit or tag containing both the Creative route-ownership contract and the cataloged compatibility event has shipped, so the production observation window and external-bookmark confirmation cannot begin."
+  },
+  "localPreReleaseBaseline": {
+    "qualifiesForRemoval": false,
+    "reason": "The catalog event and compatibility routes have not shipped in a qualifying release, so zero local hits cannot satisfy an elapsed production observation window.",
+    "unknownFamilyHits30d": 0,
+    "unexpectedFamilyHits30d": 0,
+    "families": [
+      {
+        "family": "app-shell",
+        "totalHits30d": 0,
+        "uniqueAuthenticatedUsers30d": 0,
+        "internalOriginHits30d": 0,
+        "unknownOriginHits30d": 0,
+        "maxSingleRouteHits14d": 0
+      },
+      {
+        "family": "crm-sales",
+        "totalHits30d": 0,
+        "uniqueAuthenticatedUsers30d": 0,
+        "internalOriginHits30d": 0,
+        "unknownOriginHits30d": 0,
+        "maxSingleRouteHits14d": 0
+      },
+      {
+        "family": "creative-consolidation",
+        "totalHits30d": 0,
+        "uniqueAuthenticatedUsers30d": 0,
+        "internalOriginHits30d": 0,
+        "unknownOriginHits30d": 0,
+        "maxSingleRouteHits14d": 0
+      },
+      {
+        "family": "sandbox",
+        "totalHits30d": 0,
+        "uniqueAuthenticatedUsers30d": 0,
+        "internalOriginHits30d": 0,
+        "unknownOriginHits30d": 0,
+        "maxSingleRouteHits14d": 0
+      }
+    ]
+  },
+  "notes": [
+    "The compatibility event was referenced by Creative but absent from the shared platform-event catalog, so prior calls were rejected client-side and did not start a valid observation window.",
+    "The first qualifying release must contain the catalog entry, generated Kotlin catalog, compatibility routes, and redirect-origin metadata.",
+    "Attach the production SQL result and release identifiers here before removing any compatibility family."
+  ]
+}

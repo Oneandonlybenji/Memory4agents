@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ShellIdentityAndAccessOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "identity-and-access" },
+        "identity_context": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string" },
+            "session_model": { "type": "string" },
+            "tenant_scope": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "permission_gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["surface", "required_permission"],
+            "properties": {
+              "surface": { "type": "string" },
+              "required_permission": { "type": "string" },
+              "roles": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "default_decision": {
+                "type": "string",
+                "enum": ["allow", "deny"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "access_gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,119 @@
+{
+  "system": {
+    "name": "Creative Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert brand and content requests into reusable, scalable creative systems, campaign plans, and production-ready assets."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "brand_themes",
+      "voice_pillars",
+      "channel_mix",
+      "campaign_goals",
+      "asset_formats",
+      "templates",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route creative work, preserve brand context, and integrate specialist outputs into a single package.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "brand-strategy",
+        "content-planning"
+      ]
+    },
+    "brand-strategy": {
+      "purpose": "Define brand positioning, messaging pillars, visual direction, and reusable identity rules.",
+      "paths": {
+        "agent_md": "brand-strategy/agent.md",
+        "prompt": "brand-strategy/prompt.md",
+        "schema": "brand-strategy/schema.json"
+      },
+      "default_next": [
+        "content-planning"
+      ]
+    },
+    "content-planning": {
+      "purpose": "Turn brand direction into channel plans, content calendars, repurposing matrices, and campaign briefs.",
+      "paths": {
+        "agent_md": "content-planning/agent.md",
+        "prompt": "content-planning/prompt.md",
+        "schema": "content-planning/schema.json"
+      },
+      "default_next": [
+        "content-production"
+      ]
+    },
+    "content-production": {
+      "purpose": "Create copy, asset packages, and template-ready content that can scale across channels.",
+      "paths": {
+        "agent_md": "content-production/agent.md",
+        "prompt": "content-production/prompt.md",
+        "schema": "content-production/schema.json"
+      },
+      "default_next": [
+        "creative-qa"
+      ]
+    },
+    "creative-qa": {
+      "purpose": "Validate brand consistency, channel fit, reuse-readiness, and approval completeness before release.",
+      "paths": {
+        "agent_md": "creative-qa/agent.md",
+        "prompt": "creative-qa/prompt.md",
+        "schema": "creative-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_brand_context",
+      "to": "orchestrator",
+      "then": [
+        "brand-strategy"
+      ]
+    },
+    {
+      "condition": "request_requires_brand_positioning_or_theme_direction",
+      "to": "brand-strategy",
+      "then": [
+        "content-planning"
+      ]
+    },
+    {
+      "condition": "request_requires_content_calendar_or_repurposing_system",
+      "to": "content-planning",
+      "then": [
+        "content-production"
+      ]
+    },
+    {
+      "condition": "request_requires_asset_creation_or_template_generation",
+      "to": "content-production",
+      "then": [
+        "creative-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_creative_release",
+      "to": "creative-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

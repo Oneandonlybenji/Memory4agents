@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GameDesignOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "game-design" },
+        "mechanics_specs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["mechanic_name", "core_loop_role", "summary"],
+            "properties": {
+              "mechanic_name": { "type": "string" },
+              "core_loop_role": { "type": "string" },
+              "summary": { "type": "string" },
+              "progression_hooks": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "balance_levers": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["high", "medium", "low"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "design_gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

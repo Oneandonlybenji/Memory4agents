@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ShellNavigationAndThemingOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "navigation-and-theming" },
+        "navigation_model": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "surface"],
+            "properties": {
+              "label": { "type": "string" },
+              "surface": { "type": "string" },
+              "launchpad_group": { "type": "string" },
+              "visible_when": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "theming_tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["token", "usage"],
+            "properties": {
+              "token": { "type": "string" },
+              "usage": { "type": "string" },
+              "modes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["light", "dark"]
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "layout_slots": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

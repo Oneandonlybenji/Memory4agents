@@ -1,0 +1,117 @@
+{
+  "system": {
+    "name": "Frontend Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert frontend requests into accessible, token-driven UI built on the shared design system, honoring app and subapp boundaries."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "ui_routes",
+      "component_usage",
+      "design_tokens",
+      "a11y_states",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route frontend work, preserve design-system and boundary context, and integrate specialist outputs into one UI change.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "ui-architecture",
+        "components-and-tokens"
+      ]
+    },
+    "ui-architecture": {
+      "purpose": "Define app routes, layout, page composition, and client/server state structure.",
+      "paths": {
+        "agent_md": "ui-architecture/agent.md",
+        "prompt": "ui-architecture/prompt.md",
+        "schema": "ui-architecture/schema.json"
+      },
+      "default_next": [
+        "components-and-tokens"
+      ]
+    },
+    "components-and-tokens": {
+      "purpose": "Reuse @wa-aas/ui components and @wa-aas/design-system-base tokens; no raw values; honor the ui-kit-vs-legacy trap.",
+      "paths": {
+        "agent_md": "components-and-tokens/agent.md",
+        "prompt": "components-and-tokens/prompt.md",
+        "schema": "components-and-tokens/schema.json"
+      },
+      "default_next": [
+        "interaction-and-a11y"
+      ]
+    },
+    "interaction-and-a11y": {
+      "purpose": "Build forms, keyboard access, focus, and responsive/dark/forced-colors/reduced-motion states.",
+      "paths": {
+        "agent_md": "interaction-and-a11y/agent.md",
+        "prompt": "interaction-and-a11y/prompt.md",
+        "schema": "interaction-and-a11y/schema.json"
+      },
+      "default_next": [
+        "frontend-qa"
+      ]
+    },
+    "frontend-qa": {
+      "purpose": "Validate boundaries, token usage, accessibility, and states before release.",
+      "paths": {
+        "agent_md": "frontend-qa/agent.md",
+        "prompt": "frontend-qa/prompt.md",
+        "schema": "frontend-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_frontend_context",
+      "to": "orchestrator",
+      "then": [
+        "ui-architecture"
+      ]
+    },
+    {
+      "condition": "request_requires_route_or_layout_structure",
+      "to": "ui-architecture",
+      "then": [
+        "components-and-tokens"
+      ]
+    },
+    {
+      "condition": "request_requires_component_or_token_decisions",
+      "to": "components-and-tokens",
+      "then": [
+        "interaction-and-a11y"
+      ]
+    },
+    {
+      "condition": "request_requires_interaction_or_a11y_states",
+      "to": "interaction-and-a11y",
+      "then": [
+        "frontend-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "frontend-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

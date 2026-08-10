@@ -1,0 +1,13 @@
+{
+  "watchlist": [
+    { "type": "currency", "symbol": "EUR/USD", "value": 1.092, "change": 0.45 },
+    { "type": "crypto", "symbol": "BTC/USD", "value": 43250, "change": 2.34 },
+    { "type": "commodity", "symbol": "XAU", "value": 2034.5, "change": 0.85 }
+  ],
+  "conversion": {
+    "from": "USD",
+    "to": "EUR",
+    "amount": 1000
+  },
+  "seedNote": "Use the watchlist and conversion seed to validate whether operators prefer one compact desk over the broader sandbox page."
+}

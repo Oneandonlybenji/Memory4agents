@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "updated": "2026-07-23",
+  "doc": ".agents/Scrolls/indexes/REVENUE_PILLAR_INDEX.md",
+  "consumer": "apps/app-shell-app/platform-ops/scripts/quality/checklist-portfolio.mjs",
+  "curves": {
+    "threshold": "f(c) = c^2 — lift realizes near completion (a half-built checkout ships nothing)",
+    "linear": "f(c) = c — each shipped unit adds lift (each guide/page earns traffic)",
+    "diminishing": "f(c) = sqrt(c) — early wins carry most of the lift"
+  },
+  "defaultSection": { "key": "unclassified", "baseLift": 20, "curve": "linear" },
+  "sections": [
+    {
+      "key": "direct-payments",
+      "baseLift": 95,
+      "curve": "threshold",
+      "match": "checkout|payment|square|\\bnmi\\b|authorize|wallet|apple.?pay|google.?pay|deposit|charge|pos\\b",
+      "what": "The live money path: leadcarvan checkout (Square live in sandbox, Auth.Net + NMI wired), webhooks mirrored into finance, digital wallets, the checkout-kit extraction.",
+      "paths": ["sites/leadcarvan/src/lib/checkout/", "sites/leadcarvan/src/pages/checkout-deposit.astro", "sites/leadcarvan/src/components/CheckoutShell.astro"]
+    },
+    {
+      "key": "recurring-revenue",
+      "baseLift": 90,
+      "curve": "threshold",
+      "match": "subscription|recurring|billing|refund|invoice|retainer",
+      "what": "The unbuilt half of the Square integration — refunds/customers/cards/subscriptions. Building it converts one-off deposits into recurring income.",
+      "paths": ["(unbuilt — Square integration gap list)"]
+    },
+    {
+      "key": "lead-generation",
+      "baseLift": 75,
+      "curve": "linear",
+      "match": "leadcarvan|bookwithbenji|oneandonlybenji|yoursolarinfo|yourhvacinfo|keystroke.?lock|sites/|\\bseo\\b|guides?\\b|niche|hero|landing|campaign|lead.?mag|contact.?form|structured.?data|json.?ld|sitemap|pixel",
+      "what": "The /sites funnels: pages, heroes/CTAs, /guides SEO lane, niches, structured data, analytics pixels, campaigns. Each shipped unit compounds traffic → leads → checkout.",
+      "paths": ["sites/leadcarvan/", "sites/bookwithbenji/", "sites/yoursolarinfo/", "sites/yourhvacinfo/", "sites/oneandonlybenji/", "sites/wa-aas/", "sites/_starter-template/"]
+    },
+    {
+      "key": "sales-pipeline",
+      "baseLift": 65,
+      "curve": "diminishing",
+      "match": "crm|meddpicc|outreach|sales.?pipeline|deals?\\b|prospect|enrichment|cadence",
+      "what": "CRM as the conversion engine: pipeline/deals, MEDDPICC reviews, outreach cadences, sources (502 FB groups imported), enrichment. Converts leads the sites generate.",
+      "paths": ["apps/crm-app/", "services/crm/"]
+    },
+    {
+      "key": "client-delivery-saas",
+      "baseLift": 55,
+      "curve": "linear",
+      "match": "app-(chat|product|project-management|customer-success|game|legal|tech)|launchpad|onboarding|tenant|workspace|subapp|app.?shell|saas|client.?dns",
+      "what": "The sellable platform: app.leadcaravan.com login → launchpad, the product app surfaces, tenant onboarding, Cloudflare-for-SaaS DNS onboarding. Retention + expansion revenue.",
+      "paths": ["apps/app-shell-app/", "apps/chat-app/", "apps/project-management-app/", "apps/customer-success-app/", "sites/CLOUDFLARE_FOR_SAAS_CLIENT_DNS_ONBOARDING_CHECKLIST.md"]
+    },
+    {
+      "key": "revenue-measurement",
+      "baseLift": 40,
+      "curve": "diminishing",
+      "match": "finance|revenue|airtable|dashboard|metrics?\\b|analytics|reporting",
+      "what": "Finance app + airtable base + dashboards. Measures and protects income (pricing, collections) rather than creating it.",
+      "paths": ["apps/finance-app/", "services/finance/"]
+    },
+    {
+      "key": "enablement-platform",
+      "baseLift": 25,
+      "curve": "diminishing",
+      "match": "platform-and-devops|backend-and-data|infra|docker|compose|tunnel|deploy|k8s|kubernetes|migration|build|ci\\b|pipeline\\.yml|env\\b|secrets?",
+      "what": "Infra, deploys, tunnels, CI, schema. A multiplier on everything above but generates no direct income; earns its lift by unblocking the sections that do.",
+      "paths": ["launch/", "env/", "infra/", "services/"]
+    },
+    {
+      "key": "overhead-docs",
+      "baseLift": 8,
+      "curve": "diminishing",
+      "match": "index-reports|agents-and-models|scrolls|memory|readme|docs?-reorg|index\\.report|checklist.?ryg|report.?doc",
+      "what": "Indexes, report hygiene, agent tooling docs. Keeps the machine navigable; near-zero direct revenue.",
+      "paths": [".agents/"]
+    }
+  ],
+  "boosts": [
+    { "match": "go.?live|prod.?cutover|production.?credential|domain.?registration", "add": 15, "why": "unlocks REAL charging — Square is sandbox-only until the prod cutover" },
+    { "match": "conversion|pricing|cta\\b", "add": 10, "why": "directly moves close-rate on existing traffic" },
+    { "match": "retention|churn|renewal", "add": 8, "why": "protects recurring income" },
+    { "match": "security|rls|auth\\b|secret", "add": 8, "why": "revenue protection — a breach is negative lift" }
+  ]
+}

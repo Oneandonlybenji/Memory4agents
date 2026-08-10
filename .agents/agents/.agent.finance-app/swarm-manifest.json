@@ -1,0 +1,117 @@
+{
+  "system": {
+    "name": "Finance Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert finance requests into accurate models, statements, and controls-compliant financial assets."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "financial_models",
+      "statements",
+      "controls",
+      "reconciliation_state",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route finance work, preserve accounting and controls context, and integrate specialist outputs into a single package.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "financial-modeling",
+        "reporting-statements"
+      ]
+    },
+    "financial-modeling": {
+      "purpose": "Build forecasts, scenarios, reconciliation logic, and unit-economics models for downstream statements.",
+      "paths": {
+        "agent_md": "financial-modeling/agent.md",
+        "prompt": "financial-modeling/prompt.md",
+        "schema": "financial-modeling/schema.json"
+      },
+      "default_next": [
+        "reporting-statements"
+      ]
+    },
+    "reporting-statements": {
+      "purpose": "Produce P&L, balance, and cash statements, invoices, dashboards, and exports from modeled inputs.",
+      "paths": {
+        "agent_md": "reporting-statements/agent.md",
+        "prompt": "reporting-statements/prompt.md",
+        "schema": "reporting-statements/schema.json"
+      },
+      "default_next": [
+        "controls-compliance"
+      ]
+    },
+    "controls-compliance": {
+      "purpose": "Apply audit trail, approval and segregation controls, RLS and data-access, and regulatory checks.",
+      "paths": {
+        "agent_md": "controls-compliance/agent.md",
+        "prompt": "controls-compliance/prompt.md",
+        "schema": "controls-compliance/schema.json"
+      },
+      "default_next": [
+        "finance-qa"
+      ]
+    },
+    "finance-qa": {
+      "purpose": "Validate numeric accuracy, reconciliation, controls coverage, and handoff completeness.",
+      "paths": {
+        "agent_md": "finance-qa/agent.md",
+        "prompt": "finance-qa/prompt.md",
+        "schema": "finance-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_finance_context",
+      "to": "orchestrator",
+      "then": [
+        "financial-modeling"
+      ]
+    },
+    {
+      "condition": "request_requires_forecast_scenario_or_reconciliation_logic",
+      "to": "financial-modeling",
+      "then": [
+        "reporting-statements"
+      ]
+    },
+    {
+      "condition": "request_requires_statements_invoices_or_dashboards",
+      "to": "reporting-statements",
+      "then": [
+        "controls-compliance"
+      ]
+    },
+    {
+      "condition": "request_requires_controls_audit_or_regulatory_checks",
+      "to": "controls-compliance",
+      "then": [
+        "finance-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "finance-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

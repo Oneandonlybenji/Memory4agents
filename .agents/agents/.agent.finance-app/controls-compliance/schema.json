@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FinanceControlsComplianceOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "controls-compliance" },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["control", "result"],
+            "properties": {
+              "control": { "type": "string" },
+              "control_type": {
+                "type": "string",
+                "enum": ["audit_trail", "approval", "segregation", "rls_data_access", "regulatory"]
+              },
+              "result": {
+                "type": "string",
+                "enum": ["pass", "fail", "not_checked"]
+              },
+              "severity": {
+                "type": "string",
+                "enum": ["high", "medium", "low"]
+              },
+              "remediation": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "controls_coverage": {
+          "type": "string",
+          "enum": ["complete", "partial", "insufficient"]
+        },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

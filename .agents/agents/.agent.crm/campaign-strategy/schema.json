@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SalesCampaignStrategyOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "campaign-strategy" },
+        "campaign_plan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "priority", "channel", "cta"],
+            "properties": {
+              "name": { "type": "string" },
+              "priority": {
+                "type": "string",
+                "enum": ["critical", "high", "medium", "low"]
+              },
+              "channel": { "type": "string" },
+              "cta": { "type": "string" },
+              "sequence_step": { "type": "integer", "minimum": 1 },
+              "rationale": { "type": "string" },
+              "risk": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "recommended_motion": { "type": "string" },
+        "handoff_context": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

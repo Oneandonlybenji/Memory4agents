@@ -1,0 +1,208 @@
+name: Build Images
+
+# Build + push the production container images (Micronaut backend, Next frontend)
+# to GHCR with build-provenance attestation. This is the containerization on-ramp:
+# the systemd/bundle deploy still works unchanged; these images feed the compose
+# prod stack (launch/compose.prod.yaml) and any future Kubernetes/ArgoCD path.
+#
+# See .agents/reports/CICD_BLUEGREEN_TRAIN_STRATEGY.md (§ Future directions).
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "services/chat/chat-gateway/**"
+      - "apps/app-shell-app/**"
+      - "libraries/**"
+      - "launch/compose.prod.yaml"
+      - ".github/workflows/build-images.yml"
+  workflow_dispatch:
+    inputs:
+      push:
+        description: Push images to GHCR (false = build only)
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-images-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUN_VERSION: "1.3.14"
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    name: Build And Push Images
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # record pushed image digests into env/releases (GitOps pin)
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun workspace
+        uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+            apps/**/node_modules
+            services/**/node_modules
+            libraries/**/node_modules
+          cache-key: ${{ runner.os }}-build-images-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json', 'turbo.json', 'apps/**/package.json', 'services/**/package.json', 'libraries/**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-build-images-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-build-images-bun-
+
+      - name: Setup Java
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Build backend runner jar
+        run: bun run repo:run build:backend:ci
+
+      - name: Compute image refs
+        id: refs
+        run: |
+          owner="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          base="${REGISTRY}/${owner}/wa-aas"
+          {
+            echo "backend=${base}/chat-gateway"
+            echo "frontend=${base}/app-shell"
+            echo "sha=${GITHUB_SHA::12}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        if: github.event_name == 'push' || github.event.inputs.push == 'true'
+        run: echo "${{ github.token }}" | docker login "$REGISTRY" -u "${{ github.actor }}" --password-stdin
+
+      - name: Build backend image
+        env:
+          IMAGE: ${{ steps.refs.outputs.backend }}
+          TAG: ${{ steps.refs.outputs.sha }}
+          DO_PUSH: ${{ github.event_name == 'push' || github.event.inputs.push == 'true' }}
+        run: |
+          out=(--load); [[ "$DO_PUSH" == "true" ]] && out=(--push)
+          docker buildx build "${out[@]}" \
+            --metadata-file /tmp/backend-meta.json \
+            -t "${IMAGE}:${TAG}" -t "${IMAGE}:latest" \
+            -f services/chat/chat-gateway/Dockerfile \
+            services/chat/chat-gateway
+
+      - name: Build frontend image
+        env:
+          IMAGE: ${{ steps.refs.outputs.frontend }}
+          TAG: ${{ steps.refs.outputs.sha }}
+          DO_PUSH: ${{ github.event_name == 'push' || github.event.inputs.push == 'true' }}
+        run: |
+          out=(--load); [[ "$DO_PUSH" == "true" ]] && out=(--push)
+          docker buildx build "${out[@]}" \
+            --metadata-file /tmp/frontend-meta.json \
+            -t "${IMAGE}:${TAG}" -t "${IMAGE}:latest" \
+            -f apps/app-shell-app/Dockerfile \
+            .
+
+      - name: Scan backend image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.refs.outputs.backend }}:${{ steps.refs.outputs.sha }}
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+          ignore-unfixed: false
+          format: table
+          exit-code: "1"
+
+      - name: Scan frontend image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.refs.outputs.frontend }}:${{ steps.refs.outputs.sha }}
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+          ignore-unfixed: false
+          format: table
+          exit-code: "1"
+
+      - name: Resolve image digests
+        id: digests
+        if: github.event_name == 'push' || github.event.inputs.push == 'true'
+        run: |
+          echo "backend=$(jq -r '."containerimage.digest"' /tmp/backend-meta.json)" >> "$GITHUB_OUTPUT"
+          echo "frontend=$(jq -r '."containerimage.digest"' /tmp/frontend-meta.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Attest backend image provenance
+        if: github.event_name == 'push' || github.event.inputs.push == 'true'
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-name: ${{ steps.refs.outputs.backend }}
+          subject-digest: ${{ steps.digests.outputs.backend }}
+          push-to-registry: true
+
+      - name: Attest frontend image provenance
+        if: github.event_name == 'push' || github.event.inputs.push == 'true'
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-name: ${{ steps.refs.outputs.frontend }}
+          subject-digest: ${{ steps.digests.outputs.frontend }}
+          push-to-registry: true
+
+      - name: Install Cosign
+        if: github.event_name == 'push' || github.event.inputs.push == 'true'
+        uses: sigstore/cosign-installer@v3.9.2
+
+      - name: Sign pushed images
+        if: github.event_name == 'push' || github.event.inputs.push == 'true'
+        env:
+          COSIGN_EXPERIMENTAL: "true"
+        run: |
+          cosign sign --yes "${{ steps.refs.outputs.backend }}@${{ steps.digests.outputs.backend }}"
+          cosign sign --yes "${{ steps.refs.outputs.frontend }}@${{ steps.digests.outputs.frontend }}"
+
+      - name: Record image digests to git (GitOps pin)
+        if: github.event_name == 'push' || github.event.inputs.push == 'true'
+        env:
+          BACKEND_DIGEST: ${{ steps.digests.outputs.backend }}
+          FRONTEND_DIGEST: ${{ steps.digests.outputs.frontend }}
+        run: |
+          deploy_dir=services/App-Shell/platform-ops/scripts/deploy
+          export RELEASE_UPDATED_BY="build-images#${GITHUB_RUN_ID}"
+          bash "$deploy_dir/release-manifest.sh" production set-digest backend "$BACKEND_DIGEST"
+          bash "$deploy_dir/release-manifest.sh" production set-digest frontend "$FRONTEND_DIGEST"
+          bash "$deploy_dir/release-manifest.sh" production set-release "$GITHUB_SHA"
+          git config user.name "wa-aas-release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git add launch/env/releases/production.json
+          if git diff --cached --quiet; then
+            echo "Digests already current; nothing to record."
+            exit 0
+          fi
+          git commit -m "chore(release): pin image digests @ ${GITHUB_SHA::12} [record]"
+          # Rebase-retry in case the release train recorded concurrently.
+          pushed=false
+          for _ in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then pushed=true; break; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || break
+          done
+          [[ "$pushed" == true ]] || echo "::warning::Digest record push failed (branch protection?). Images are pushed + attested; git pin skipped — reconcile drift-check will flag it."
+
+      - name: Image build summary
+        run: |
+          {
+            echo "### Container images"
+            echo "- Backend: \`${{ steps.refs.outputs.backend }}:${{ steps.refs.outputs.sha }}\`"
+            echo "- Frontend: \`${{ steps.refs.outputs.frontend }}:${{ steps.refs.outputs.sha }}\`"
+            echo "- Pushed: \`${{ github.event_name == 'push' || github.event.inputs.push == 'true' }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

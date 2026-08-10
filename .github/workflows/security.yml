@@ -1,0 +1,283 @@
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUN_VERSION: "1.3.14"
+
+jobs:
+  endpoint-inventory:
+    name: Endpoint Inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+          cache-key: ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-security-bun-
+      - run: bun run repo:run quality:endpoints
+
+  backend-action-inventory:
+    name: Backend Action Inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+          cache-key: ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-security-bun-
+      - run: bun run repo:run quality:backend-actions
+
+  role-bundle-permissions:
+    name: Role Bundle Permissions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+          cache-key: ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-security-bun-
+      - run: bun run repo:run security:role-bundles
+
+  permission-catalog:
+    name: Permission Catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+          cache-key: ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-security-bun-
+      - run: bun run repo:run security:permission-catalog
+
+  rbac-control-plane:
+    name: RBAC Control Plane
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+          cache-key: ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-security-bun-
+      - run: bun run security:rbac
+      # Asserts no default tenant role bundle reaches platform.admin / app.tech.access /
+      # app.sandbox.access, that Admin, Tech, and Sandbox stay unreachable from every
+      # default bundle, and that the workspace roles below `manager` (member/editor/viewer)
+      # cannot enter the Finance or Legal apps. Keeps the 2026-08-03 role-by-app matrix from
+      # silently regressing. NOT part of `security:rbac` — it is this separate step.
+      - run: bun run security:role-app-matrix
+
+  rls-policy-coverage:
+    name: RLS Policy Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+          cache-key: ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-security-bun-
+      - run: bun run repo:run security:rls
+
+  identity-surface:
+    name: Identity Surface Guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+          cache-key: ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-security-bun-
+      - run: bun run security:identity-surface
+
+  secret-scan:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: High-confidence repository scan
+        run: node scripts/quality/check-secret-hygiene.mjs
+      - name: Gitleaks scan
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLEAKS_ENABLE_COMMENTS: false
+
+  dependency-review:
+    name: Dependency Review
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/dependency-review-action@ce3cf9537a52e8119d91fd484ab5b8a807627bf8 # v4.6.0
+        with:
+          fail-on-severity: high
+
+  bun-audit:
+    name: Bun Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-bun-workspace
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+          cache-paths: |
+            ~/.bun/install/cache
+            node_modules
+          cache-key: ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-security-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-security-bun-
+      - run: bun audit --audit-level high
+
+  osv-scanner:
+    name: OSV Scanner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: OSV dependency scan
+        uses: google/osv-scanner-action/osv-scanner-action@v2.2.1
+        with:
+          scan-args: |-
+            --recursive
+            --skip-git
+            --format=sarif
+            --output=/tmp/osv-results.sarif
+            .
+      - name: Upload OSV SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@87557b9c84dde89fdd9b10e88954ac2f4248e463 # v4
+        with:
+          sarif_file: /tmp/osv-results.sarif
+
+  container-image-scan:
+    name: Container Image Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - postgres:16
+          - nginx:1.27-alpine
+          - redis:7-alpine
+          - docker.redpanda.com/redpandadata/redpanda:v24.3.5
+          - minio/minio:RELEASE.2024-10-29T16-01-48Z
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Scan ${{ matrix.image }}
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ matrix.image }}
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          format: table
+          exit-code: "1"
+
+  gradle-dependencies:
+    name: Gradle Dependency Submission
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+      - uses: gradle/actions/dependency-submission@4d9f0ba0025fe599b4ebab900eb7f3a1d93ef4c2 # v5.0.0
+        with:
+          build-root-directory: services/chat/chat-gateway

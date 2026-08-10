@@ -1,0 +1,44 @@
+<!-- bucket 0084 -->
+
+#### sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components
+
+- **ImageWithFallback** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/figma/ImageWithFallback.tsx` — Figma-exported image with error fallback _(mirror/variant copy)_
+- **Accordion** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/accordion.tsx` — shadcn/ui radix accordion primitives wrapper _(mirror/variant copy)_
+- **AlertDialog** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/alert-dialog.tsx` — shadcn/ui radix alert dialog primitives wrapper _(mirror/variant copy)_
+- **Alert** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/alert.tsx` — shadcn/ui styled alert banner component _(mirror/variant copy)_
+- **AspectRatio** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/aspect-ratio.tsx` — shadcn/ui radix aspect-ratio primitive wrapper _(mirror/variant copy)_
+- **Avatar** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/avatar.tsx` — shadcn/ui radix avatar primitives wrapper _(mirror/variant copy)_
+- **Badge** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/badge.tsx` — shadcn/ui styled badge/pill component _(mirror/variant copy)_
+- **Breadcrumb** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/breadcrumb.tsx` — shadcn/ui breadcrumb navigation components _(mirror/variant copy)_
+- **Button** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/button.tsx` — shadcn/ui styled button with variants _(mirror/variant copy)_
+- **Calendar** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/calendar.tsx` — shadcn/ui react-day-picker calendar wrapper _(mirror/variant copy)_
+- **Card** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/card.tsx` — shadcn/ui card container subcomponents _(mirror/variant copy)_
+- **Carousel** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/carousel.tsx` — shadcn/ui embla-based carousel components _(mirror/variant copy)_
+- **Chart** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/chart.tsx` — shadcn/ui recharts wrapper with theming _(mirror/variant copy)_
+- **Checkbox** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/checkbox.tsx` — shadcn/ui radix checkbox primitive wrapper _(mirror/variant copy)_
+- **Collapsible** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/collapsible.tsx` — shadcn/ui radix collapsible primitive wrapper _(mirror/variant copy)_
+- **Command** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/command.tsx` — shadcn/ui cmdk command palette wrapper _(mirror/variant copy)_
+- **ContextMenu** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/context-menu.tsx` — shadcn/ui radix context menu primitives wrapper _(mirror/variant copy)_
+- **Dialog** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/dialog.tsx` — shadcn/ui radix dialog/modal primitives wrapper _(mirror/variant copy)_
+- **Drawer** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/drawer.tsx` — shadcn/ui vaul drawer component wrapper _(mirror/variant copy)_
+- **DropdownMenu** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/dropdown-menu.tsx` — shadcn/ui radix dropdown menu primitives wrapper _(mirror/variant copy)_
+- **Form** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/form.tsx` — shadcn/ui react-hook-form field wrapper components _(mirror/variant copy)_
+- **HoverCard** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/hover-card.tsx` — shadcn/ui radix hover card primitives wrapper _(mirror/variant copy)_
+- **InputOTP** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/input-otp.tsx` — shadcn/ui one-time-passcode input wrapper _(mirror/variant copy)_
+- **Input** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/input.tsx` — shadcn/ui styled text input component _(mirror/variant copy)_
+- **Label** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/label.tsx` — shadcn/ui radix label primitive wrapper _(mirror/variant copy)_
+- **Menubar** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/menubar.tsx` — shadcn/ui radix menubar primitives wrapper _(mirror/variant copy)_
+- **NavigationMenu** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/navigation-menu.tsx` — shadcn/ui radix navigation menu primitives wrapper _(mirror/variant copy)_
+- **Pagination** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/pagination.tsx` — shadcn/ui pagination link components _(mirror/variant copy)_
+- **Popover** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/popover.tsx` — shadcn/ui radix popover primitives wrapper _(mirror/variant copy)_
+- **Progress** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/progress.tsx` — shadcn/ui radix progress bar wrapper _(mirror/variant copy)_
+- **RadioGroup** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/radio-group.tsx` — shadcn/ui radix radio group primitives wrapper _(mirror/variant copy)_
+- **Resizable** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/resizable.tsx` — shadcn/ui react-resizable-panels wrapper _(mirror/variant copy)_
+- **ScrollArea** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/scroll-area.tsx` — shadcn/ui radix scroll area primitive wrapper _(mirror/variant copy)_
+- **Select** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/select.tsx` — shadcn/ui radix select primitives wrapper _(mirror/variant copy)_
+- **Separator** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/separator.tsx` — shadcn/ui radix separator primitive wrapper _(mirror/variant copy)_
+- **Sheet** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/sheet.tsx` — shadcn/ui radix sheet/side-panel primitives wrapper _(mirror/variant copy)_
+- **Sidebar** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/sidebar.tsx` — shadcn/ui composite app sidebar layout components _(mirror/variant copy)_
+- **Skeleton** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/skeleton.tsx` — shadcn/ui loading skeleton placeholder component _(mirror/variant copy)_
+- **Slider** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/slider.tsx` — shadcn/ui radix slider primitive wrapper _(mirror/variant copy)_
+- **Sonner** `sites/_starter-template/templates/astro/wa-aas/plumbing/src/app/components/ui/sonner.tsx` — shadcn/ui sonner toast notifications wrapper _(mirror/variant copy)_

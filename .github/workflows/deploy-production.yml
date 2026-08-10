@@ -1,0 +1,277 @@
+name: Deploy Production
+
+# BREAK-GLASS ONLY. Routine production promotion now flows through the gated
+# weekly release train (.github/workflows/release-train.yml), which stages to the
+# standby node and flips the edge under `environment: production` approval.
+#
+# This workflow is the manual escape hatch: a direct single-node rsync+restart of
+# a chosen node when the train path is unavailable. It does a hard in-place restart
+# (brief blip) and does NOT flip the edge -- pair it with `deploy:flip` /
+# release-rollback.yml to change which color is live. The per-push `workflow_run`
+# auto-trigger was intentionally removed so `main` no longer ships to prod on every
+# commit. See .agents/reports/CICD_BLUEGREEN_TRAIN_STRATEGY.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_run_id:
+        description: CI run id that produced wa-aas-release-bundle
+        required: true
+        type: string
+      deploy_scope:
+        description: Components to deploy
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - frontend
+          - front-end
+          - backend
+          - project-management
+          - crm-tool
+          - chat-app
+          - finance-app
+          - creative-app
+          - customer-success
+          - product-app
+          - legal-app
+          - game-app
+          - sandbox
+          - tech
+          - app-shell-app
+          - app-shell-next
+          - packages
+      provision_vps:
+        description: Run VPS provisioning before deploy
+        required: true
+        default: false
+        type: boolean
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy To Linode
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: production
+    env:
+      RELEASE_RUN_ID: ${{ github.event.inputs.artifact_run_id }}
+      DEPLOY_SCOPE: ${{ github.event.inputs.deploy_scope }}
+      PROVISION_VPS: ${{ github.event.inputs.provision_vps }}
+    steps:
+      - name: Download release bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: wa-aas-release-bundle
+          path: /tmp/release-bundle
+          github-token: ${{ github.token }}
+          run-id: ${{ env.RELEASE_RUN_ID }}
+
+      - name: Verify release bundle attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source_ref="${GITHUB_REF}"
+
+          gh attestation verify /tmp/release-bundle/wa-aas-release-bundle.tar.gz \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-repo "$GITHUB_REPOSITORY" \
+            --source-ref "$source_ref"
+
+      - name: Extract release bundle
+        run: |
+          tar -xzf /tmp/release-bundle/wa-aas-release-bundle.tar.gz -C "$GITHUB_WORKSPACE"
+
+      - name: Load deploy SSH key
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+
+      - name: Verify deploy host fingerprint
+        env:
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          EXPECTED_HOST_KEY: ${{ secrets.REMOTE_HOST_ED25519_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          actual_key="$(ssh-keyscan -t ed25519 "$REMOTE_HOST" 2>/dev/null | tail -n 1)"
+          if [[ -z "$actual_key" ]]; then
+            echo "Unable to fetch SSH host key for $REMOTE_HOST" >&2
+            exit 1
+          fi
+          if [[ "$actual_key" != "$EXPECTED_HOST_KEY" ]]; then
+            echo "Deploy host key mismatch for $REMOTE_HOST" >&2
+            exit 1
+          fi
+          printf '%s\n' "$actual_key" >> ~/.ssh/known_hosts
+
+      - name: Validate deploy configuration
+        env:
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          ROOT_USER: ${{ secrets.ROOT_USER }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          REMOTE_ROOT: ${{ secrets.REMOTE_ROOT }}
+          REMOTE_BUN_BIN: ${{ secrets.REMOTE_BUN_BIN }}
+          PUBLIC_APP_HOST: ${{ secrets.PUBLIC_APP_HOST }}
+          API_HOST: ${{ secrets.API_HOST }}
+          EVENTS_HOST: ${{ secrets.EVENTS_HOST }}
+          WS_HOST: ${{ secrets.WS_HOST }}
+          ADMIN_HOST: ${{ secrets.ADMIN_HOST }}
+          CADDY_EMAIL: ${{ secrets.CADDY_EMAIL }}
+          PUBLIC_APP_ORIGIN: ${{ secrets.PUBLIC_APP_ORIGIN }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          test -n "$REMOTE_HOST"
+          test -n "$REMOTE_USER"
+          test -n "$REMOTE_ROOT"
+          test -n "$REMOTE_BUN_BIN"
+          test -n "$PUBLIC_APP_HOST"
+          test -n "$API_HOST"
+          test -n "$EVENTS_HOST"
+          test -n "$WS_HOST"
+          test -n "$ADMIN_HOST"
+          test -n "$CADDY_EMAIL"
+          test -n "$PUBLIC_APP_ORIGIN"
+          test -n "$DB_PORT"
+          test -n "$DB_NAME"
+          test -n "$DB_USER"
+          test -n "$DB_PASSWORD"
+          test -n "$RELEASE_RUN_ID"
+
+      - name: Create temporary deploy config
+        env:
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          ROOT_USER: ${{ secrets.ROOT_USER }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          REMOTE_ROOT: ${{ secrets.REMOTE_ROOT }}
+          REMOTE_BUN_BIN: ${{ secrets.REMOTE_BUN_BIN }}
+          DEPLOY_PUBLIC_KEY_PATH: ${{ secrets.DEPLOY_PUBLIC_KEY_PATH }}
+          PUBLIC_APP_HOST: ${{ secrets.PUBLIC_APP_HOST }}
+          API_HOST: ${{ secrets.API_HOST }}
+          EVENTS_HOST: ${{ secrets.EVENTS_HOST }}
+          WS_HOST: ${{ secrets.WS_HOST }}
+          ADMIN_HOST: ${{ secrets.ADMIN_HOST }}
+          CADDY_EMAIL: ${{ secrets.CADDY_EMAIL }}
+          PUBLIC_APP_ORIGIN: ${{ secrets.PUBLIC_APP_ORIGIN }}
+          AUTH_CSRF_SIGNING_SECRET: ${{ secrets.AUTH_CSRF_SIGNING_SECRET }}
+          CHAT_INTEGRATION_SECRETS_MASTER_KEY: ${{ secrets.CHAT_INTEGRATION_SECRETS_MASTER_KEY }}
+          CHAT_INTEGRATION_SECRETS_KEY_VERSION: ${{ secrets.CHAT_INTEGRATION_SECRETS_KEY_VERSION }}
+          CHAT_INTEGRATION_SECRETS_PREVIOUS_KEYS: ${{ secrets.CHAT_INTEGRATION_SECRETS_PREVIOUS_KEYS }}
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_PARAMS: ${{ secrets.DB_PARAMS }}
+          CLOUDFLARE_SAAS_ENABLED: ${{ secrets.CLOUDFLARE_SAAS_ENABLED }}
+          EDGE_HOST: ${{ secrets.EDGE_HOST }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_ZONE_NAME: ${{ secrets.CLOUDFLARE_ZONE_NAME }}
+          CLOUDFLARE_ORIGIN_CERT_LOCAL_PATH: ${{ secrets.CLOUDFLARE_ORIGIN_CERT_LOCAL_PATH }}
+          CLOUDFLARE_ORIGIN_KEY_LOCAL_PATH: ${{ secrets.CLOUDFLARE_ORIGIN_KEY_LOCAL_PATH }}
+          CADDY_APT_KEY_FINGERPRINT: ${{ secrets.CADDY_APT_KEY_FINGERPRINT }}
+          BUN_INSTALL_SCRIPT_SHA256: ${{ secrets.BUN_INSTALL_SCRIPT_SHA256 }}
+          DEPLOY_ALLOW_UNPINNED_INSTALLERS: ${{ secrets.DEPLOY_ALLOW_UNPINNED_INSTALLERS }}
+          SSH_ALLOWLIST_CIDR: ${{ secrets.SSH_ALLOWLIST_CIDR }}
+        run: |
+          bash scripts/deploy/write-github-actions-deploy-config.sh "$RUNNER_TEMP/deploy-production.env"
+
+      - name: Deploy
+        env:
+          INPUT_SCOPE: ${{ env.DEPLOY_SCOPE }}
+          INPUT_PROVISION: ${{ env.PROVISION_VPS }}
+        run: |
+          scope="${INPUT_SCOPE:-all}"
+          provision="${INPUT_PROVISION:-false}"
+          args=()
+
+          case "$scope" in
+            all) ;;
+            frontend) args+=(--packages --app-shell-app --front-end --chat-app --crm-tool --customer-success --finance-app --project-management --creative-app --product-app --legal-app --game-app --sandbox --tech) ;;
+            front-end) args+=(--front-end) ;;
+            backend) args+=(--backend) ;;
+            project-management) args+=(--project-management) ;;
+            crm-tool) args+=(--crm-tool) ;;
+            chat-app) args+=(--chat-app) ;;
+            finance-app) args+=(--finance-app) ;;
+            creative-app) args+=(--creative-app) ;;
+            customer-success) args+=(--customer-success) ;;
+            product-app) args+=(--product-app) ;;
+            legal-app) args+=(--legal-app) ;;
+            game-app) args+=(--game-app) ;;
+            sandbox) args+=(--sandbox) ;;
+            tech) args+=(--tech) ;;
+            app-shell-app) args+=(--app-shell-app) ;;
+            app-shell-next) args+=(--app-shell-next) ;;
+            packages) args+=(--packages) ;;
+            *)
+              echo "Unknown deploy scope: $scope" >&2
+              exit 1
+              ;;
+          esac
+
+          if [[ "$provision" == "true" ]]; then
+            args=(--provision "${args[@]}")
+          fi
+
+          bash services/App-Shell/platform-ops/scripts/deploy/deploy-linode.sh \
+            --config "$DEPLOY_CONFIG_FILE" \
+            --skip-remote-build \
+            "${args[@]}"
+
+      - name: Post-deploy HTTPS smoke
+        env:
+          DEPLOY_SCOPE: ${{ env.DEPLOY_SCOPE }}
+          PUBLIC_APP_HOST: ${{ secrets.PUBLIC_APP_HOST }}
+          API_HOST: ${{ secrets.API_HOST }}
+        run: |
+          check_url() {
+            local url="$1"
+            local code
+            code="$(curl --silent --show-error --location --max-time 30 --output /dev/null --write-out "%{http_code}" "$url" || true)"
+            if [[ "$code" == "000" || "$code" =~ ^5 ]]; then
+              echo "Post-deploy smoke failed for $url with HTTP $code" >&2
+              exit 1
+            fi
+            echo "Post-deploy smoke passed for $url with HTTP $code"
+          }
+
+          check_url "https://${PUBLIC_APP_HOST}/healthz"
+          case "$DEPLOY_SCOPE" in
+            all|backend)
+              check_url "https://${API_HOST}/health/readiness"
+              ;;
+          esac
+
+      - name: Deployment summary
+        env:
+          DEPLOY_SCOPE: ${{ env.DEPLOY_SCOPE }}
+          RELEASE_RUN_ID: ${{ env.RELEASE_RUN_ID }}
+          PUBLIC_APP_HOST: ${{ secrets.PUBLIC_APP_HOST }}
+          API_HOST: ${{ secrets.API_HOST }}
+        run: |
+          {
+            echo "### Production deployment"
+            echo "- Artifact run id: \`${RELEASE_RUN_ID}\`"
+            echo "- Deploy scope: \`${DEPLOY_SCOPE}\`"
+            echo "- Public smoke URL: \`https://${PUBLIC_APP_HOST}/\`"
+            case "$DEPLOY_SCOPE" in
+              all|backend)
+                echo "- API smoke URL: \`https://${API_HOST}/\`"
+                ;;
+            esac
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove temporary deploy config
+        if: always()
+        run: rm -f "$DEPLOY_CONFIG_FILE"

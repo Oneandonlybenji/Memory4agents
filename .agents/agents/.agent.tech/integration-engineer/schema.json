@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "IntegrationEngineerAgentOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../services/App-Shell/memory/common-agent-output.schema.json"},
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "integration-engineer" },
+        "provider_matrix": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["provider", "auth_model", "ownership_scope", "readiness_status"],
+            "properties": {
+              "provider": { "type": "string", "minLength": 1 },
+              "auth_model": { "type": "string", "minLength": 1 },
+              "ownership_scope": { "type": "string", "minLength": 1 },
+              "backend_touchpoints": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "frontend_touchpoints": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "readiness_status": {
+                "type": "string",
+                "enum": ["planned", "partial", "ready", "blocked"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "integration_dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "secrets_and_callbacks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "verification_flow": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": [
+        "agent_name",
+        "provider_matrix",
+        "secrets_and_callbacks",
+        "verification_flow"
+      ]
+    }
+  ],
+  "additionalProperties": false
+}
+

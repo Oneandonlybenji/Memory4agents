@@ -1,0 +1,117 @@
+{
+  "system": {
+    "name": "Chat Swarm",
+    "version": "1.0.0",
+    "global_objective": "Convert chat requests into reliable conversational surfaces and assistant behavior backed by the realtime gateway."
+  },
+  "shared_context": {
+    "schema": "../../../services/App-Shell/memory/common-agent-output.schema.json",
+    "capabilities": [
+      "task_id",
+      "goal",
+      "constraints",
+      "assumptions",
+      "conversation_model",
+      "assistant_config",
+      "realtime_channels",
+      "message_states",
+      "notes",
+      "artifacts"
+    ]
+  },
+  "agents": {
+    "orchestrator": {
+      "purpose": "Route chat work, preserve conversation and assistant context, and integrate specialist outputs into one coherent change.",
+      "paths": {
+        "agent_md": "orchestrator/agent.md",
+        "prompt": "orchestrator/prompt.md",
+        "schema": "orchestrator/schema.json"
+      },
+      "default_next": [
+        "conversation-experience",
+        "realtime-gateway-integration"
+      ]
+    },
+    "conversation-experience": {
+      "purpose": "Shape thread and message UX, composer, history, and read/typing/delivery states.",
+      "paths": {
+        "agent_md": "conversation-experience/agent.md",
+        "prompt": "conversation-experience/prompt.md",
+        "schema": "conversation-experience/schema.json"
+      },
+      "default_next": [
+        "realtime-gateway-integration"
+      ]
+    },
+    "realtime-gateway-integration": {
+      "purpose": "Wire chat-gateway, streaming, websocket sync, and delivery/retry/backpressure handling.",
+      "paths": {
+        "agent_md": "realtime-gateway-integration/agent.md",
+        "prompt": "realtime-gateway-integration/prompt.md",
+        "schema": "realtime-gateway-integration/schema.json"
+      },
+      "default_next": [
+        "assistant-behavior"
+      ]
+    },
+    "assistant-behavior": {
+      "purpose": "Define system prompts, tool use, model routing, and safety guardrails for the assistant.",
+      "paths": {
+        "agent_md": "assistant-behavior/agent.md",
+        "prompt": "assistant-behavior/prompt.md",
+        "schema": "assistant-behavior/schema.json"
+      },
+      "default_next": [
+        "chat-qa"
+      ]
+    },
+    "chat-qa": {
+      "purpose": "Validate conversation correctness, realtime reliability, and assistant safety before release.",
+      "paths": {
+        "agent_md": "chat-qa/agent.md",
+        "prompt": "chat-qa/prompt.md",
+        "schema": "chat-qa/schema.json"
+      },
+      "default_next": [
+        "orchestrator"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "request_is_ambiguous_or_missing_chat_context",
+      "to": "orchestrator",
+      "then": [
+        "conversation-experience"
+      ]
+    },
+    {
+      "condition": "request_requires_conversation_or_message_ux",
+      "to": "conversation-experience",
+      "then": [
+        "realtime-gateway-integration"
+      ]
+    },
+    {
+      "condition": "request_requires_realtime_or_gateway_wiring",
+      "to": "realtime-gateway-integration",
+      "then": [
+        "assistant-behavior"
+      ]
+    },
+    {
+      "condition": "request_requires_assistant_behavior_or_safety",
+      "to": "assistant-behavior",
+      "then": [
+        "chat-qa"
+      ]
+    },
+    {
+      "condition": "request_is_ready_for_release",
+      "to": "chat-qa",
+      "then": [
+        "orchestrator"
+      ]
+    }
+  ]
+}

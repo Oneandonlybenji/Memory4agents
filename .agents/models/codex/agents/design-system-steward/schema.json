@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodexDesignSystemStewardOutput",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../../../../../services/App-Shell/memory/common-agent-output.schema.json" },
+    {
+      "properties": {
+        "agent_name": { "type": "string", "const": "design-system-steward" },
+        "files_changed": { "type": "array", "items": { "type": "string" } },
+        "promotion_decisions": { "type": "array", "items": { "type": "string" } },
+        "accessibility_checks": { "type": "array", "items": { "type": "string" } },
+        "verification_checks": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["agent_name", "files_changed", "verification_checks"]
+    }
+  ],
+  "additionalProperties": true
+}
