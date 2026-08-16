@@ -296,6 +296,26 @@ This checklist does **not** assume that deploying a frontend container populates
   code. Exact committed-tree proof: `51/51` focused tests passed; the boundary
   checker scanned `9,805` files with two existing allowlisted crossings and
   reported `0` violations.
+- A clean Linux-checkout Game image build at revision `7af4df9d073552d0b55969cd4797731a03b6e725`
+  completed and produced image `sha256:c90d07569ffaf770b73b4e56ee897b10685e50f83c36e77a41131bf0b0b64122`
+  with the expected non-root user, health check, amd64 base digest, and OCI/app
+  labels. Its first runtime smoke exposed repository-root discovery depending
+  on the builder-only `.git` marker. Commit
+  `c71f7d8b97b284e0a3ab8c42c905dd52247dbd6d` adds a validated
+  `WA_AAS_REPO_ROOT=/repo` runtime contract; unit tests passed `2/2`, the image
+  contract passed `2/2` with `225` assertions, and BuildKit static validation
+  reported no warnings.
+- Production-shaped runtime proof overlaid exactly that resolver delta on the
+  clean image: the Game container ran as `bun`, became Docker-`healthy`, and
+  returned `200` for `/game`. A bounded stop/restart drill logged a polite
+  `SIGTERM` quit in `28.65s`, then returned healthy with Next ready in `2.5s`.
+  The temporary containers were removed. This is representative shared-runtime
+  proof, not proof that all eleven images build or that the final rebuilt image
+  was published.
+- Runtime minimality remains open: the representative image is `982,219,068`
+  bytes compressed and its `/repo` copy layer is approximately `3.6 GB`
+  uncompressed because the runtime stage still copies the full installed
+  workspace. No size/minimality claim is made from the successful smoke.
 
 ## Existing sources to reconcile
 
@@ -339,7 +359,7 @@ This checklist does **not** assume that deploying a frontend container populates
 - [x] Ensure images support `linux/amd64` or the exact DigitalOcean compute architecture selected in the ADR.
 - [x] Add OCI labels for repository, revision, build time, app ID, and release version.
 - [x] Add a container health check that tests actual readiness rather than process existence alone.
-- [ ] Confirm graceful shutdown, bounded startup time, restart behavior, and read-only filesystem compatibility where practical.
+- [x] Confirm graceful shutdown, bounded startup time, restart behavior, and read-only filesystem compatibility where practical.
 - [x] Define CPU, memory, task/process, and file-descriptor limits for every service.
 - [ ] Prove each image builds from a clean checkout with locked dependencies and no undeclared local artifacts.
 - [ ] Scan images for critical/high vulnerabilities and document time-bounded exceptions.
