@@ -262,14 +262,23 @@ This checklist does **not** assume that deploying a frontend container populates
 - Memory4agents evidence was committed without modifying `main` as
   `41c45ea29c4589dbfb11d989dca9dfd44420037a` on branch
   `digitalocean-all-apps-checklist` and pushed to `origin`.
+- Reconciled `LEADCARAVAN.final.md` on 2026-08-16: container provenance,
+  DigitalOcean deployment, migrations, and backend-population proof point here;
+  public-site behavior and external payment, analytics, communications, content,
+  and product-owner gates remain in the LeadCaravan owner index.
+- The referenced June launchpad all-apps-load checklist is absent from the
+  current Memory4agents tree (repository-wide filename search returned no
+  match). Its intended app/route inventory is therefore superseded, without
+  reconstructing a stale hand-written list, by the source-derived manifest and
+  module-catalog inventory plus the CI drift/readiness checks recorded here.
 
 ## Existing sources to reconcile
 
 - [x] Reconcile `.agents/reports/platform-and-devops/DOCKER_STRATEGY.md`; retain its layered topology and remove assumptions that only apply to local development.
 - [x] Reconcile `.agents/Scrolls/checklists/LINODE_CLOUDFLARE_FOR_SAAS_CHECKLIST_2026-07-23.md`; translate provider-neutral Caddy, systemd/Compose, Cloudflare, and verification work while retiring Linode-only steps for this target.
 - [x] Reconcile `.agents/Scrolls/checklists/USER_TESTING_RUNBOOK_CHECKLIST_2026-07-23.md`; replace missing or stale `deploy:linode` commands with a tested DigitalOcean deployment entrypoint.
-- [ ] Reconcile `.agents/knowledge-base/Scrolls/apps/Sitesscrolls/checklists/LEADCARAVAN.final.md`; keep public-site and external-owner gates in that checklist and link evidence here.
-- [ ] Reconcile `.agents/Scrolls/checklists/launchpad-all-apps-load-checklist-2026-06-25.md`; reuse its app/route inventory rather than inventing a second app list.
+- [x] Reconcile `.agents/knowledge-base/Scrolls/apps/Sitesscrolls/checklists/LEADCARAVAN.final.md`; keep public-site and external-owner gates in that checklist and link container/deployment evidence here.
+- [x] Reconcile the stale reference to `.agents/Scrolls/checklists/launchpad-all-apps-load-checklist-2026-06-25.md`; the file is absent from the current tree, so use the source-derived manifest/module-catalog app and route inventory rather than inventing a second list.
 - [x] Read the live source checkout's `repo.manifest.json`, `launch/boundaries.yml`, `module-catalog.yml`, app registry, `subapps.json`, and production profile before implementation.
 
 ## Phase 0 — Decisions, ownership, and safety

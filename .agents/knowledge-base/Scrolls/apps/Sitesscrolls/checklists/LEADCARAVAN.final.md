@@ -23,6 +23,25 @@ Permanent surface architecture: this checklist adopts
 and `launch/shell-app-tool-boundaries.json`.
 <!-- checklist-refresh:surface-architecture:permanent -->
 
+## 2026-08-16 DigitalOcean deployment ownership
+
+Container builds, immutable image provenance, DigitalOcean deployment,
+database migration/readback, and per-app backend population evidence are owned
+by the
+[DigitalOcean all-apps deployment checklist](../../../../../Scrolls/checklists/DIGITALOCEAN_ALL_APPS_LEADCARAVAN_DEPLOYMENT_CHECKLIST_2026-08-14.md).
+That checklist derives the routed app inventory from the source manifest and
+module catalog and fails closed when an app has not been promoted by its owner.
+
+This master index still owns LeadCaravan public-site completion and all gates
+that require an external owner or provider: authenticated browser behavior,
+public route and DNS/TLS proof, payments, analytics dashboards, communications
+providers, consent, content approval, and cross-app product-owner acceptance.
+DigitalOcean infrastructure or container evidence may be linked from those
+rows, but does not close them by itself. Historical Linode rows remain source
+records; for current production-host proof, interpret their provider-specific
+deployment portion through the DigitalOcean checklist while retaining their
+public behavior and external-owner acceptance requirements here.
+
 ## Snapshot
 
 | Bucket | Files | Done/Total | Open | Notes |
@@ -430,6 +449,9 @@ backend test therefore stay open by the checklist's own rules.
 ## Proof Rules
 
 - Source review does not close live/public/payment/provider rows.
+- A green DigitalOcean container/deployment gate does not close public-site,
+  authenticated-browser, payment, analytics, communications-provider, content,
+  or product-owner acceptance rows in this index.
 - `dist/` freshness is proven by a current `sites/leadcarvan` build, not by editing built HTML directly.
 - Public host claims require `leadcaravan.com` or `www.leadcaravan.com` HTTP/browser proof.
 - Payment rows require sandbox or provider-dashboard proof with secrets redacted.
