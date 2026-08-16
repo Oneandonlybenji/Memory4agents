@@ -1,5 +1,6 @@
 ---
-status: active
+status: superseded
+superseded-by: .agents/Scrolls/checklists/DIGITALOCEAN_ALL_APPS_LEADCARAVAN_DEPLOYMENT_CHECKLIST_2026-08-14.md
 source-report: .agents/reports/app-chat/from-moved-docs/services/chat/chat-gateway/chat_docs/platform/linode-cloudflare-for-saas.md
 source-basename: linode-cloudflare-for-saas.md
 category: app-chat
@@ -22,6 +23,12 @@ Source report: `linode-cloudflare-for-saas.md` (`.agents/reports/app-chat/from-m
 > **ACTIVE** since 2026-07-23 — activated from the queue lane.
 > All phases activated.
 
+> **Superseded for LeadCaravan on 2026-08-16.** Provider-neutral private-network,
+> TLS, trusted-host, readiness, and SSH restrictions were translated into the
+> DigitalOcean checklist/ADR/runbooks. Linode NodeBalancer, public Caddy origin,
+> `edge.wa-aas.com`, and Linode provisioning rows remain historical and must not
+> be executed against the DigitalOcean Droplet.
+
 ## Strategy
 
 - **What the report covers:** Linode + Cloudflare For SaaS — sections: Recommended topology; Files added for this deployment; Linode settings; Cloudflare settings; App node setup; Caddy routing model; Known limitations.
@@ -36,9 +43,9 @@ Source report: `linode-cloudflare-for-saas.md` (`.agents/reports/app-chat/from-m
 
 ### Phase 1 — Triage & scope
 
-- [ ] Re-read `.agents/reports/app-chat/from-moved-docs/services/chat/chat-gateway/chat_docs/platform/linode-cloudflare-for-saas.md` and confirm which findings are still true in the current repo
-- [ ] Diff scope against the related checklists above; strike anything they already track
-- [ ] Decide scope: execute / partially execute / retire the report (record the decision here)
+- [x] Re-read `.agents/reports/app-chat/from-moved-docs/services/chat/chat-gateway/chat_docs/platform/linode-cloudflare-for-saas.md` and confirm which findings are still true in the current repo
+- [x] Diff scope against the related checklists above; provider-neutral controls are tracked by the DigitalOcean checklist and Cloudflare onboarding remains separately owned
+- [x] Decide scope: supersede for LeadCaravan; retain only as a historical/provider reference
 
 ### Phase 2 — Recommended topology
 
