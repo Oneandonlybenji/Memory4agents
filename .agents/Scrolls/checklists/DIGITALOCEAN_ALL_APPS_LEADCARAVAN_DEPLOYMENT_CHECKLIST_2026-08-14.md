@@ -271,6 +271,31 @@ This checklist does **not** assume that deploying a frontend container populates
   match). Its intended app/route inventory is therefore superseded, without
   reconstructing a stale hand-written list, by the source-derived manifest and
   module-catalog inventory plus the CI drift/readiness checks recorded here.
+- Commit `237311087b35f4fa6a7ea9ce54b0dd67687c9df6` completes the configured
+  subapp image supply-chain metadata: both scan-candidate and publication builds
+  now carry OCI source, revision, version, UTC creation time, and app-ID labels;
+  pushed digests are signed keylessly with GitHub OIDC/Cosign and immediately
+  verified. Clean Linux-checkout proof: the image-plan contract test passed
+  `2/2` with `224` assertions, workflow YAML parsed successfully, and diff
+  whitespace validation passed.
+- GitHub Actions run `31953337228` for that exact revision failed before runner
+  assignment: inventory job `95180090327` contains zero steps and the sole
+  annotation says the job was not started because recent account payments
+  failed or the spending limit must be increased. Build and release-manifest
+  jobs were consequently skipped. This is current account/billing evidence,
+  not a failure of the Dockerfile, inventory, scan, signing, or publishing code.
+- Commit `6a7a6ae855923b35d609425502911fa1ff1718b0` serializes the
+  DigitalOcean deployment entrypoint with a non-blocking host `flock` acquired
+  before release-input validation or Compose mutation. Verification passed Bash
+  syntax, the full dry-run plan, and real contention behavior (`75`, no
+  mutation); the runbook defines the shared production lock and retry procedure.
+- Commits `4598e365d75dd58a91d197ebc852b197d13119bf` and
+  `7af4df9d073552d0b55969cd4797731a03b6e725` move Chat gateway environment
+  helpers behind `libraries/platform`, retain service-path compatibility
+  exports, and remove the final App Shell imports of service implementation
+  code. Exact committed-tree proof: `51/51` focused tests passed; the boundary
+  checker scanned `9,805` files with two existing allowlisted crossings and
+  reported `0` violations.
 
 ## Existing sources to reconcile
 
@@ -300,19 +325,19 @@ This checklist does **not** assume that deploying a frontend container populates
 - [ ] Classify every surface as `production`, `preview`, `internal/on-demand`, or `excluded` with a written reason.
 - [x] Keep tools, sandbox surfaces, mock-only apps, and incomplete apps out of production unless an owner explicitly promotes them through readiness gates.
 - [ ] Confirm App Shell route ownership and authentication/authorization requirements for every included route.
-- [ ] Confirm no app imports service implementation code across the declared architecture boundaries.
+- [x] Confirm no app imports service implementation code across the declared architecture boundaries.
 - [x] Establish a machine-readable deployment manifest consumed by image build, Compose/deployment generation, smoke tests, and documentation.
 - [x] Add a CI drift check proving the deployment manifest, app registry, route registry, and module catalog agree.
 
 ## Phase 2 — Production Docker images
 
-- [ ] Give every included app a production multi-stage Dockerfile or prove it is intentionally bundled into another production image.
+- [x] Give every included app a production multi-stage Dockerfile or prove it is intentionally bundled into another production image.
 - [x] Build production artifacts rather than running development servers or bind-mounting source code.
 - [x] Use a pinned runtime base image and a non-root runtime user.
 - [x] Add `.dockerignore` coverage that excludes source-control metadata, local caches, tests/evidence, developer env files, and secrets.
 - [ ] Keep runtime images minimal; exclude compilers, package-manager caches, and unrelated workspace packages.
 - [x] Ensure images support `linux/amd64` or the exact DigitalOcean compute architecture selected in the ADR.
-- [ ] Add OCI labels for repository, revision, build time, app ID, and release version.
+- [x] Add OCI labels for repository, revision, build time, app ID, and release version.
 - [x] Add a container health check that tests actual readiness rather than process existence alone.
 - [ ] Confirm graceful shutdown, bounded startup time, restart behavior, and read-only filesystem compatibility where practical.
 - [x] Define CPU, memory, task/process, and file-descriptor limits for every service.
@@ -330,7 +355,7 @@ This checklist does **not** assume that deploying a frontend container populates
 - [ ] Push all images to DOCR and record their resolved digests in a release manifest.
 - [x] Make deployment consume digests, not mutable `latest` tags.
 - [ ] Prevent production publication unless repo structure, lint, types, relevant tests, image scans, and staging gates pass.
-- [ ] Add concurrency control so two production deployments cannot race.
+- [x] Add concurrency control so two production deployments cannot race.
 - [ ] Preserve build logs, test results, SBOMs, scans, and image digests as release evidence.
 
 ## Phase 4 — DigitalOcean infrastructure
