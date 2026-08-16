@@ -33,8 +33,8 @@ Source report: `user-testing-runbook.md` (`.agents/reports/frontend-and-design/f
 
 ### Phase 1 — Triage & scope
 
-- [x] Re-read `.agents/reports/frontend-and-design/from-moved-docs/apps/app-shell-app/platform-ops/scripts/deploy/user-testing-runbook.md` and confirm which findings are still true in the current repo
-- [x] Decide scope: retain local/QA guidance; replace the stale production section with the DigitalOcean authority and readiness gates
+- [ ] Re-read `.agents/reports/frontend-and-design/from-moved-docs/apps/app-shell-app/platform-ops/scripts/deploy/user-testing-runbook.md` and confirm which findings are still true in the current repo
+- [ ] Decide scope: execute / partially execute / retire the report (record the decision here)
 
 ### Phase 2 — 1) Local/QA run (fastest path for validation)
 
@@ -49,14 +49,14 @@ Source report: `user-testing-runbook.md` (`.agents/reports/frontend-and-design/f
 
 ### Phase 3 — 2) Production-style deployment (VPS path already in-repo)
 
-- [x] Assess & close: Legacy local config is not the DigitalOcean production authority; protected Droplet env files and names-only audits replace it.
-- [x] Assess & close: Retire `cp .../deploy.local.example.sh .../deploy.local.sh` from the LeadCaravan production path.
-- [x] Assess & close: Canonical hosts and DigitalOcean inputs are documented in `launch/digitalocean/ADR-0001-production-topology.md` and `RUNBOOK.md`.
-- [x] Assess & close: DigitalOcean infrastructure, edge, and operations docs are linked from the runbook.
-- [x] Assess & close: Provisioning is import-first Terraform plus the existing host provisioner, not a Linode command.
-- [x] Assess & close: `bun run preflight:linode --provision` is legacy-only for this target.
-- [x] Assess & close: `bun run deploy:linode --provision --local-jar` is legacy-only for this target.
-- [x] Assess & close: Deploy through the tested `digitalocean-deploy.sh --revision <sha>` entrypoint after readiness/registry approval.
+- [ ] Assess & close: Create config from example:
+- [ ] Assess & close: `cp services/App-Shell/platform-ops/scripts/deploy/deploy.local.example.sh services/App-Shell/platform-ops/scripts/deploy/deploy.local.sh`
+- [ ] Assess & close: Fill `REMOTE_HOST`, `PUBLIC_APP_HOST`, and related host variables.
+- [ ] Assess & close: Infra inventory and edge docs are indexed in `infra/README.md`.
+- [ ] Assess & close: Provision the host (first time only):
+- [ ] Assess & close: `bun run preflight:linode --provision`
+- [ ] Assess & close: `bun run deploy:linode --provision --local-jar`
+- [ ] Assess & close: Deploy the manifest app set + backend + required packages:
 
 ### Phase 4 — 3) Runtime behavior notes for testing
 

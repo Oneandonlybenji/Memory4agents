@@ -259,6 +259,9 @@ This checklist does **not** assume that deploying a frontend container populates
   readiness/SSH guidance, and explicitly translated the target to Cloudflare
   Tunnel + DigitalOcean firewall/VPC/Managed PostgreSQL. NodeBalancer, public
   Caddy origin, `edge.wa-aas.com`, and Linode provisioning remain historical.
+- Memory4agents evidence was committed without modifying `main` as
+  `41c45ea29c4589dbfb11d989dca9dfd44420037a` on branch
+  `digitalocean-all-apps-checklist` and pushed to `origin`.
 
 ## Existing sources to reconcile
 
