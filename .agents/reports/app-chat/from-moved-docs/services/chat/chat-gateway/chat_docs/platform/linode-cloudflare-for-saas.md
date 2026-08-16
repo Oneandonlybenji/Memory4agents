@@ -1,5 +1,28 @@
 # Linode + Cloudflare For SaaS
 
+> **Superseded for LeadCaravan production on 2026-08-16.** This remains a
+> historical/provider-reference document. LeadCaravan now uses the DigitalOcean
+> Droplet + Docker Compose topology in
+> `launch/digitalocean/ADR-0001-production-topology.md`, with a token-mode
+> Cloudflare Tunnel rather than a Linode NodeBalancer and public Caddy origin.
+> Use `launch/digitalocean/RUNBOOK.md`, `OPERATIONS.md`, and
+> `digitalocean-deploy.sh`; do not run the Linode provisioning/deployment commands
+> below against the DigitalOcean host.
+
+Provider-neutral guidance retained from this report:
+
+- keep Postgres, Redis, backend, and app ports off the public internet;
+- preserve the original host only through an explicitly trusted proxy chain;
+- keep TLS from browser through the controlled edge/origin path;
+- validate edge health against a real readiness endpoint; and
+- restrict SSH to approved operator CIDRs.
+
+DigitalOcean translation: Cloudflare is the public DNS/TLS/WAF owner; the
+token-mode tunnel is the origin path; the DigitalOcean firewall exposes only
+restricted SSH; app/backend ports remain loopback/private; Managed PostgreSQL is
+VPC-restricted. NodeBalancer listeners, `edge.wa-aas.com`, direct origin
+certificates, and Linode app-node instructions are not part of this target.
+
 This is the recommended production shape for hosting WA-AAS on Linode behind Cloudflare for SaaS.
 
 Verified against official docs on April 28, 2026:

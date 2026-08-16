@@ -43,41 +43,40 @@ End-to-end QA (backend included):
 - `bun run qa:frontend:full`
   - Builds and starts backend dependencies + backend service in background, starts frontend stack, waits for full runtime readiness, then runs the same smoke checks.
 
-## 2) Production-style deployment (VPS path already in-repo)
+## 2) Production deployment (DigitalOcean authority)
 
-This is the supported deployment path in this repo.
+The former `preflight:linode` / `deploy:linode` commands are retained only for
+legacy-provider recovery. They are not the LeadCaravan production path.
 
-1. Create config from example:
-   - `cp services/App-Shell/platform-ops/scripts/deploy/deploy.local.example.sh services/App-Shell/platform-ops/scripts/deploy/deploy.local.sh`
-   - Fill `REMOTE_HOST`, `PUBLIC_APP_HOST`, and related host variables.
-   - Infra inventory and edge docs are indexed in `infra/README.md`.
+1. Follow `launch/digitalocean/RUNBOOK.md` and `OPERATIONS.md`.
+2. Obtain the immutable 11-image digest artifact for the reviewed revision.
+3. On the Droplet, from the matching checkout, run:
 
-2. Provision the host (first time only):
-   - `bun run preflight:linode --provision`
-   - `bun run deploy:linode --provision --local-jar`
+   ```bash
+   services/App-Shell/platform-ops/scripts/deploy/digitalocean-deploy.sh \
+     --revision <full-40-character-git-sha>
+   ```
 
-3. Deploy the manifest app set + backend + required packages:
-   - `bun run deploy:linode --local-jar`
+   The entrypoint validates the protected backend and image environment,
+   preserves the current rollback digest file, renders/pulls/starts Compose, and
+   requires both the release and population audits to pass.
 
-4. Keep launch exposure aligned with release posture:
-   - Core customer-facing routes: `/`, `/chat`, `/crm`, `/finance`, `/projects`, and the production-backed Creative routes.
-   - Internal-gated routes: `/sandbox`, `/tech`.
-   - Deployable but not primary-nav by default until hardened: `/product`, `/success`, `/legal`.
+4. Do not publish a routed app until its manifest maturity is `live` and its
+   module-catalog status is `promoted`. The generated production-readiness
+   artifact is authoritative; operators must not override it.
 
-5. Confirm services are up and routes serve:
-   - `ssh <REMOTE_USER>@<REMOTE_HOST> 'sudo systemctl status wa-aas-frontend --no-pager'`
-   - `ssh <REMOTE_USER>@<REMOTE_HOST> 'sudo systemctl status wa-aas-backend --no-pager'`
+5. Require container digest/health, private backend, public route, authentication,
+   authorization, and per-app data verification before tester sign-off.
 
-6. Test external URLs (HTTPS expected in this topology):
-   - `https://<PUBLIC_APP_HOST>/`
-   - `https://<PUBLIC_APP_HOST>/chat`
-   - `https://<PUBLIC_APP_HOST>/crm`
+6. Test `https://leadcaravan.com/` for public routes and
+   `https://app.leadcaravan.com/` for App Shell, routed apps, and `/backend/*`.
 
 ## 3) Runtime behavior notes for testing
 
 - Route proxying is done by app shell at `/chat` and `/crm`, so public traffic only needs shell port exposure.
 - `/backend` traffic is proxied by the shell; your API host must match shell/backend connectivity.
-- `crm` is currently marked `maturity: mock` in manifest, so some data surfaces can behave as mock-backed.
+- CRM is manifest-`live` and catalog-`promoted`; mock or transitional apps remain
+  blocked by the production-readiness gate until their owners promote them.
 - Authentication is session-gated; testers should have valid accounts and session cookies.
 
 ## 4) If only app shell/chat/crm are failing

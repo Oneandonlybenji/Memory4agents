@@ -12,6 +12,31 @@ commands are for the owner to run after reading; nothing here is auto-pruned.
 
 **Working checklist:** [`.agents/Scrolls/checklists/DOCKER_TOPOLOGY_CHECKLIST.md`](../../Scrolls/checklists/DOCKER_TOPOLOGY_CHECKLIST.md)
 
+## Production authority update — 2026-08-16
+
+This document remains authoritative for local-development layering, shared
+backend/platform services, volume safety, and the rule that app-shell/subapps do
+not each own duplicate infrastructure. Its June inventory, Docker Desktop host
+state, source-mounted runtime, MinIO, and Linode-era production assumptions are
+historical and must not be used as the LeadCaravan production deploy procedure.
+
+DigitalOcean production authority is now:
+
+- source repository `launch/digitalocean/ADR-0001-production-topology.md` for the
+  accepted Droplet/Compose, Managed PostgreSQL, Cloudflare, and ownership model;
+- `launch/digitalocean/compose.apps.prod.yaml` for the source-free, digest-only
+  11-app runtime tier;
+- `launch/digitalocean/environment.names.json` for the names-only configuration
+  contract;
+- `launch/digitalocean/RUNBOOK.md` and `OPERATIONS.md` for deploy/rollback and
+  incident procedures; and
+- `digitalocean-deploy.sh` for the fail-closed immutable deployment entrypoint.
+
+Production images are DOCR digest references and must pass owner readiness,
+clean builds, scans, SBOM/provenance, environment validation, population checks,
+and public/private verification. Do not apply the cleanup commands below to the
+DigitalOcean host; they describe the captured local Docker Desktop inventory.
+
 **Progress (2026-06-11) — Phases 0–3 executed (live cutover + a few items deferred). See
 [the checklist](../../Scrolls/checklists/DOCKER_TOPOLOGY_CHECKLIST.md) for the per-item state.**
 - **Profiles (§3.1):** applied to `launch/compose.yaml`; all compose-driven scripts pass the
